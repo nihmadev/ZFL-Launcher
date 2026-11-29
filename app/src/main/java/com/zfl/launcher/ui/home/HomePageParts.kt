@@ -160,6 +160,9 @@ internal fun PageContent(
             margins = settings.gridMargins,
             alignment = settings.gridAlignment,
             cells = cells,
+            // Native capture includes only the settled, interactive workspace page.
+            transitionHome = true,
+            transitionVisible = isCurrent && !editMode && !drag.isDragging && gesturesEnabled,
             header = if (showGlassPrompt) ({ GlassPrompt(onGlassPrompt) }) else null,
             onGeometry = {
                 geometry = it

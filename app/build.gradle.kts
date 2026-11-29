@@ -69,6 +69,8 @@ kotlin {
 }
 
 dependencies {
+    // Source-pinned combined launcher animations; no network/telemetry permissions.
+    implementation(project(":runtime"))
     val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")

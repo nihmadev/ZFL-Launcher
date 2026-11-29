@@ -102,6 +102,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val chooserApp by vm.library.choosingCategory.collectAsStateWithLifecycle()
     val visibleApps by vm.visibleApps.collectAsStateWithLifecycle()
     val settings = LocalSettingsState.current
+    val nativeTransitions = LocalNativeTransitions.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     // Group names follow the UI language; read from the Activity so the in-app language applies.
@@ -132,6 +133,14 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val pages = if (drag.isDragging) drag.previewPages() else state.pages
     val dock = if (drag.isDragging) drag.previewDock() else state.dock
     val pageMap = HomePages(pages.size, settings.homeBehavior.showToday, settings.appLibrary)
+    // Purpose: gate native captures on real surface readiness. Invocation: layout/overlay changes.
+    // Contract: no snapshots during paging, drag or overlays; model-ready is posted after layout.
+    // Verification: source-only. Visual: avoids combining old resume zoom with native grid motion.
+    SideEffect {
+        nativeTransitions?.workspaceAvailable = !pager.isScrollInProgress &&
+            pager.currentPage in pageMap.firstHome until (pageMap.firstHome + pages.size) &&
+            !vm.globalGestureBlocked(drag)
+    }
     SideEffect {
         val previous = pagerMap.value
         when {
@@ -212,7 +221,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val resumeEnabled by rememberUpdatedState(settings.resumeAnimation)
     LaunchedEffect(Unit) {
         vm.returnedHome.collect {
-            if (!resumeEnabled) return@collect
+            if (!resumeEnabled || nativeTransitions?.workspaceAvailable == true) return@collect
             resume.snapTo(0f)
             resume.animateTo(1f, Motion.expand())
         }
@@ -327,9 +336,9 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                 }
 
                 // Page pill and dock slide away while the Today page or the App Library comes in.
+                NativeTransitionStrip(Modifier.align(Alignment.BottomCenter)) {
                 Column(
                     Modifier
-                        .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
                         .graphicsLayer {
                             val position = pager.currentPage + pager.currentPageOffsetFraction
@@ -373,6 +382,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             mergeTarget = drag.mergeArmed && drag.mergeCandidate == entry.id,
                         )
                     }
+                }
                 }
             }
             BlurredHomeCopy(homeLayer, homeWallpaper, blur, settings.homeBlurRadius.dp, Modifier.matchParentSize())

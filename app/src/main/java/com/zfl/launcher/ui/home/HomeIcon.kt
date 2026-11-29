@@ -68,6 +68,28 @@ fun HomeIcon(
     mergeTarget: Boolean = false,
     labelModifier: Modifier = Modifier,
 ) {
+    // Purpose: expose this complete presentation as a native animation source while retaining
+    // gestures and styling. Invocation: all HomeIcon callers. Contract: previews have no host;
+    // source bounds remain window-local. Verification: source-only; device input/capture pending.
+    // Visual: same icon, badge and label; only the owning renderer boundary changes.
+    NativeTransitionCell(entry, slot, modifier) { reportBounds ->
+        HomeIconContent(entry, slot, editMode, jiggleSeed, callbacks, hidden, mergeTarget, labelModifier, reportBounds)
+    }
+}
+
+/** Original cell content and gesture owner, hosted by NativeTransitionCell. */
+@Composable
+private fun HomeIconContent(
+    entry: HomeEntry,
+    slot: IconSlot,
+    editMode: Boolean,
+    jiggleSeed: Int,
+    callbacks: HomeIconCallbacks,
+    hidden: Boolean,
+    mergeTarget: Boolean,
+    labelModifier: Modifier,
+    reportBounds: (Rect) -> Unit,
+) {
     if (entry is PlaceholderEntry || entry is PageWidgetEntry) return
     val haptic = launcherHaptics()
     var bounds by remember { mutableStateOf(Rect.Zero) }
@@ -116,7 +138,7 @@ fun HomeIcon(
     }
 
     Column(
-        modifier
+        Modifier
             .width(slot.width)
             .onGloballyPositioned { columnOrigin = it.boundsInWindow().topLeft }
             .graphicsLayer { alpha = if (hidden) 0f else 1f }
@@ -126,7 +148,10 @@ fun HomeIcon(
     ) {
         Box(contentAlignment = Alignment.Center) {
             MergeHalo(visible = mergeTarget && entry is AppEntry, size = slot.iconSize)
-            val iconModifier = Modifier.onGloballyPositioned { bounds = it.boundsInWindow() }
+            val iconModifier = Modifier.onGloballyPositioned {
+                bounds = it.boundsInWindow()
+                reportBounds(bounds)
+            }
             // Edit mode hides badges, as on iOS: nothing sits next to the "−" button.
             val badge = if (editMode) IconBadge.Hidden else IconBadge.Shown
             when (entry) {
