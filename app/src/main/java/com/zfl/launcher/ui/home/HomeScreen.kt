@@ -52,7 +52,6 @@ import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.libraryTitles
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.settings.SettingsState
-import com.zfl.launcher.ui.glass.LocalGlassSource
 import com.zfl.launcher.ui.library.AppLibraryPage
 import com.zfl.launcher.ui.theme.Motion
 import androidx.compose.runtime.snapshotFlow
@@ -91,6 +90,7 @@ interface LauncherActions {
 fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val state by vm.state.collectAsStateWithLifecycle()
     val homeWallpaper by vm.homeWallpaper.collectAsStateWithLifecycle()
+    val hasWallpaperAccess by vm.hasWallpaperAccess.collectAsStateWithLifecycle()
     val menu by vm.menu.collectAsStateWithLifecycle()
     val editMode by vm.editMode.collectAsStateWithLifecycle()
     val openFolder by vm.openFolder.collectAsStateWithLifecycle()
@@ -310,7 +310,8 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         liftedId = liftedId,
                         callbacks = pageIcons,
                         widgetCallbacks = pageWidgets,
-                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && LocalGlassSource.current == null,
+                        // Permission state, not image readiness: a null image must not shrink the grid.
+                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && !hasWallpaperAccess,
                         onGlassPrompt = actions::requestGlassAccess,
                         onEnterEdit = vm::enterEditMode,
                         onExitEdit = vm::exitEditMode,
