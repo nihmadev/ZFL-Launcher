@@ -113,6 +113,9 @@ internal fun FolderContents(
                     metrics = metrics,
                     margins = margins,
                     alignment = GridAlignment.Center,
+                    // A closing/offscreen folder must not become a launch/return snapshot.
+                    transitionHome = false,
+                    transitionVisible = page == currentPage && isOpen && !editMode && !drag.isDragging,
                 ) { app, slot ->
                     val index = entries.indexOf(app)
                     val miniature = remember(index, rtl) { folderPreviewCell(index, rtl) }

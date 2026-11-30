@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "ZFL Launcher"
 include(":app")
+include(":runtime")

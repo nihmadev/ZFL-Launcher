@@ -69,15 +69,29 @@ import com.zfl.launcher.ui.theme.AccentColors
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
 import kotlin.math.roundToInt
+import android.content.ComponentName
+import android.content.res.Configuration
+import android.graphics.RectF
+import android.graphics.drawable.Drawable
+import android.os.UserHandle
+import android.view.View
+import android.view.ViewGroup
+import com.ivanchan.launcher.combined.transitions.CombinedTransitionController
+import com.ivanchan.launcher.combined.transitions.LauncherHost
+import com.ivanchan.launcher.combined.transitions.LauncherScene
+import com.zfl.launcher.ui.home.LocalNativeTransitions
+import com.zfl.launcher.ui.home.NativeTransitionHost
+import com.zfl.launcher.ui.home.NativeLaunch
 
 /**
  * The home screen. Declared with the HOME intent filter, so Android offers it as the
  * default launcher. The window is transparent and shows the system wallpaper behind it.
  */
-class MainActivity : ComponentActivity(), LauncherActions {
+class MainActivity : ComponentActivity(), LauncherActions, LauncherHost {
 
     private val vm: LauncherViewModel by viewModels()
     private val launcherApps: LauncherApps by lazy { getSystemService(LauncherApps::class.java) }
+    private val transitions: NativeTransitionHost by lazy { NativeTransitionHost(this) }
 
     /** Photo widget waiting for the picker result; kept across process death. */
     private var pendingPhotoWidget: String? = null
@@ -118,6 +132,8 @@ class MainActivity : ComponentActivity(), LauncherActions {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        CombinedTransitionController.install(application)
+        CombinedTransitionController.onLauncherCreated(this)
         pendingPhotoWidget = savedInstanceState?.getString(KEY_PENDING_PHOTO)
         pendingWidget = savedInstanceState?.let(PendingAppWidget::restore)
 
@@ -144,6 +160,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassStyle provides settings.glassStyle(),
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
+                LocalNativeTransitions provides transitions,
             ) {
                 HomeScreen(vm, actions = this)
             }
@@ -193,15 +210,18 @@ class MainActivity : ComponentActivity(), LauncherActions {
             leftHome = false
             vm.returnedHome.tryEmit(Unit)
         }
+        CombinedTransitionController.onLauncherResumed(this)
     }
 
     override fun onStart() {
         super.onStart()
+        CombinedTransitionController.onLauncherStarted(this)
         // Widgets of other apps only update while their host listens.
         vm.appWidgets.startListening()
     }
 
     override fun onStop() {
+        CombinedTransitionController.onLauncherStopped(this)
         super.onStop()
         vm.appWidgets.stopListening()
         leftHome = true
@@ -225,6 +245,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onNewIntent(intent: Intent) {
+        CombinedTransitionController.recordHomeIntent(this, intent)
         super.onNewIntent(intent)
         val isHome = intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)
         // React only when Home is pressed while the home screen is already showing, like iOS:
@@ -234,6 +255,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
         if (homeIntents.intent(isHome, hasWindowFocus(), broughtToFront)) {
             vm.homePressed.tryEmit(Unit)
         }
+        CombinedTransitionController.onLauncherNewIntent(this)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -243,8 +265,47 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onDestroy() {
+        CombinedTransitionController.onLauncherDestroyed(this)
+        transitions.dispose()
         WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperListener)
         super.onDestroy()
+    }
+
+    /**
+     * Purpose: forward visibility/configuration boundaries to the native animation owner.
+     * Invocation: Activity lifecycle. Contract: pause cancels unissued taps; stop/destroy restore
+     * originals. The engine owns one-shot handoff and its generation gate, not this Activity.
+     * Verification: source-only; interruptions and Home-button/gesture return need device tests.
+     * Visual: temporary cards cannot remain over Home after interruption or configuration change.
+     */
+    override fun onPause() {
+        CombinedTransitionController.onLauncherPaused(this)
+        super.onPause()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        CombinedTransitionController.onLauncherFocused(this)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        CombinedTransitionController.onLauncherConfigurationChanged(this)
+    }
+
+    override fun transitionRoot(): ViewGroup = transitions.root()
+    override fun isTransitionBinding(): Boolean = !vm.homeLoaded || vm.editMode.value || !transitions.laidOut()
+    override fun captureTransitionScene(selected: View?): LauncherScene? = transitions.scene(selected)
+    override fun transitionIconBounds(icon: View): RectF = transitions.bounds(icon)
+    override fun transitionIconDrawable(icon: View): Drawable = transitions.drawable(icon)
+    override fun transitionIconCornerFraction(icon: View): Float = transitions.corner(icon)
+    override fun shouldAnimateEntry(): Boolean = vm.settings.state.value.resumeAnimation && transitions.workspaceAvailable
+    override fun shouldAnimateLaunch(icon: View, intent: Intent, item: Any?): Boolean =
+        vm.settings.state.value.openCloseAnimation && item is NativeLaunch
+    override fun findTransitionTarget(scene: LauncherScene, component: ComponentName, user: UserHandle): View? = null
+    override fun launchFromTransition(icon: View, intent: Intent, item: Any?): Boolean {
+        val launch = item as? NativeLaunch ?: return false
+        return launchApp(launch.app, launch.bounds, icon)
     }
 
     // region LauncherActions
@@ -261,9 +322,25 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun launch(app: AppInfo, bounds: Rect) {
+        val source = transitions.source(app, bounds)
+        if (source != null && runCatching { launcherApps.isActivityEnabled(app.component, app.user) }.getOrDefault(false)) {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(app.component)
+            if (CombinedTransitionController.interceptLaunch(this, source, intent, NativeLaunch(app, bounds))) return
+        }
+        launchApp(app, bounds, null)
+    }
+
+    /**
+     * Purpose: preserve ZFL's sole profile-aware app launch route after native animation handoff.
+     * Invocation: ordinary launch or LauncherHost replay. Contract: statistics are recorded once;
+     * prepared options are consumed once, and rejected/unavailable activities return false.
+     * Verification: source review only. Visual: accepted app opens after the white card grows.
+     */
+    private fun launchApp(app: AppInfo, bounds: Rect, transitionSource: View?): Boolean {
         vm.launchStats.recordLaunch(app.key)
         val source = bounds.toAndroidRect()
-        val options = if (vm.settings.state.value.openCloseAnimation) {
+        val prepared = transitionSource?.let { CombinedTransitionController.consumeLaunchOptions(this, it) }
+        val options = prepared?.toBundle() ?: if (vm.settings.state.value.openCloseAnimation) {
             // The app grows out of its icon.
             ActivityOptions.makeScaleUpAnimation(
                 window.decorView, source.left, source.top, source.width(), source.height(),
@@ -271,12 +348,13 @@ class MainActivity : ComponentActivity(), LauncherActions {
         } else {
             ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
         }
-        runCatching {
+        return runCatching {
             if (launcherApps.isActivityEnabled(app.component, app.user)) {
                 launcherApps.startMainActivity(app.component, app.user, source, options)
                 if (app.packageName != packageName) homeIntents.appLaunched()
-            }
-        }
+                true
+            } else false
+        }.getOrDefault(false)
     }
 
     override fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect) {

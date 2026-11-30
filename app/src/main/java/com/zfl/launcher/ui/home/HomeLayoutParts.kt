@@ -101,8 +101,21 @@ fun IconGrid(
     onGeometry: ((GridGeometry) -> Unit)? = null,
     dropOrigin: (String) -> Offset? = { null },
     cells: Map<String, Int> = emptyMap(),
+    transitionHome: Boolean? = null,
+    transitionVisible: Boolean = false,
     item: @Composable (HomeEntry, IconSlot) -> Unit,
 ) {
+    // Purpose: share actual sparse-grid placement with the native transition adapter.
+    // Invocation: workspace/folder grids opt in; previews do not. Contract: geometry comes from
+    // the same measurement as drag hit tests. Verification: source-only. Visual: unchanged grid.
+    val transitionGrid = remember(transitionHome) { transitionHome?.let(::TransitionGrid) }
+    val transitionHost = LocalNativeTransitions.current
+    // Register the grid itself so an empty page can still animate its dock without waiting.
+    androidx.compose.runtime.DisposableEffect(transitionGrid, transitionHost) {
+        if (transitionGrid != null) transitionHost?.grids?.add(transitionGrid)
+        onDispose { if (transitionGrid != null) transitionHost?.grids?.remove(transitionGrid) }
+    }
+    androidx.compose.runtime.SideEffect { transitionGrid?.visible = transitionVisible }
     val density = LocalDensity.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(modifier.fillMaxSize()) {
@@ -127,7 +140,10 @@ fun IconGrid(
                     .size(frame.width, frame.height)
                     .onGloballyPositioned { coordinates ->
                         originInWindow = coordinates.positionInWindow()
-                        onGeometry?.invoke(GridGeometry(originInWindow, cellWidthPx, cellHeightPx, grid, iconPx, rtl))
+                        val measured = GridGeometry(originInWindow, cellWidthPx, cellHeightPx, grid, iconPx, rtl)
+                        transitionGrid?.geometry = measured
+                        if (transitionGrid != null) transitionHost?.modelReady()
+                        onGeometry?.invoke(measured)
                     },
             ) {
                 fun slotOffset(cell: Int) = IntOffset(
@@ -153,7 +169,11 @@ fun IconGrid(
                             modifier = Modifier.size(frame.cellWidth * span.columns, frame.cellHeight * span.rows),
                             // An icon shrinks back around its own center; a widget around its card.
                             pivot = if (span == Span.One) TransformOrigin(0.5f, iconPx / 2 / cellHeightPx) else TransformOrigin.Center,
-                        ) { item(entry, slot) }
+                        ) {
+                            CompositionLocalProvider(
+                                LocalTransitionPlacement provides transitionGrid?.let { TransitionPlacement(it, cell) },
+                            ) { item(entry, slot) }
+                        }
                     }
                 }
             }
