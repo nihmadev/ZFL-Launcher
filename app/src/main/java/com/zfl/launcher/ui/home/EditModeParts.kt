@@ -153,7 +153,7 @@ fun RemoveAppDialog(app: AppInfo, onRemoveFromHome: () -> Unit, onUninstall: () 
             Modifier
                 .width(320.dp)
                 .clip(shape)
-                .background(Color(0xF02C2C2E))
+                .background(Tokens.MenuBackground)
                 .shapeBorder(1.dp, Color.White.copy(alpha = 0.12f), shape)
                 .padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -189,7 +189,7 @@ private fun DialogPill(text: String, color: Color, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(48.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.10f))
+            .background(Tokens.TextPrimary.copy(alpha = 0.10f))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

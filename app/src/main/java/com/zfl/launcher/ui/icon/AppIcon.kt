@@ -38,6 +38,8 @@ import com.zfl.launcher.ui.theme.Tokens
 import kotlin.math.roundToInt
 
 val LocalIconLoader = staticCompositionLocalOf<IconLoader> { error("IconLoader not provided") }
+/** Labels over wallpaper stay white; folder/search surfaces provide their paired foreground. */
+val LocalIconLabelColor = staticCompositionLocalOf { Color.White }
 
 /**
  * Just the icon image (the bitmap is already cut to a squircle and styled by [IconLoader]).
@@ -111,14 +113,14 @@ private val PressedDim = ColorFilter.tint(Color.Black.copy(alpha = 0.3f), BlendM
 fun IconLabel(text: String, scale: Float = LocalSettingsState.current.labelScale) {
     Text(
         text = text,
-        style = iconLabelStyle(scale),
+        style = iconLabelStyle(scale).copy(color = LocalIconLabelColor.current),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
 }
 
 fun iconLabelStyle(scale: Float): TextStyle = TextStyle(
-    color = Tokens.TextPrimary,
+    color = Color.White,
     fontSize = Tokens.LabelSize * scale,
     textAlign = TextAlign.Center,
     shadow = Shadow(Color.Black.copy(alpha = 0.4f), Offset(0f, 1f), 4f),

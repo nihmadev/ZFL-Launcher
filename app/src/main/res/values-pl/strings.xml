@@ -380,4 +380,8 @@
         <item quantity="many">%1$s, %2$d powiadomień</item>
         <item quantity="other">%1$s, %2$d powiadomienia</item>
     </plurals>
+    <string name="app_theme_title">Wygląd</string>
+    <string name="app_theme_system">Systemowy</string>
+    <string name="app_theme_light">Jasny</string>
+    <string name="app_theme_dark">Ciemny</string>
 </resources>
