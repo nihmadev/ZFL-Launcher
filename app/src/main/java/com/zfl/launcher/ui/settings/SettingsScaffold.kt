@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.sp
 import com.zfl.launcher.R
 import com.zfl.launcher.ui.glass.LocalGlassSource
 import com.zfl.launcher.ui.theme.Motion
-import com.zfl.launcher.ui.theme.LocalLauncherPalette
 import kotlin.math.roundToInt
 
 /** Sizes of the page frame: the iOS navigation bar over a scrolling grouped list. */
@@ -109,10 +108,6 @@ private const val LARGE_TITLE_KEY = "settingsLargeTitle"
 @Composable
 private fun Modifier.wallpaperBackground(): Modifier {
     val glass = LocalGlassSource.current
-    // Resolve in composition; drawing keeps its normal allocation-free palette snapshot.
-    val palette = LocalLauncherPalette.current
-    val pageScrim = SettingsStyle.PageScrim
-    val backdrop = if (palette.dark) PageStyle.NoWallpaperGradient else listOf(palette.page, Color.White)
     return drawBehind {
         if (glass != null) {
             drawImage(
@@ -120,9 +115,9 @@ private fun Modifier.wallpaperBackground(): Modifier {
                 dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
                 filterQuality = FilterQuality.Medium,
             )
-            drawRect(pageScrim)
+            drawRect(SettingsStyle.PageScrim)
         } else {
-            drawRect(Brush.verticalGradient(backdrop))
+            drawRect(Brush.verticalGradient(PageStyle.NoWallpaperGradient))
         }
     }
 }
@@ -131,7 +126,7 @@ private fun Modifier.wallpaperBackground(): Modifier {
 private fun LargeTitle(title: String) {
     Text(
         text = title,
-        color = SettingsStyle.PrimaryText,
+        color = Color.White,
         fontSize = PageStyle.LargeTitleSize,
         fontWeight = FontWeight.Bold,
         maxLines = 1,
@@ -149,7 +144,6 @@ private fun NavigationBar(
     collapsing: Boolean,
 ) {
     val collapsePx = with(LocalDensity.current) { PageStyle.CollapseOffset.toPx() }
-    val scrollEdge = if (LocalLauncherPalette.current.dark) PageStyle.ScrollEdgeColor else Color.White.copy(alpha = 0.94f)
     // Both flip at a threshold only, so scrolling doesn't recompose the bar.
     val showTitle by remember(collapsing) {
         derivedStateOf {
@@ -165,7 +159,7 @@ private fun NavigationBar(
             .drawBehind {
                 if (edgeAlpha == 0f) return@drawBehind
                 // Solid under the status bar and the bar itself, then fading out below it.
-                val color = scrollEdge.copy(alpha = scrollEdge.alpha * edgeAlpha)
+                val color = PageStyle.ScrollEdgeColor.copy(alpha = PageStyle.ScrollEdgeColor.alpha * edgeAlpha)
                 val fadeStart = size.height - PageStyle.ScrollEdge.toPx()
                 drawRect(color, size = Size(size.width, fadeStart))
                 drawRect(
@@ -193,7 +187,7 @@ private fun NavigationBar(
             }
             Text(
                 text = title,
-                color = SettingsStyle.PrimaryText,
+                color = Color.White,
                 fontSize = PageStyle.InlineTitleSize,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,

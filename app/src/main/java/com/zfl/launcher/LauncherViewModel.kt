@@ -161,14 +161,6 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Blurred wallpaper for glass surfaces; `null` until loaded or when not accessible. */
     val glass: MutableStateFlow<GlassSource?> = MutableStateFlow(null)
-    /** Purpose: keep the permission notice independent of asynchronous wallpaper availability.
-     * Invocation: initial state and refreshWallpaper on resume/wallpaper changes.
-     * Contract: publish the actual grant before cached-image early return; loading/live wallpaper
-     * is not denial. Verification: source/parser checks; device grant/revoke test pending.
-     * Visual: granted access removes the top notice and its reserved grid height in either mode.
-     */
-    private val _hasWallpaperAccess = MutableStateFlow(WallpaperBlur.hasAccess())
-    val hasWallpaperAccess: StateFlow<Boolean> = _hasWallpaperAccess
     private val _homeWallpaper = MutableStateFlow<ImageBitmap?>(null)
     /** Unsaturated wallpaper for the full backdrop blur, independent of the glass toggle. */
     val homeWallpaper: StateFlow<ImageBitmap?> = _homeWallpaper
@@ -424,7 +416,6 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Re-blurs the wallpaper if it changed since the last call (or always when [force]). */
     fun refreshWallpaper(force: Boolean = false) {
-        _hasWallpaperAccess.value = WallpaperBlur.hasAccess()
         val id = WallpaperBlur.wallpaperId(getApplication())
         if (!force && id == wallpaperId && glass.value != null && _homeWallpaper.value != null) return
         wallpaperId = id

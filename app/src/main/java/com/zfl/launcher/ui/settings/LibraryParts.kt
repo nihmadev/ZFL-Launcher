@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -74,7 +75,7 @@ internal fun SettingsTextField(
                 value = value,
                 onValueChange = onValueChange,
                 singleLine = true,
-                textStyle = TextStyle(color = SettingsStyle.PrimaryText, fontSize = SettingsStyle.TitleSize),
+                textStyle = TextStyle(color = Color.White, fontSize = SettingsStyle.TitleSize),
                 cursorBrush = SolidColor(LocalAccent.current.primary),
                 keyboardOptions = KeyboardOptions(imeAction = imeAction),
                 keyboardActions = KeyboardActions(onDone = { onDone() }, onSearch = { onDone() }),

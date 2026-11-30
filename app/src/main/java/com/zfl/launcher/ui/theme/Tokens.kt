@@ -1,7 +1,6 @@
 package com.zfl.launcher.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -79,13 +78,13 @@ object Tokens {
     const val GlassStrokeMidAlpha = 0.25f
     const val GlassStrokeBottomAlpha = 0.5f
 
-    val MenuBackground: Color @Composable get() = LocalLauncherPalette.current.panel
+    val MenuBackground = Color(0xF21C1C1E)
     val MenuStroke = Color.White.copy(alpha = 0.16f)
     val MenuWidth = 230.dp
     val MenuItemHeight = 40.dp
     val MenuRadius = 24.dp
     val MenuVerticalPadding = 6.dp
-    val WidgetBackground: Color @Composable get() = LocalLauncherPalette.current.widget
+    val WidgetBackground = Color(0xFF1C1C1D)
     /** Corner radius of a widget card on the home screen. */
     val WidgetRadius = 22.dp
     /** Shadow under an icon or widget lifted by a drag. */
@@ -119,10 +118,8 @@ object Tokens {
     val SwitchOn = Color(0xFF34C759)
     val Scrim = Color.Black.copy(alpha = 0.45f)
 
-    /** Paired theme tint of full-height glass sheets (widget gallery, stack editor). */
-    // Purpose: shared panel colors follow the Activity's scoped appearance, including draw owners
-    // that capture these values before Canvas callbacks. Verification: source-only theme checks.
-    val SheetTint: Color @Composable get() = LocalLauncherPalette.current.sheet
-    val TextPrimary: Color @Composable get() = LocalLauncherPalette.current.text
-    val TextSecondary: Color @Composable get() = LocalLauncherPalette.current.secondary
+    /** Dark tint of full-height glass sheets (widget gallery, stack editor) so their content stays legible. */
+    val SheetTint = Color.Black.copy(alpha = 0.35f)
+    val TextPrimary = Color.White
+    val TextSecondary = Color.White.copy(alpha = 0.6f)
 }

@@ -26,9 +26,8 @@ launch. The native handoff consumes its prepared ActivityOptions once.
 The existing open/close preference controls interception; the existing resume
 preference controls native entry. Unsupported library/search/widget/shortcut
 sources keep their ordinary launch path. The old Compose resume effect remains
-available when the current surface is not the native workspace. The animation adapter
-adds no settings, permissions, diagnostics transport or network dependencies.
-The separate interface appearance selector is documented in [APPEARANCE.md](APPEARANCE.md).
+available when the current surface is not the native workspace. No new settings,
+permissions, diagnostics transport or network dependencies are introduced.
 
 The only runtime API extension is `shouldAnimateEntry`, with a default of true.
 ZFL opts out for unsupported surfaces before pre-draw suppression; loading is
@@ -43,8 +42,8 @@ The reference motion tables and selected-card animators are unchanged.
   exact mask parity.
 - The selected source must still be attached and visible on return. A dismissed
   folder has no persistent cell destination; the engine then uses grid-only entry.
-- MainActivity keeps lifecycle and launch authority together. It and the imported
-  controller are above the 450-line target but remain below the 550-line ceiling.
+- MainActivity remains 485 lines to keep lifecycle and launch authority together.
+  The imported controller is also above the 450-line target but below 550.
 - Preserve the source provenance and existing Apache notices in the runtime.
   The source repository has no repository-wide license file at the pinned revision;
   contributor licensing must be resolved before merge or redistribution.

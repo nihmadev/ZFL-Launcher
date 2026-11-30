@@ -35,7 +35,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.zfl.launcher.R
-import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
@@ -99,9 +98,9 @@ internal fun WorldClockWidget() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 ClockDial(now, zone, measurer, seconds = true, Modifier.size(78.dp))
                 Spacer(Modifier.height(6.dp))
-                Text(name, color = Tokens.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(dayLabel(now.value, zone, local), color = Tokens.TextSecondary, fontSize = 11.sp)
-                Text(offsetLabel(now.value, zone, local), color = Tokens.TextSecondary, fontSize = 11.sp)
+                Text(name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(dayLabel(now.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(offsetLabel(now.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
             }
         }
     }

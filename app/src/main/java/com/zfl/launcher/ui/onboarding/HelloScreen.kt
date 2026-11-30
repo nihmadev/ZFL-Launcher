@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
@@ -40,7 +41,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.zfl.launcher.R
-import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.delay
 
 /** Writing speed: a gentle start and a long soft landing, like a pen settling. */
@@ -53,7 +53,7 @@ private val ExitBlur = 18.dp
 private val SideMargin = 40.dp
 
 /**
- * The handwritten "hello" of the first launch: the themed stroke of `onboarding_hello` is written
+ * The handwritten "hello" of the first launch: the white stroke of `onboarding_hello` is written
  * along its length, rests, then fades out (alpha, scale, blur) before [onFinished].
  * A tap anywhere finishes right away. Every duration follows the animator duration scale; with
  * animations off the finished word is shown and [onFinished] is called at once.
@@ -81,7 +81,6 @@ internal fun HelloScreen(onFinished: () -> Unit) {
     }
 
     val description = stringResource(R.string.onboarding_hello_description)
-    val ink = Tokens.TextPrimary
     Box(
         Modifier
             .fillMaxSize()
@@ -114,7 +113,7 @@ internal fun HelloScreen(onFinished: () -> Unit) {
                         segment.reset()
                         measure.getSegment(0f, measure.length * drawn, segment, startWithMoveTo = true)
                         scale(viewportScale, viewportScale, pivot = Offset.Zero) {
-                            drawPath(segment, ink, style = style)
+                            drawPath(segment, Color.White, style = style)
                         }
                     }
                 },

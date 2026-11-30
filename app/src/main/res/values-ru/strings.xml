@@ -390,8 +390,4 @@
         <item quantity="many">%1$s, %2$d уведомлений</item>
         <item quantity="other">%1$s, %2$d уведомления</item>
     </plurals>
-    <string name="app_theme_title">Оформление</string>
-    <string name="app_theme_system">Системное</string>
-    <string name="app_theme_light">Светлое</string>
-    <string name="app_theme_dark">Тёмное</string>
 </resources>

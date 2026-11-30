@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zfl.launcher.R
-import com.zfl.launcher.ui.theme.Tokens
 import com.zfl.launcher.data.CalendarEvent
 import com.zfl.launcher.data.monthCells
 import com.zfl.launcher.data.weekdays
@@ -75,15 +74,15 @@ internal fun UpNextWidget() {
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Text(
                 today.dayOfWeek.getDisplayName(JavaTextStyle.FULL, locale).uppercase(locale),
-                color = Tokens.TextPrimary,
+                color = Color.White,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
             )
-            Text(today.dayOfMonth.toString(), color = Tokens.TextPrimary, fontSize = 30.sp, fontWeight = FontWeight.Light)
+            Text(today.dayOfMonth.toString(), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Light)
             Spacer(Modifier.height(6.dp))
             when {
-                !environment.calendarAllowed -> Text(stringResource(R.string.calendar_no_permission), color = Tokens.TextPrimary, fontSize = 13.sp, lineHeight = 16.sp)
-                environment.events.isEmpty() -> Text(stringResource(R.string.calendar_no_events), color = Tokens.TextSecondary, fontSize = 13.sp)
+                !environment.calendarAllowed -> Text(stringResource(R.string.calendar_no_permission), color = Color.White, fontSize = 13.sp, lineHeight = 16.sp)
+                environment.events.isEmpty() -> Text(stringResource(R.string.calendar_no_events), color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp)
                 else -> environment.events.take(2).forEach { EventRow(it) }
             }
         }
@@ -111,8 +110,8 @@ private fun EventRow(event: CalendarEvent) {
         )
         Spacer(Modifier.width(6.dp))
         Column {
-            Text(event.title, color = Tokens.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(dayLabel + time, color = Tokens.TextSecondary, fontSize = 11.sp, maxLines = 1)
+            Text(event.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(dayLabel + time, color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, maxLines = 1)
         }
     }
 }
@@ -127,7 +126,7 @@ private fun MonthGrid(today: LocalDate, cellHeight: Dp, fontSize: TextUnit, modi
     Column(modifier) {
         Text(
             month.month.getDisplayName(JavaTextStyle.FULL_STANDALONE, locale).uppercase(locale),
-            color = Tokens.TextPrimary,
+            color = Color.White,
             fontSize = fontSize * 1.05f,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
@@ -152,7 +151,7 @@ private fun DayCell(text: String, height: Dp, fontSize: TextUnit, bold: Boolean 
         if (today) Box(Modifier.size(height).background(TodayRed, CircleShape))
         Text(
             text,
-            color = if (today) Color.White else Tokens.TextPrimary,
+            color = Color.White,
             fontSize = fontSize,
             fontWeight = if (bold || today) FontWeight.Bold else FontWeight.Medium,
             textAlign = TextAlign.Center,

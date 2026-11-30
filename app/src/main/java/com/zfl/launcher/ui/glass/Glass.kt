@@ -37,10 +37,6 @@ data class GlassStyle(
     val refraction: Float = SettingsState.DEFAULT_GLASS_REFRACTION,
     /** Explicit readable body when there is no sampled backdrop (e.g. a window over other apps). */
     val fallback: Color = Tokens.GlassFallback,
-    /** Theme tint when a caller supplies no color; unspecified preserves adaptive dark glass. */
-    val tintColor: Color = Color.Unspecified,
-    /** Light-mode contrast floor, applied to explicit and default panel tints. */
-    val minimumTint: Float = 0f,
 )
 
 val LocalGlassStyle = compositionLocalOf { GlassStyle() }

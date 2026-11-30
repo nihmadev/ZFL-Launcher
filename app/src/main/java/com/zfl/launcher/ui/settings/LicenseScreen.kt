@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -50,7 +51,7 @@ fun LicenseScreen(onBack: () -> Unit) {
             SettingsCard {
                 Text(
                     stringResource(R.string.license_summary),
-                    color = SettingsStyle.PrimaryText,
+                    color = Color.White,
                     fontSize = 15.sp,
                     lineHeight = 21.sp,
                     modifier = Modifier.padding(16.dp),
@@ -66,7 +67,7 @@ fun LicenseScreen(onBack: () -> Unit) {
             val isHeading = paragraph.length < HEADING_MAX_LENGTH
             Text(
                 paragraph,
-                color = if (isHeading) SettingsStyle.PrimaryText else SettingsStyle.SecondaryText,
+                color = if (isHeading) Color.White else Color.White.copy(alpha = 0.75f),
                 fontSize = if (isHeading) 15.sp else 13.sp,
                 fontWeight = if (isHeading) FontWeight.SemiBold else FontWeight.Normal,
                 lineHeight = 19.sp,

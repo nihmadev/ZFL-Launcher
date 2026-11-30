@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.zfl.launcher.ui.theme.IslandTokens
 import com.zfl.launcher.ui.theme.Motion
+import com.zfl.launcher.ui.theme.Tokens
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
@@ -79,7 +80,7 @@ internal fun IslandWaveform(playing: Boolean, color: Color, width: Dp, height: D
 @Composable
 internal fun IslandIconButton(
     icon: ImageVector, label: Int, enabled: Boolean, glyph: Dp, onClick: () -> Unit,
-    tint: Color = Color.White, size: Dp = IslandTokens.Control,
+    tint: Color = Tokens.TextPrimary, size: Dp = IslandTokens.Control,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
