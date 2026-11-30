@@ -374,4 +374,8 @@
         <item quantity="one">%1$s, %2$d bildirim</item>
         <item quantity="other">%1$s, %2$d bildirim</item>
     </plurals>
+    <string name="app_theme_title">Görünüm</string>
+    <string name="app_theme_system">Sistem</string>
+    <string name="app_theme_light">Açık</string>
+    <string name="app_theme_dark">Koyu</string>
 </resources>

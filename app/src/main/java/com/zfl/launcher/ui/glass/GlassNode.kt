@@ -65,6 +65,7 @@ internal class GlassNode(
     private var tonePos = Offset.Unspecified
     private var toneSize = Size.Unspecified
     private var toneAlpha = 0f
+    private var toneTint = Color.Unspecified
     private var luminance = 0.5f
 
     // Touch reaction of buttons, see [GlassPress]. Only touch profiles get a pointer node: on a
@@ -135,7 +136,8 @@ internal class GlassNode(
         }
 
         // Frosted, or the flat tint without a wallpaper.
-        val color = if (tint.isSpecified) tint else Color.White.copy(alpha = style.tintAlpha)
+        val resolved = resolvedTint(style)
+        val color = if (resolved.isSpecified) resolved else Color.White.copy(alpha = style.tintAlpha)
         with(frosted) {
             drawBody(path, source, color, windowPos, style.fallback)
             if (style.edge) drawEdge(path, stroke)
@@ -173,22 +175,38 @@ internal class GlassNode(
 
     /** Recomputes the tint for the background brightness only when something it depends on changed. */
     private fun updateTone(source: GlassSource, style: GlassStyle) {
-        if (toneValid && source === toneSource && windowPos == tonePos && outlineSize == toneSize && style.tintAlpha == toneAlpha) return
+        val resolved = resolvedTint(style)
+        if (toneValid && source === toneSource && windowPos == tonePos && outlineSize == toneSize && style.tintAlpha == toneAlpha && resolved == toneTint) return
         toneValid = true
         toneSource = source
         tonePos = windowPos
         toneSize = outlineSize
         toneAlpha = style.tintAlpha
+        toneTint = resolved
         val k = source.downscale.toFloat()
         luminance = source.luminance?.mean(
             windowPos.x / k, windowPos.y / k,
             (windowPos.x + outlineSize.width) / k, (windowPos.y + outlineSize.height) / k,
         ) ?: luminance
-        if (tint.isSpecified) {
-            fixedTone(tint.red, tint.green, tint.blue, tint.alpha, luminance, frame.tone)
+        if (resolved.isSpecified) {
+            fixedTone(resolved.red, resolved.green, resolved.blue, resolved.alpha, luminance, frame.tone)
         } else {
             glassTone(luminance, style.tintAlpha, frame.tone)
         }
+    }
+
+    /**
+     * Purpose: give Frosted and Liquid the same light-mode contrast policy.
+     * Invocation: each body's draw/tone preparation. Contract: explicit hues remain intact;
+     * the theme sets the minimum opacity. Unspecified dark mode retains adaptive tone.
+     * Verification: source checks; Visual: pale glass stays readable over a dark wallpaper.
+     */
+    private fun resolvedTint(style: GlassStyle): Color {
+        val color = if (tint.isSpecified) tint else style.tintColor
+        if (!color.isSpecified) return color
+        val requested = if (tint.isSpecified) color.alpha else style.tintAlpha
+        // Preserve the tint slider's range above the contrast floor, rather than clamping it away.
+        return color.copy(alpha = style.minimumTint + (1f - style.minimumTint) * requested)
     }
 
     private fun syncTouchNode() {

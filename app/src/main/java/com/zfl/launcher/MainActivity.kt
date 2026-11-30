@@ -68,6 +68,7 @@ import com.zfl.launcher.ui.icon.LocalIconLoader
 import com.zfl.launcher.ui.theme.AccentColors
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.theme.LauncherTheme
 import kotlin.math.roundToInt
 import android.content.ComponentName
 import android.content.res.Configuration
@@ -162,7 +163,9 @@ class MainActivity : ComponentActivity(), LauncherActions, LauncherHost {
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
                 LocalNativeTransitions provides transitions,
             ) {
-                HomeScreen(vm, actions = this)
+                LauncherTheme(settings.appTheme, window, wallpaperWindow = true) {
+                    HomeScreen(vm, actions = this)
+                }
             }
         }
         WallpaperManager.getInstance(this)

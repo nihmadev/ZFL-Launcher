@@ -27,7 +27,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -108,7 +107,7 @@ fun WeatherSettingsScreen(onBack: () -> Unit) {
                             value = query,
                             onValueChange = { query = it },
                             singleLine = true,
-                            textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+                            textStyle = TextStyle(color = SettingsStyle.PrimaryText, fontSize = 16.sp),
                             cursorBrush = SolidColor(LocalAccent.current.primary),
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -128,5 +127,5 @@ fun WeatherSettingsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun CheckMark() {
-    Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(22.dp))
+    Icon(Icons.Rounded.Check, null, tint = SettingsStyle.PrimaryText, modifier = Modifier.size(22.dp))
 }

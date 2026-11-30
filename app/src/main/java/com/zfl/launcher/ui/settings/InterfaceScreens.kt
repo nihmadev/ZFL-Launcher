@@ -201,9 +201,10 @@ private val GlassMode.labelRes: Int
 @Composable
 private fun GlassPreview(apps: List<AppInfo>, style: GlassStyle, blur: Boolean, wallpaper: ImageBitmap?) {
     val source = LocalGlassSource.current
+    val themeStyle = LocalGlassStyle.current
     var origin by remember { mutableStateOf(Offset.Zero) }
     CompositionLocalProvider(
-        LocalGlassStyle provides style,
+        LocalGlassStyle provides style.copy(fallback = themeStyle.fallback, tintColor = themeStyle.tintColor, minimumTint = themeStyle.minimumTint),
         LocalGlassSource provides source.takeIf { blur },
     ) {
         Column(

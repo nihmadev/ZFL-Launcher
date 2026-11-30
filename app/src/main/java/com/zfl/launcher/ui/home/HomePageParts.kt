@@ -216,8 +216,8 @@ internal fun DropMarker(iconSize: Dp, modifier: Modifier = Modifier) {
     }
 }
 
-private val DropMarkerFill = Color.White.copy(alpha = 0.10f)
-private val DropMarkerStroke = Color.White.copy(alpha = 0.22f)
+private val DropMarkerFill: Color @Composable get() = Tokens.TextPrimary.copy(alpha = 0.10f)
+private val DropMarkerStroke: Color @Composable get() = Tokens.TextPrimary.copy(alpha = 0.22f)
 
 /**
  * The item under the finger while dragging, iOS style: it lifts off the grid with a spring,
@@ -314,7 +314,7 @@ internal fun PagePill(
                         Modifier
                             .size(7.dp)
                             .background(
-                                if (i == current) Color.White else Color.White.copy(alpha = 0.35f),
+                                if (i == current) Tokens.TextPrimary else Tokens.TextPrimary.copy(alpha = 0.35f),
                                 CircleShape,
                             ),
                     )

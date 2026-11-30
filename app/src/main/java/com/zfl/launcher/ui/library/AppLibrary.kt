@@ -2,6 +2,7 @@ package com.zfl.launcher.ui.library
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +55,9 @@ import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
 import com.zfl.launcher.ui.icon.IconLabel
+import com.zfl.launcher.ui.icon.LocalIconLabelColor
+import com.zfl.launcher.ui.theme.LocalLauncherPalette
+import androidx.compose.ui.graphics.Color
 import com.zfl.launcher.ui.theme.Haptics
 import com.zfl.launcher.ui.theme.Tokens
 import com.zfl.launcher.ui.home.DragController
@@ -90,12 +95,17 @@ fun AppLibraryPage(
     val arranging = drag?.isDragging == true
     val view = library.view
     val header: @Composable () -> Unit = { LibraryHeader(view, onSearch, onViewChange) }
+    // Light list text needs a pale surface even when the user's wallpaper is dark.
+    val palette = LocalLauncherPalette.current
+    val surface = modifier.background(if (palette.dark) Color.Transparent else palette.searchBackdrop)
+    CompositionLocalProvider(LocalIconLabelColor provides Tokens.TextPrimary) {
     when (view) {
-        LibraryView.Categories -> CategoriesView(library, header, onOpenGroup, callbacks, cardsState, modifier, drag)
+        LibraryView.Categories -> CategoriesView(library, header, onOpenGroup, callbacks, cardsState, surface, drag)
         LibraryView.Grid -> if (arranging || library.manualGrid) {
-            LibraryPlacementGrid(library.gridApps, header, callbacks, gridState, drag, modifier)
-        } else AllAppsGrid(library, header, callbacks, gridState, modifier)
-        LibraryView.List -> AllAppsList(library, header, callbacks, listState, modifier)
+            LibraryPlacementGrid(library.gridApps, header, callbacks, gridState, drag, surface)
+        } else AllAppsGrid(library, header, callbacks, gridState, surface)
+        LibraryView.List -> AllAppsList(library, header, callbacks, listState, surface)
+    }
     }
 }
 

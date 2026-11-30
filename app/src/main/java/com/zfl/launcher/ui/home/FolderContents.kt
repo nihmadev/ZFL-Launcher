@@ -162,6 +162,7 @@ internal fun FolderContents(
 @Composable
 internal fun FolderPageIndicator(count: Int, position: () -> Float, alpha: () -> Float = { 1f }): Unit {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val indicatorColor = Tokens.TextPrimary
     Canvas(Modifier.fillMaxWidth().height(Tokens.FolderPageHeight)) {
         val dot = Tokens.FolderPageDotSize.toPx()
         val step = dot + Tokens.FolderPageDotGap.toPx()
@@ -170,7 +171,7 @@ internal fun FolderPageIndicator(count: Int, position: () -> Float, alpha: () ->
             val selected = (1f - abs(current - page)).coerceIn(0f, 1f)
             val visual = if (rtl) count - 1 - page else page
             drawCircle(
-                color = Tokens.TextPrimary,
+                color = indicatorColor,
                 radius = dot / 2,
                 center = Offset(center.x + (visual - (count - 1) / 2f) * step, center.y),
                 alpha = lerp(Tokens.FolderPageInactiveAlpha, 1f, selected) * alpha(),
