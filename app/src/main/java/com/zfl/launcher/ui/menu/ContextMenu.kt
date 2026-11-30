@@ -92,6 +92,7 @@ import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.LocalIconLoader
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.theme.LocalLauncherPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -273,7 +274,7 @@ private fun WidgetSizeRow(widget: PageWidgetEntry, sizes: List<Span>, available:
                 Modifier
                     .size(46.dp, 38.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (current) Color.White.copy(alpha = 0.16f) else Color.Transparent)
+                    .background(if (current) LocalLauncherPalette.current.control else Color.Transparent)
                     .clickable(enabled = enabled) { onResize(size) },
                 contentAlignment = Alignment.Center,
             ) { WidgetSizeGlyph(size, if (current || enabled) Tokens.TextPrimary else Tokens.TextSecondary.copy(alpha = 0.3f)) }
@@ -294,7 +295,7 @@ private fun MenuRow(item: MenuItem, repository: AppRepository) {
         Modifier
             .fillMaxWidth()
             .height(Tokens.MenuItemHeight)
-            .background(if (pressed) Color.White.copy(alpha = 0.1f) else Color.Transparent)
+            .background(if (pressed) LocalLauncherPalette.current.control else Color.Transparent)
             .clickable(interaction, indication = null, enabled = item.enabled, onClick = item.onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,

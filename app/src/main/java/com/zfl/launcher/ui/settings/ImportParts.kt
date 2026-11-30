@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -104,7 +103,7 @@ fun ImportSourceList(sources: List<ImportSource>?, state: ImportState) {
                 SourceIcon(source)
                 Spacer(Modifier.width(14.dp))
                 RowTitle(source.label, modifier = Modifier.weight(1f))
-                if (source == state.selected) Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(22.dp))
+                if (source == state.selected) Icon(Icons.Rounded.Check, null, tint = SettingsStyle.PrimaryText, modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -167,13 +166,13 @@ private fun ConfirmImportDialog(launcherName: String, onConfirm: () -> Unit, onD
         Column(
             Modifier
                 .width(290.dp)
-                .background(Color(0xF02C2C2E), shape)
+                .background(SettingsStyle.SolidCard, shape)
                 .shapeBorder(1.dp, SettingsStyle.CardStroke, shape),
         ) {
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 16.dp)) {
                 Text(
                     stringResource(R.string.import_confirm_title, launcherName),
-                    color = Color.White,
+                    color = SettingsStyle.PrimaryText,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
@@ -188,10 +187,10 @@ private fun ConfirmImportDialog(launcherName: String, onConfirm: () -> Unit, onD
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            Box(Modifier.fillMaxWidth().height(0.5.dp).background(Color.White.copy(alpha = 0.15f)))
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(SettingsStyle.Separator))
             Row(Modifier.height(48.dp)) {
                 AlertButton(stringResource(R.string.action_cancel), bold = false, modifier = Modifier.weight(1f), onClick = onDismiss)
-                Box(Modifier.width(0.5.dp).height(48.dp).background(Color.White.copy(alpha = 0.15f)))
+                Box(Modifier.width(0.5.dp).height(48.dp).background(SettingsStyle.Separator))
                 AlertButton(stringResource(R.string.import_action), bold = true, modifier = Modifier.weight(1f), onClick = onConfirm)
             }
         }

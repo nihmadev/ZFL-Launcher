@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zfl.launcher.R
 import com.zfl.launcher.ui.theme.IslandTokens
-import com.zfl.launcher.ui.theme.Tokens
 
 /** Artwork on the left of the camera, the live waveform on the right, like iOS. */
 @Composable
@@ -67,7 +66,8 @@ internal fun MusicCard(
             ) {
                 IslandArtwork(artwork, IslandTokens.Artwork, IslandTokens.ArtworkRadius)
                 Column(Modifier.weight(1f)) {
-                    Text(media.title?.takeIf { it.isNotBlank() } ?: stringResource(R.string.island_music), color = Tokens.TextPrimary,
+                    // The camera capsule owns a black surface in both interface appearances.
+                    Text(media.title?.takeIf { it.isNotBlank() } ?: stringResource(R.string.island_music), color = Color.White,
                         fontSize = IslandTokens.Title, lineHeight = IslandTokens.TitleLine, fontWeight = FontWeight.SemiBold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     media.artist?.takeIf { it.isNotBlank() }?.let { artist ->

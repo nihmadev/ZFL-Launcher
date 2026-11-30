@@ -52,6 +52,7 @@ class LauncherSettings private constructor(context: Context) {
     fun update(transform: (SettingsState) -> SettingsState) {
         val next = transform(_state.value).sanitized()
         write {
+            putString(KEY_APP_THEME, next.appTheme.name)
             putBoolean(KEY_HIDE_NAV, next.hideNavigation)
             putBoolean(KEY_BLUR, next.blurEffect)
             putBoolean(KEY_CUSTOM_TEXT, next.customTextSize)
@@ -171,6 +172,7 @@ class LauncherSettings private constructor(context: Context) {
     private fun read(): SettingsState = readRaw().sanitized()
 
     private fun readRaw(): SettingsState = SettingsState(
+        appTheme = AppThemeMode.fromStored(prefs.getString(KEY_APP_THEME, null)),
         hideNavigation = prefs.getBoolean(KEY_HIDE_NAV, false),
         blurEffect = prefs.getBoolean(KEY_BLUR, true),
         customTextSize = prefs.getBoolean(KEY_CUSTOM_TEXT, false),
@@ -256,6 +258,7 @@ class LauncherSettings private constructor(context: Context) {
     }
 
     companion object {
+        private const val KEY_APP_THEME = "app_theme"
         private const val KEY_HIDE_NAV = "hide_navigation"
         private const val KEY_BLUR = "blur_effect"
         private const val KEY_CUSTOM_TEXT = "custom_text_size"

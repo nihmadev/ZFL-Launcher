@@ -180,7 +180,7 @@ private fun Swatch(
     Box(
         Modifier
             .size(SWATCH_SIZE)
-            .border(2.dp, if (selected) Color.White else Color.Transparent, CircleShape)
+            .border(2.dp, if (selected) SettingsStyle.PrimaryText else Color.Transparent, CircleShape)
             .padding(4.dp)
             .clip(CircleShape)
             .background(color)

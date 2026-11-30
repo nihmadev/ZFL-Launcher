@@ -32,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -197,13 +196,13 @@ private fun RenameDialog(originalLabel: String, currentLabel: String, onDismiss:
         Column(
             Modifier
                 .width(290.dp)
-                .background(Color(0xF02C2C2E), shape)
+                .background(SettingsStyle.SolidCard, shape)
                 .shapeBorder(1.dp, SettingsStyle.CardStroke, shape),
         ) {
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 16.dp)) {
                 Text(
                     stringResource(R.string.rename_title),
-                    color = Color.White,
+                    color = SettingsStyle.PrimaryText,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
@@ -222,14 +221,14 @@ private fun RenameDialog(originalLabel: String, currentLabel: String, onDismiss:
                     value = text,
                     onValueChange = { text = it },
                     singleLine = true,
-                    textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+                    textStyle = TextStyle(color = SettingsStyle.PrimaryText, fontSize = 16.sp),
                     cursorBrush = SolidColor(LocalAccent.current.primary),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onSave(text.text) }),
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focus)
-                        .background(Color(0xFF1C1C1E), ContinuousRoundedShape(10.dp))
+                        .background(SettingsStyle.Pressed, ContinuousRoundedShape(10.dp))
                         .shapeBorder(1.dp, SettingsStyle.CardStroke, ContinuousRoundedShape(10.dp))
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
@@ -238,7 +237,7 @@ private fun RenameDialog(originalLabel: String, currentLabel: String, onDismiss:
                 Modifier
                     .fillMaxWidth()
                     .height(0.5.dp)
-                    .background(Color.White.copy(alpha = 0.15f)),
+                    .background(SettingsStyle.Separator),
             )
             Row(Modifier.height(48.dp)) {
                 DialogButton(stringResource(R.string.action_cancel), Modifier.weight(1f), bold = false, onClick = onDismiss)
@@ -246,7 +245,7 @@ private fun RenameDialog(originalLabel: String, currentLabel: String, onDismiss:
                     Modifier
                         .width(0.5.dp)
                         .height(48.dp)
-                        .background(Color.White.copy(alpha = 0.15f)),
+                        .background(SettingsStyle.Separator),
                 )
                 DialogButton(stringResource(R.string.action_save), Modifier.weight(1f), bold = true) { onSave(text.text) }
             }

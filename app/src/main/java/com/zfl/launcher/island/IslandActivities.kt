@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zfl.launcher.R
 import com.zfl.launcher.ui.theme.IslandTokens
-import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
@@ -161,7 +160,7 @@ private fun TimerAction(label: String, primary: Boolean, modifier: Modifier, onC
             .padding(horizontal = IslandTokens.Gap),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = if (primary) IslandTokens.Orange else Tokens.TextPrimary, fontSize = IslandTokens.Subtitle,
+        Text(label, color = if (primary) IslandTokens.Orange else Color.White, fontSize = IslandTokens.Subtitle,
             fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

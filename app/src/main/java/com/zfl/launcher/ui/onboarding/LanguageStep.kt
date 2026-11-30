@@ -20,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -121,7 +120,7 @@ private fun LanguageRow(tag: String, selected: Boolean, onClick: () -> Unit) {
         Flag(tag)
         Spacer(Modifier.width(14.dp))
         RowTitle(native, modifier = Modifier.weight(1f))
-        if (selected) Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+        if (selected) Icon(Icons.Rounded.Check, contentDescription = null, tint = SettingsStyle.PrimaryText, modifier = Modifier.size(22.dp))
     }
 }
 
