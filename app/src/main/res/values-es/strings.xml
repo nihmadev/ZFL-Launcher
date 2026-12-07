@@ -377,8 +377,4 @@
         <item quantity="many">%1$s, %2$d notificaciones</item>
         <item quantity="other">%1$s, %2$d notificaciones</item>
     </plurals>
-    <string name="app_theme_title">Apariencia</string>
-    <string name="app_theme_system">Sistema</string>
-    <string name="app_theme_light">Claro</string>
-    <string name="app_theme_dark">Oscuro</string>
 </resources>

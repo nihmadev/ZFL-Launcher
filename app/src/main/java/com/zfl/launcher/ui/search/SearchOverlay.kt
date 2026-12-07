@@ -36,7 +36,6 @@ import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,8 +68,6 @@ import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
 import com.zfl.launcher.ui.icon.IconLabel
-import com.zfl.launcher.ui.icon.LocalIconLabelColor
-import com.zfl.launcher.ui.theme.LocalLauncherPalette
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.theme.Tokens
 import java.text.Collator
@@ -112,12 +109,10 @@ fun SearchOverlay(
     ) {
         var query by remember { mutableStateOf("") }
         val results = remember(query, apps) { search(apps, query) }
-        // Search paints its own theme backdrop; labels use the matching panel foreground.
-        CompositionLocalProvider(LocalIconLabelColor provides Tokens.TextPrimary) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(LocalLauncherPalette.current.searchBackdrop)
+                .background(Color.Black.copy(alpha = 0.45f))
                 .pointerInput(Unit) { detectTapGestures { callbacks.onClose() } }
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)
@@ -127,7 +122,6 @@ fun SearchOverlay(
                 SearchMode.Library -> LibrarySearch(query, { query = it }, results, callbacks)
                 else -> SpotlightSearch(query, { query = it }, results, suggestions, callbacks)
             }
-        }
         }
     }
 }

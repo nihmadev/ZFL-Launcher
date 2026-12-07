@@ -52,8 +52,6 @@ import com.zfl.launcher.data.WidgetEntry
 import com.zfl.launcher.data.WidgetPhotos
 import com.zfl.launcher.data.WidgetSize
 import com.zfl.launcher.ui.icon.AppIconImage
-import com.zfl.launcher.ui.theme.Tokens
-import com.zfl.launcher.ui.theme.LocalLauncherPalette
 
 // region Battery
 
@@ -100,22 +98,22 @@ internal fun BatteryWidget() {
                 drawArc(RingTrack, 0f, 360f, false, topLeft, arcSize, style = Stroke(stroke))
                 drawArc(color, -90f, 360f * battery.level / 100f, false, topLeft, arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
-            Icon(Icons.Rounded.Smartphone, null, tint = Tokens.TextSecondary, modifier = Modifier.size(28.dp))
+            Icon(Icons.Rounded.Smartphone, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(28.dp))
             if (battery.charging) {
                 Icon(
                     Icons.Rounded.Bolt,
                     null,
-                    tint = Tokens.TextPrimary,
+                    tint = Color.White,
                     modifier = Modifier
                         .size(16.dp)
                         .align(Alignment.TopCenter)
                         .offset(y = (-6).dp)
-                        .background(Tokens.WidgetBackground, CircleShape),
+                        .background(Color(0xFF1C1C1D), CircleShape),
                 )
             }
         }
         Spacer(Modifier.weight(1f))
-        Text("${battery.level}%", color = Tokens.TextPrimary, fontSize = 40.sp, fontWeight = FontWeight.Light)
+        Text("${battery.level}%", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Light)
     }
 }
 
@@ -140,16 +138,13 @@ internal fun PhotoWidget(entry: WidgetEntry) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(Brush.linearGradient(
-                if (LocalLauncherPalette.current.dark) listOf(Color(0xFF3A3A3C), Color(0xFF1C1C1E))
-                else listOf(Color.White, Tokens.WidgetBackground),
-            )),
+            .background(Brush.linearGradient(listOf(Color(0xFF3A3A3C), Color(0xFF1C1C1E)))),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Rounded.AddPhotoAlternate, null, tint = Tokens.TextPrimary, modifier = Modifier.size(34.dp))
+        Icon(Icons.Rounded.AddPhotoAlternate, null, tint = Color.White, modifier = Modifier.size(34.dp))
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.widget_choose_photo), color = Tokens.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.widget_choose_photo), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

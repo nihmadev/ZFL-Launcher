@@ -138,7 +138,7 @@ fun WidgetGallery(
                 .windowInsetsPadding(WindowInsets.navigationBars),
         ) {
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(36.dp, 5.dp).background(Tokens.TextPrimary.copy(alpha = 0.3f), CircleShape))
+                Box(Modifier.size(36.dp, 5.dp).background(Color.White.copy(alpha = 0.3f), CircleShape))
             }
             AnimatedContent(
                 targetState = selected,
@@ -316,7 +316,7 @@ internal fun GalleryDetail(
                     Modifier
                         .padding(horizontal = 4.dp)
                         .size(7.dp)
-                        .background(Tokens.TextPrimary.copy(alpha = if (i == pager.currentPage) 0.9f else 0.3f), CircleShape),
+                        .background(Color.White.copy(alpha = if (i == pager.currentPage) 0.9f else 0.3f), CircleShape),
                 )
             }
         }
@@ -363,7 +363,7 @@ internal fun GalleryRow(icon: @Composable () -> Unit, title: String, onClick: ()
             Modifier
                 .fillMaxWidth()
                 .clip(ContinuousRoundedShape(14.dp))
-                .background(if (pressed) Tokens.TextPrimary.copy(alpha = 0.1f) else Color.Transparent)
+                .background(if (pressed) Color.White.copy(alpha = 0.1f) else Color.Transparent)
                 .padding(vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -371,7 +371,7 @@ internal fun GalleryRow(icon: @Composable () -> Unit, title: String, onClick: ()
             Spacer(Modifier.width(16.dp))
             Text(title, color = Tokens.TextPrimary, fontSize = 17.sp)
         }
-        Box(Modifier.padding(start = 68.dp).fillMaxWidth().height(0.5.dp).background(Tokens.TextPrimary.copy(alpha = 0.12f)))
+        Box(Modifier.padding(start = 68.dp).fillMaxWidth().height(0.5.dp).background(Color.White.copy(alpha = 0.12f)))
     }
 }
 

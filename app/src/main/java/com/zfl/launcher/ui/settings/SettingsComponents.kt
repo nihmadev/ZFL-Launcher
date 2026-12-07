@@ -57,30 +57,23 @@ import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.theme.Haptics
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
-import com.zfl.launcher.ui.theme.LocalLauncherPalette
 
-/**
- * Purpose: shared settings colors follow the scoped launcher palette, with unchanged dimensions.
- * Invocation: settings rows, cards, controls and alerts. Contract: draw callbacks capture colors
- * in composition; no static palette snapshot. Verification: source-only light/dark checks.
- * Visual: pale grouped cards with dark labels in Light; original dark cards in Dark.
- */
+/** Colors and sizes of the settings screens (iOS grouped lists drawn in the launcher's glass). */
 object SettingsStyle {
-    /** Theme wash over the blurred wallpaper behind every settings page. */
-    val PageScrim: Color @Composable get() = LocalLauncherPalette.current.pageScrim
-    /** Card on a solid page (onboarding and alerts). */
-    val SolidCard: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color(0xFF1C1C1E) else Color.White
-    /** Tint of glass cards, paired with the theme's foreground. */
-    val CardTint: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.8f)
+    /** Darkening of the blurred wallpaper behind every settings page. */
+    val PageScrim = Color.Black.copy(alpha = 0.5f)
+    /** Card on a solid black page (onboarding). */
+    val SolidCard = Color(0xFF1C1C1E)
+    /** Tint of the glass cards, dark like the launcher's sheets so white text stays legible. */
+    val CardTint = Color.Black.copy(alpha = 0.28f)
     /** Flat translucent fill for small capsules drawn over the page. */
-    val GlassCard: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.75f)
-    val CardStroke: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color.White.copy(alpha = 0.10f) else LocalLauncherPalette.current.separator
-    val Separator: Color @Composable get() = LocalLauncherPalette.current.separator
-    val PrimaryText: Color @Composable get() = LocalLauncherPalette.current.text
-    val SectionLabel: Color @Composable get() = LocalLauncherPalette.current.secondary
-    val SecondaryText: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color.White.copy(alpha = 0.55f) else LocalLauncherPalette.current.secondary
-    val Chevron: Color @Composable get() = LocalLauncherPalette.current.text.copy(alpha = if (LocalLauncherPalette.current.dark) 0.35f else 0.45f)
-    val Pressed: Color @Composable get() = LocalLauncherPalette.current.control
+    val GlassCard = Color.White.copy(alpha = 0.08f)
+    val CardStroke = Color.White.copy(alpha = 0.10f)
+    val Separator = Color.White.copy(alpha = 0.13f)
+    val SectionLabel = Color.White.copy(alpha = 0.6f)
+    val SecondaryText = Color.White.copy(alpha = 0.55f)
+    val Chevron = Color.White.copy(alpha = 0.35f)
+    val Pressed = Color.White.copy(alpha = 0.10f)
     val Destructive = Tokens.Destructive
 
     val CardShape = ContinuousRoundedShape(26.dp)
@@ -129,7 +122,6 @@ fun SettingsCard(modifier: Modifier = Modifier, content: @Composable () -> Unit)
     // Separator positions (y, inset) found while placing the rows; read only in the draw phase.
     var separators by remember { mutableStateOf(emptyList<Pair<Int, Int>>()) }
     val glassStyle = LocalGlassStyle.current
-    val separatorColor = SettingsStyle.Separator
     val background = if (surface == SettingsSurface.Glass) {
         // Frosted even when the launcher uses Liquid glass: rows of text need the blurred
         // body, a sharp refracted wallpaper behind them would hurt legibility.
@@ -150,7 +142,7 @@ fun SettingsCard(modifier: Modifier = Modifier, content: @Composable () -> Unit)
                     drawContent()
                     val thickness = 1f
                     separators.forEach { (y, inset) ->
-                        drawRect(separatorColor, Offset(inset.toFloat(), y - thickness / 2), Size(size.width - inset, thickness))
+                        drawRect(SettingsStyle.Separator, Offset(inset.toFloat(), y - thickness / 2), Size(size.width - inset, thickness))
                     }
                 },
         ) { measurables, constraints ->
@@ -295,7 +287,7 @@ fun NavRow(
     onClick: (() -> Unit)?,
     value: String? = null,
     tileColor: Color = SettingsStyle.Tile.Gray,
-    titleColor: Color = SettingsStyle.PrimaryText,
+    titleColor: Color = Color.White,
     showChevron: Boolean = onClick != null,
 ) {
     TileRow(
@@ -333,7 +325,7 @@ fun IconSwitchRow(icon: ImageVector, title: String, checked: Boolean, onCheckedC
 }
 
 @Composable
-fun RowTitle(text: String, modifier: Modifier = Modifier, color: Color = SettingsStyle.PrimaryText) {
+fun RowTitle(text: String, modifier: Modifier = Modifier, color: Color = Color.White) {
     Text(
         text = text,
         color = color,

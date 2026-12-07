@@ -380,8 +380,4 @@
         <item quantity="many">%1$s, %2$d апавяшчэнняў</item>
         <item quantity="other">%1$s, %2$d апавяшчэння</item>
     </plurals>
-    <string name="app_theme_title">Выгляд</string>
-    <string name="app_theme_system">Сістэмная</string>
-    <string name="app_theme_light">Светлая</string>
-    <string name="app_theme_dark">Цёмная</string>
 </resources>

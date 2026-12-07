@@ -126,8 +126,6 @@ data class SettingsState(
 
     /** The first-run setup was finished with "Get Started" (or the install predates it, see [isOnboardingNeeded]). */
     val onboardingDone: Boolean = false,
-    /** Interface theme, independent of the icon artwork appearance; follows Android by default. */
-    val appTheme: AppThemeMode = AppThemeMode.System,
 ) {
     /** The label multiplier that should actually be used. */
     val labelScale: Float get() = if (customTextSize) textScale else 1f

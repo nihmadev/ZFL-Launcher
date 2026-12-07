@@ -68,7 +68,6 @@ import com.zfl.launcher.ui.icon.LocalIconLoader
 import com.zfl.launcher.ui.theme.AccentColors
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
-import com.zfl.launcher.ui.theme.LauncherTheme
 import kotlin.math.roundToInt
 
 /**
@@ -146,9 +145,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
             ) {
-                LauncherTheme(settings.appTheme, window, wallpaperWindow = true) {
-                    HomeScreen(vm, actions = this)
-                }
+                HomeScreen(vm, actions = this)
             }
         }
         WallpaperManager.getInstance(this)

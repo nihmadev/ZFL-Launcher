@@ -60,7 +60,6 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
 
     SettingsPage(title = stringResource(R.string.settings_title), onBack = null) {
         item { LauncherHeader(actions.isDefaultHome, onClick = actions::requestDefaultHome) }
-        item(key = "interfaceTheme") { ThemePreference(vm.settings) }
         if (unfinished > 0) {
             item { SectionGap() }
             item { FinishSetupRow(unfinished, onClick = { navigate(SettingsRoute.FinishSetup) }) }
@@ -193,7 +192,7 @@ private fun LauncherHeader(isDefaultHome: Boolean, onClick: () -> Unit) {
             AppLogo(size = 58.dp)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.app_name), color = SettingsStyle.PrimaryText, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.app_name), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(2.dp))
                 Text(
                     stringResource(if (isDefaultHome) R.string.default_home_active else R.string.default_home_select),
