@@ -8,109 +8,34 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Wallpaper
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zfl.launcher.R
 import com.zfl.launcher.data.AppInfo
-import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.settings.PageTransition
-import com.zfl.launcher.settings.SettingsState
 import com.zfl.launcher.ui.home.pageTransition
 import com.zfl.launcher.ui.icon.AppIconImage
-import com.zfl.launcher.ui.icon.IconLabel
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.shape.shapeBorder
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
-
-// region General
-
-/** Navigation bar, glass effect and icon label size. */
-@Composable
-fun GeneralSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: () -> Unit) {
-    val settings by vm.settings.state.collectAsStateWithLifecycle()
-    val apps by vm.repository.apps.collectAsStateWithLifecycle()
-    val selfPackage = LocalContext.current.packageName
-    val sample = apps.firstOrNull { it.packageName != selfPackage }
-    // Local value while dragging; persisted when the finger is lifted.
-    var scale by remember(settings.textScale) { mutableFloatStateOf(settings.textScale) }
-
-    SettingsPage(title = stringResource(R.string.row_general), onBack = onBack) {
-        item {
-            SettingsCard {
-                SwitchRow(stringResource(R.string.general_hide_navigation), settings.hideNavigation, vm.settings::setHideNavigation)
-                SwitchRow(stringResource(R.string.general_blur), settings.blurEffect, vm.settings::setBlurEffect)
-                SwitchRow(stringResource(R.string.general_custom_text_size), settings.customTextSize, vm.settings::setCustomTextSize)
-
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (sample != null) {
-                        val previewScale = if (settings.customTextSize) scale else 1f
-                        CompositionLocalProvider(
-                            LocalSettingsState provides settings.copy(customTextSize = true, textScale = previewScale),
-                        ) {
-                            AppIconImage(sample, size = 64.dp)
-                            Spacer(Modifier.height(6.dp))
-                            IconLabel(sample.label)
-                        }
-                    }
-                    Spacer(Modifier.height(20.dp))
-                    IosSlider(
-                        value = scale,
-                        onValueChange = { scale = it },
-                        valueRange = SettingsState.MIN_TEXT_SCALE..SettingsState.MAX_TEXT_SCALE,
-                        enabled = settings.customTextSize,
-                        onValueChangeFinished = { vm.settings.setTextScale(scale) },
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text("${(scale * 100).roundToInt()}%", color = SettingsStyle.SecondaryText, fontSize = 14.sp)
-                }
-            }
-        }
-        if (settings.blurEffect && !actions.hasWallpaperAccess) {
-            item { SectionFooter(stringResource(R.string.general_wallpaper_access_body)) }
-            item {
-                Spacer(Modifier.height(12.dp))
-                SettingsCard {
-                    NavRow(Icons.Rounded.Wallpaper, stringResource(R.string.general_wallpaper_access), onClick = actions::requestWallpaperAccess)
-                }
-            }
-        }
-    }
-}
-
-// endregion
 
 // region Transition effect
 

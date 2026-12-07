@@ -49,6 +49,7 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
     // Local values while dragging; persisted when the finger is lifted.
     var scale by remember(settings.iconScale) { mutableFloatStateOf(settings.iconScale) }
     var corner by remember(settings.iconCorner) { mutableFloatStateOf(settings.iconCorner) }
+    var labelScale by remember(settings.textScale) { mutableFloatStateOf(settings.textScale) }
     var saturation by remember(settings.iconTintSaturation) { mutableFloatStateOf(settings.iconTintSaturation) }
     val apps = sampleApps(vm, 3)
 
@@ -62,6 +63,8 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
                         iconScale = Defaults.iconScale,
                         iconCorner = Defaults.iconCorner,
                         showLabels = Defaults.showLabels,
+                        customTextSize = Defaults.customTextSize,
+                        textScale = Defaults.textScale,
                         iconAppearance = Defaults.iconAppearance,
                         iconTintFromWallpaper = Defaults.iconTintFromWallpaper,
                         iconTintColor = Defaults.iconTintColor,
@@ -73,7 +76,17 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
             }
         },
     ) {
-        item { SettingsCard { IconPreviewRow(apps, settings, scale, corner) } }
+        item {
+            SettingsCard {
+                IconPreviewRow(
+                    apps,
+                    settings,
+                    scale,
+                    corner,
+                    labelScale = if (settings.customTextSize) labelScale else 1f,
+                )
+            }
+        }
         item { Spacer(Modifier.height(16.dp)) }
         item {
             SettingsCard {
@@ -99,6 +112,16 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
                 SwitchRow(stringResource(R.string.icons_labels), settings.showLabels, onCheckedChange = { value ->
                     vm.settings.update { it.copy(showLabels = value) }
                 })
+                SwitchRow(stringResource(R.string.general_custom_text_size), settings.customTextSize, vm.settings::setCustomTextSize)
+                SliderRow(
+                    title = stringResource(R.string.area_label_size),
+                    value = labelScale,
+                    valueText = percent(labelScale),
+                    onValueChange = { labelScale = it },
+                    onValueChangeFinished = { vm.settings.setTextScale(labelScale) },
+                    valueRange = SettingsState.MIN_TEXT_SCALE..SettingsState.MAX_TEXT_SCALE,
+                    enabled = settings.customTextSize,
+                )
             }
         }
         item { SectionFooter(stringResource(R.string.icons_footer)) }

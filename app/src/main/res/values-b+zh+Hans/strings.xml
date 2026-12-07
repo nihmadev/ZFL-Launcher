@@ -109,7 +109,7 @@
     <string name="icons_corner">圆角程度</string>
     <string name="icons_labels">应用名称</string>
     <string name="icons_edge">边缘高光</string>
-    <string name="icons_footer" formatted="false">0% 为正方形，100% 为圆形。标签大小可在“通用”中设置。</string>
+    <string name="icons_footer" formatted="false">0% 为正方形，100% 为圆形。</string>
     <string name="icons_section_appearance">外观</string>
     <string name="icons_appearance_default">默认</string>
     <string name="icons_appearance_dark">深色</string>
@@ -283,7 +283,7 @@
         <item quantity="other">%d 个应用</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">手势与导航</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -370,4 +370,13 @@
     <plurals name="icon_badge_description">
         <item quantity="other">%1$s，%2$d 条通知</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">主屏幕</string>
+    <string name="settings_section_appearance">外观与动画</string>
+    <string name="settings_section_controls">控制与功能</string>
+    <string name="settings_section_apps">应用</string>
+    <string name="settings_section_system">系统</string>
+    <string name="settings_section_about">关于</string>
+    <string name="gesture_section_navigation">导航</string>
 </resources>

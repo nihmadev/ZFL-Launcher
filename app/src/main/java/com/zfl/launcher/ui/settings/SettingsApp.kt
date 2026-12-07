@@ -28,7 +28,7 @@ import com.zfl.launcher.ui.theme.Motion
 
 /** Screens of the settings app. */
 enum class SettingsRoute {
-    Main, HomeBehavior, General, Grid, Transition, Animations, Glass, Icons, HomeScreen, ContextMenu,
+    Main, HomeBehavior, Grid, Transition, Animations, Glass, Icons, HomeScreen, ContextMenu,
     HiddenApps, AppIcons, AppNames, License, Import, Weather, FinishSetup, Language,
     HomeIcons, DockIcons, FolderIcons, Folders,
     AppLibrary, LibraryPinned, LibraryCategories, LibraryCategory, Island,
@@ -39,7 +39,7 @@ private val IconArea.route: SettingsRoute
     get() = when (this) {
         IconArea.Home -> SettingsRoute.HomeIcons
         IconArea.Dock -> SettingsRoute.DockIcons
-        IconArea.Folder -> SettingsRoute.Folders
+        IconArea.Folder -> SettingsRoute.FolderIcons
     }
 
 /**
@@ -74,7 +74,6 @@ fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: S
                 onContinue = back,
                 primaryText = stringResource(R.string.action_done),
             )
-            SettingsRoute.General -> GeneralSettingsScreen(vm, actions, back)
             SettingsRoute.Grid -> GridSettingsScreen(vm, back)
             SettingsRoute.Transition -> TransitionSettingsScreen(vm, back)
             SettingsRoute.Animations -> AnimationSettingsScreen(vm, back)

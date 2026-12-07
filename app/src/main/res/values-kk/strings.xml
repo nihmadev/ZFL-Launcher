@@ -111,7 +111,7 @@
     <string name="icons_corner">Бұрыштарды дөңгелектеу</string>
     <string name="icons_labels">Қолданба атаулары</string>
     <string name="icons_edge">Жиектің жарқырауы</string>
-    <string name="icons_footer">0% — шаршы, 100% — шеңбер. Жазу өлшемі «Жалпы» бөлімінде.</string>
+    <string name="icons_footer">0% — шаршы, 100% — шеңбер.</string>
     <string name="icons_section_appearance">Сыртқы көрініс</string>
     <string name="icons_appearance_default">Әдепкі</string>
     <string name="icons_appearance_dark">Қараңғы</string>
@@ -286,7 +286,7 @@
         <item quantity="other">%d қолданба</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Қимылдар және навигация</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -374,4 +374,13 @@
         <item quantity="one">%1$s, %2$d хабарландыру</item>
         <item quantity="other">%1$s, %2$d хабарландыру</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Басты экран</string>
+    <string name="settings_section_appearance">Безендіру және анимациялар</string>
+    <string name="settings_section_controls">Басқару және модульдер</string>
+    <string name="settings_section_apps">Қолданбалар</string>
+    <string name="settings_section_system">Жүйе</string>
+    <string name="settings_section_about">Қолданба туралы</string>
+    <string name="gesture_section_navigation">Навигация</string>
 </resources>

@@ -112,7 +112,7 @@
     <string name="icons_corner">Заобљеност углова</string>
     <string name="icons_labels">Називи апликација</string>
     <string name="icons_edge">Одсјај ивице</string>
-    <string name="icons_footer">0% је квадрат, 100% је круг. Величина натписа је у одељку Опште.</string>
+    <string name="icons_footer">0% је квадрат, 100% је круг.</string>
     <string name="icons_section_appearance">Изглед</string>
     <string name="icons_appearance_default">Подразумевано</string>
     <string name="icons_appearance_dark">Тамно</string>
@@ -288,7 +288,7 @@
         <item quantity="other">%d апликација</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Покрети и навигација</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -377,4 +377,13 @@
         <item quantity="few">%1$s, %2$d обавештења</item>
         <item quantity="other">%1$s, %2$d обавештења</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Почетни екран</string>
+    <string name="settings_section_appearance">Изглед и анимације</string>
+    <string name="settings_section_controls">Контроле и функције</string>
+    <string name="settings_section_apps">Апликације</string>
+    <string name="settings_section_system">Систем</string>
+    <string name="settings_section_about">О апликацији</string>
+    <string name="gesture_section_navigation">Навигација</string>
 </resources>

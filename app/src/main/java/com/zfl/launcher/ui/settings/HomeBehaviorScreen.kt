@@ -34,7 +34,6 @@ import com.zfl.launcher.ui.search.search
 fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.state.collectAsStateWithLifecycle()
     val snapshot by vm.repository.snapshot.collectAsStateWithLifecycle()
-    val layout by vm.layout.collectAsStateWithLifecycle()
     val behavior = settings.homeBehavior
     var binding by rememberSaveable { mutableStateOf<HomeBinding?>(null) }
     var choosingApp by rememberSaveable { mutableStateOf(false) }
@@ -79,7 +78,20 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     SettingsPage(
         title = stringResource(R.string.gestures_home),
         onBack = back,
-        action = { ResetAction { vm.settings.update { it.copy(homeBehavior = HomeBehavior()) } } },
+        action = {
+            ResetAction {
+                val defaults = HomeBehavior()
+                vm.settings.update {
+                    it.copy(
+                        hideNavigation = false,
+                        homeBehavior = defaults.copy(
+                            mainPage = it.homeBehavior.mainPage,
+                            showToday = it.homeBehavior.showToday,
+                        ),
+                    )
+                }
+            }
+        },
     ) {
         item { SectionHeader(stringResource(R.string.gesture_assignments)) }
         item {
@@ -105,23 +117,10 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
             }
         }
-        item { SectionHeader(stringResource(R.string.home_main_page)) }
+        item { SectionHeader(stringResource(R.string.gesture_section_navigation)) }
         item {
             SettingsCard {
-                val count = layout?.pages?.size?.coerceAtLeast(1) ?: vm.homePreview(snapshot.apps, settings).pages.size.coerceAtLeast(1)
-                repeat(count) { page ->
-                    CheckRow(stringResource(R.string.home_page_number, page + 1), behavior.mainPage.coerceIn(0, count - 1) == page) {
-                        vm.settings.update { it.copy(homeBehavior = it.homeBehavior.copy(mainPage = page)) }
-                    }
-                }
-            }
-        }
-        item { SectionHeader(stringResource(R.string.home_section_pages)) }
-        item {
-            SettingsCard {
-                SwitchRow(stringResource(R.string.home_show_today), behavior.showToday, onCheckedChange = { value ->
-                    vm.settings.update { it.copy(homeBehavior = it.homeBehavior.copy(showToday = value)) }
-                })
+                SwitchRow(stringResource(R.string.general_hide_navigation), settings.hideNavigation, vm.settings::setHideNavigation)
                 SwitchRow(stringResource(R.string.home_haptics), behavior.haptics, onCheckedChange = { value ->
                     vm.settings.update { it.copy(homeBehavior = it.homeBehavior.copy(haptics = value)) }
                 })

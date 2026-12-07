@@ -5,21 +5,22 @@ import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BlurOn
-import androidx.compose.material.icons.rounded.Dock
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Category
+import androidx.compose.material.icons.rounded.Dock
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
-import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.ViewModule
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,7 +50,7 @@ import com.zfl.launcher.ui.onboarding.setupState
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
 
-/** First settings page: a header with the launcher itself, then the groups of settings, like iOS Settings. */
+/** First settings page: a header with the launcher itself, then titled groups of settings. */
 @Composable
 fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate: (SettingsRoute) -> Unit) {
     val settings by vm.settings.state.collectAsStateWithLifecycle()
@@ -64,17 +65,15 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
             item { SectionGap() }
             item { FinishSetupRow(unfinished, onClick = { navigate(SettingsRoute.FinishSetup) }) }
         }
-        item { SectionGap() }
+
+        item { SectionHeader(stringResource(R.string.settings_section_home)) }
         item {
             SettingsCard {
-                NavRow(Icons.Rounded.Settings, stringResource(R.string.row_general), onClick = { navigate(SettingsRoute.General) })
-                NavRow(Icons.Rounded.ViewCarousel, stringResource(R.string.island_title), onClick = { navigate(SettingsRoute.Island) }, tileColor = SettingsStyle.Tile.Purple)
                 NavRow(
-                    Icons.Rounded.Translate,
-                    stringResource(R.string.row_language),
-                    onClick = { navigate(SettingsRoute.Language) },
-                    value = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) },
-                    tileColor = SettingsStyle.Tile.Blue,
+                    Icons.Rounded.Dock,
+                    stringResource(R.string.row_home_screen),
+                    onClick = { navigate(SettingsRoute.HomeScreen) },
+                    tileColor = SettingsStyle.Tile.Purple,
                 )
                 NavRow(
                     Icons.Rounded.GridView,
@@ -84,23 +83,35 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                     tileColor = SettingsStyle.Tile.Indigo,
                 )
                 NavRow(
-                    Icons.Rounded.WbSunny,
-                    stringResource(R.string.widget_weather),
-                    onClick = { navigate(SettingsRoute.Weather) },
-                    tileColor = SettingsStyle.Tile.Cyan,
+                    Icons.Rounded.Folder,
+                    stringResource(R.string.area_folders),
+                    onClick = { navigate(SettingsRoute.Folders) },
+                    tileColor = SettingsStyle.Tile.Blue,
                 )
                 NavRow(
-                    Icons.Rounded.SystemUpdateAlt,
-                    stringResource(R.string.row_import),
-                    onClick = { navigate(SettingsRoute.Import) },
-                    tileColor = SettingsStyle.Tile.Green,
+                    Icons.Rounded.ViewModule,
+                    stringResource(R.string.library_title),
+                    onClick = { navigate(SettingsRoute.AppLibrary) },
+                    tileColor = SettingsStyle.Tile.Teal,
                 )
             }
         }
 
-        item { SectionGap() }
+        item { SectionHeader(stringResource(R.string.settings_section_appearance)) }
         item {
             SettingsCard {
+                NavRow(
+                    Icons.Rounded.Apps,
+                    stringResource(R.string.row_icons),
+                    onClick = { navigate(SettingsRoute.Icons) },
+                    tileColor = SettingsStyle.Tile.Orange,
+                )
+                NavRow(
+                    Icons.Rounded.BlurOn,
+                    stringResource(R.string.row_glass),
+                    onClick = { navigate(SettingsRoute.Glass) },
+                    tileColor = SettingsStyle.Tile.Cyan,
+                )
                 IconSwitchRow(
                     Icons.Rounded.Palette,
                     stringResource(R.string.row_dynamic_color),
@@ -108,29 +119,6 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                     onCheckedChange = vm.settings::setDynamicColor,
                     tileColor = SettingsStyle.Tile.Pink,
                 )
-                NavRow(Icons.Rounded.BlurOn, stringResource(R.string.row_glass), onClick = { navigate(SettingsRoute.Glass) }, tileColor = SettingsStyle.Tile.Teal)
-                NavRow(Icons.Rounded.Apps, stringResource(R.string.row_icons), onClick = { navigate(SettingsRoute.Icons) }, tileColor = SettingsStyle.Tile.Orange)
-                NavRow(Icons.Rounded.Folder, stringResource(R.string.area_folders), onClick = { navigate(SettingsRoute.Folders) }, tileColor = SettingsStyle.Tile.Indigo)
-                NavRow(
-                    Icons.Rounded.Dock,
-                    stringResource(R.string.row_home_screen),
-                    onClick = { navigate(SettingsRoute.HomeScreen) },
-                    tileColor = SettingsStyle.Tile.Purple,
-                )
-                NavRow(
-                    Icons.Rounded.ViewModule,
-                    stringResource(R.string.library_title),
-                    onClick = { navigate(SettingsRoute.AppLibrary) },
-                    tileColor = SettingsStyle.Tile.Indigo,
-                )
-                NavRow(Icons.Rounded.Apps, stringResource(R.string.gestures_home), onClick = { navigate(SettingsRoute.HomeBehavior) })
-                NavRow(Icons.AutoMirrored.Rounded.ViewList, stringResource(R.string.row_context_menu), onClick = { navigate(SettingsRoute.ContextMenu) })
-            }
-        }
-
-        item { SectionGap() }
-        item {
-            SettingsCard {
                 NavRow(
                     Icons.Rounded.ViewCarousel,
                     stringResource(R.string.row_transition),
@@ -147,7 +135,36 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
             }
         }
 
-        item { SectionGap() }
+        item { SectionHeader(stringResource(R.string.settings_section_controls)) }
+        item {
+            SettingsCard {
+                NavRow(
+                    Icons.Rounded.TouchApp,
+                    stringResource(R.string.gestures_home),
+                    onClick = { navigate(SettingsRoute.HomeBehavior) },
+                    tileColor = SettingsStyle.Tile.Green,
+                )
+                NavRow(
+                    Icons.AutoMirrored.Rounded.ViewList,
+                    stringResource(R.string.row_context_menu),
+                    onClick = { navigate(SettingsRoute.ContextMenu) },
+                )
+                NavRow(
+                    Icons.Rounded.PictureInPictureAlt,
+                    stringResource(R.string.island_title),
+                    onClick = { navigate(SettingsRoute.Island) },
+                    tileColor = SettingsStyle.Tile.Purple,
+                )
+                NavRow(
+                    Icons.Rounded.WbSunny,
+                    stringResource(R.string.widget_weather),
+                    onClick = { navigate(SettingsRoute.Weather) },
+                    tileColor = SettingsStyle.Tile.Cyan,
+                )
+            }
+        }
+
+        item { SectionHeader(stringResource(R.string.settings_section_apps)) }
         item {
             SettingsCard {
                 NavRow(
@@ -171,7 +188,26 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
             }
         }
 
-        item { SectionGap() }
+        item { SectionHeader(stringResource(R.string.settings_section_system)) }
+        item {
+            SettingsCard {
+                NavRow(
+                    Icons.Rounded.SystemUpdateAlt,
+                    stringResource(R.string.row_import),
+                    onClick = { navigate(SettingsRoute.Import) },
+                    tileColor = SettingsStyle.Tile.Green,
+                )
+                NavRow(
+                    Icons.Rounded.Translate,
+                    stringResource(R.string.row_language),
+                    onClick = { navigate(SettingsRoute.Language) },
+                    value = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) },
+                    tileColor = SettingsStyle.Tile.Blue,
+                )
+            }
+        }
+
+        item { SectionHeader(stringResource(R.string.settings_section_about)) }
         item {
             SettingsCard {
                 NavRow(Icons.Rounded.Info, stringResource(R.string.row_version), onClick = null, value = actions.versionName)

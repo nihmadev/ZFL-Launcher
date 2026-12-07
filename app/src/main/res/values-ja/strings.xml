@@ -109,7 +109,7 @@
     <string name="icons_corner">角の丸み</string>
     <string name="icons_labels">アプリ名</string>
     <string name="icons_edge">エッジのハイライト</string>
-    <string name="icons_footer" formatted="false">0% は正方形、100% は円です。ラベルのサイズは「一般」で変更できます。</string>
+    <string name="icons_footer" formatted="false">0% は正方形、100% は円です。</string>
     <string name="icons_section_appearance">外観</string>
     <string name="icons_appearance_default">デフォルト</string>
     <string name="icons_appearance_dark">ダーク</string>
@@ -283,7 +283,7 @@
         <item quantity="other">%d 個のアプリ</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">ジェスチャーとナビゲーション</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -370,4 +370,13 @@
     <plurals name="icon_badge_description">
         <item quantity="other">%1$s、通知%2$d件</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">ホーム画面</string>
+    <string name="settings_section_appearance">外観とアニメーション</string>
+    <string name="settings_section_controls">操作と機能</string>
+    <string name="settings_section_apps">アプリ</string>
+    <string name="settings_section_system">システム</string>
+    <string name="settings_section_about">アプリについて</string>
+    <string name="gesture_section_navigation">ナビゲーション</string>
 </resources>

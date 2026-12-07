@@ -129,7 +129,7 @@
     <string name="icons_corner">Corner rounding</string>
     <string name="icons_labels">App names</string>
     <string name="icons_edge">Edge highlight</string>
-    <string name="icons_footer">0% is a square, 100% a circle. Label size is in General.</string>
+    <string name="icons_footer">0% is a square, 100% a circle.</string>
     <string name="icons_section_appearance">Appearance</string>
     <string name="icons_appearance_default">Default</string>
     <string name="icons_appearance_dark">Dark</string>
@@ -306,7 +306,7 @@
         <item quantity="other">%d apps</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Gestures &amp; Navigation</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -394,4 +394,13 @@
         <item quantity="one">%1$s, %2$d notification</item>
         <item quantity="other">%1$s, %2$d notifications</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Home Screen</string>
+    <string name="settings_section_appearance">Appearance &amp; Motion</string>
+    <string name="settings_section_controls">Controls &amp; Features</string>
+    <string name="settings_section_apps">Apps</string>
+    <string name="settings_section_system">System</string>
+    <string name="settings_section_about">About</string>
+    <string name="gesture_section_navigation">Navigation</string>
 </resources>

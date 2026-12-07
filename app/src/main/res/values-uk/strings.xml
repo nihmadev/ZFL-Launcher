@@ -113,7 +113,7 @@
     <string name="icons_corner">Заокруглення кутів</string>
     <string name="icons_labels">Назви застосунків</string>
     <string name="icons_edge">Підсвічування країв</string>
-    <string name="icons_footer" formatted="false">0% — квадрат, 100% — коло. Розмір підписів — у розділі «Загальні».</string>
+    <string name="icons_footer" formatted="false">0% — квадрат, 100% — коло.</string>
     <string name="icons_section_appearance">Вигляд</string>
     <string name="icons_appearance_default">Типовий</string>
     <string name="icons_appearance_dark">Темний</string>
@@ -290,7 +290,7 @@
         <item quantity="other">%d застосунку</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Жести та навігація</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -380,4 +380,13 @@
         <item quantity="many">%1$s, %2$d сповіщень</item>
         <item quantity="other">%1$s, %2$d сповіщення</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Головний екран</string>
+    <string name="settings_section_appearance">Оформлення й анімації</string>
+    <string name="settings_section_controls">Керування та модулі</string>
+    <string name="settings_section_apps">Програми</string>
+    <string name="settings_section_system">Система</string>
+    <string name="settings_section_about">Про додаток</string>
+    <string name="gesture_section_navigation">Навігація</string>
 </resources>

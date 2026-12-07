@@ -113,7 +113,7 @@
     <string name="icons_corner">Закругленне вуглоў</string>
     <string name="icons_labels">Назвы праграм</string>
     <string name="icons_edge">Падсвятленне краёў</string>
-    <string name="icons_footer" formatted="false">0% — квадрат, 100% — круг. Памер подпісаў — у раздзеле «Агульныя».</string>
+    <string name="icons_footer" formatted="false">0% — квадрат, 100% — круг.</string>
     <string name="icons_section_appearance">Выгляд</string>
     <string name="icons_appearance_default">Стандартны</string>
     <string name="icons_appearance_dark">Цёмны</string>
@@ -290,7 +290,7 @@
         <item quantity="other">%d праграмы</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Жэсты і навігацыя</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -380,4 +380,13 @@
         <item quantity="many">%1$s, %2$d апавяшчэнняў</item>
         <item quantity="other">%1$s, %2$d апавяшчэння</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Працоўны стол</string>
+    <string name="settings_section_appearance">Афармленне і анімацыі</string>
+    <string name="settings_section_controls">Кіраванне і модулі</string>
+    <string name="settings_section_apps">Праграмы</string>
+    <string name="settings_section_system">Сістэма</string>
+    <string name="settings_section_about">Пра праграму</string>
+    <string name="gesture_section_navigation">Навігацыя</string>
 </resources>

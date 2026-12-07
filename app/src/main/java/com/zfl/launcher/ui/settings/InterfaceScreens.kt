@@ -261,6 +261,10 @@ fun HomeScreenSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.state.collectAsStateWithLifecycle()
     val apps by vm.repository.apps.collectAsStateWithLifecycle()
     val wallpaper by vm.wallpaper.collectAsStateWithLifecycle()
+    val layout by vm.layout.collectAsStateWithLifecycle()
+    val preview = remember(apps, settings, layout) { vm.homePreview(apps, settings) }
+    val pageCount = (layout?.pages?.size ?: preview.pages.size).coerceAtLeast(1)
+    val behavior = settings.homeBehavior
     val slots = DOCK_CAPACITY_OPTIONS
 
     SettingsPage(
@@ -275,6 +279,10 @@ fun HomeScreenSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                         dockSlots = Defaults.dockSlots,
                         showPagePill = Defaults.showPagePill,
                         appLibrary = Defaults.appLibrary,
+                        homeBehavior = it.homeBehavior.copy(
+                            showToday = Defaults.homeBehavior.showToday,
+                            mainPage = Defaults.homeBehavior.mainPage,
+                        ),
                     )
                 }
             }
@@ -283,8 +291,6 @@ fun HomeScreenSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         item {
             val shape = ContinuousRoundedShape(30.dp)
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                val layout by vm.layout.collectAsStateWithLifecycle()
-                val preview = remember(apps, settings, layout) { vm.homePreview(apps, settings) }
                 HomePreview(
                     state = preview,
                     wallpaper = wallpaper,
@@ -324,6 +330,19 @@ fun HomeScreenSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 SwitchRow(stringResource(R.string.home_app_library), settings.appLibrary, onCheckedChange = { value ->
                     vm.settings.update { it.copy(appLibrary = value) }
                 })
+                SwitchRow(stringResource(R.string.home_show_today), behavior.showToday, onCheckedChange = { value ->
+                    vm.settings.update { it.copy(homeBehavior = it.homeBehavior.copy(showToday = value)) }
+                })
+            }
+        }
+        item { SectionHeader(stringResource(R.string.home_main_page)) }
+        item {
+            SettingsCard {
+                repeat(pageCount) { page ->
+                    CheckRow(stringResource(R.string.home_page_number, page + 1), behavior.mainPage.coerceIn(0, pageCount - 1) == page) {
+                        vm.settings.update { it.copy(homeBehavior = it.homeBehavior.copy(mainPage = page)) }
+                    }
+                }
             }
         }
         item { SectionHeader(stringResource(R.string.home_section_layout)) }

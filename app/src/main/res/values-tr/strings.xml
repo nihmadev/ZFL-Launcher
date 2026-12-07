@@ -111,7 +111,7 @@
     <string name="icons_corner">Köşe yuvarlaklığı</string>
     <string name="icons_labels">Uygulama adları</string>
     <string name="icons_edge">Kenar vurgusu</string>
-    <string name="icons_footer">%0 kare, %100 dairedir. Etiket boyutu Genel bölümündedir.</string>
+    <string name="icons_footer">%0 kare, %100 dairedir.</string>
     <string name="icons_section_appearance">Görünüm</string>
     <string name="icons_appearance_default">Varsayılan</string>
     <string name="icons_appearance_dark">Koyu</string>
@@ -286,7 +286,7 @@
         <item quantity="other">%d uygulama</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Hareketler ve Gezinme</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -374,4 +374,13 @@
         <item quantity="one">%1$s, %2$d bildirim</item>
         <item quantity="other">%1$s, %2$d bildirim</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Ana Ekran</string>
+    <string name="settings_section_appearance">Görünüm ve Animasyonlar</string>
+    <string name="settings_section_controls">Denetimler ve Özellikler</string>
+    <string name="settings_section_apps">Uygulamalar</string>
+    <string name="settings_section_system">Sistem</string>
+    <string name="settings_section_about">Hakkında</string>
+    <string name="gesture_section_navigation">Gezinme</string>
 </resources>

@@ -112,7 +112,7 @@
     <string name="icons_corner">Arrondi des coins</string>
     <string name="icons_labels">Noms des applications</string>
     <string name="icons_edge">Reflet des bords</string>
-    <string name="icons_footer" formatted="false">0% donne un carré, 100% un cercle. La taille du texte se règle dans Général.</string>
+    <string name="icons_footer" formatted="false">0% donne un carré, 100% un cercle.</string>
     <string name="icons_section_appearance">Apparence</string>
     <string name="icons_appearance_default">Par défaut</string>
     <string name="icons_appearance_dark">Sombre</string>
@@ -288,7 +288,7 @@
         <item quantity="other">%d apps</item>
     </plurals>
 
-    <string name="gestures_home">Gestures and Home</string>
+    <string name="gestures_home">Gestes et navigation</string>
     <string name="gesture_assignments">Gestures</string>
     <string name="gesture_home_behavior">Returning to Home</string>
     <string name="gesture_swipe_up">Swipe up</string>
@@ -377,4 +377,13 @@
         <item quantity="many">%1$s, %2$d notifications</item>
         <item quantity="other">%1$s, %2$d notifications</item>
     </plurals>
+
+    <!-- Settings: main screen sections & navigation -->
+    <string name="settings_section_home">Écran d\'accueil</string>
+    <string name="settings_section_appearance">Apparence et animations</string>
+    <string name="settings_section_controls">Contrôles et fonctions</string>
+    <string name="settings_section_apps">Applications</string>
+    <string name="settings_section_system">Système</string>
+    <string name="settings_section_about">À propos</string>
+    <string name="gesture_section_navigation">Navigation</string>
 </resources>
