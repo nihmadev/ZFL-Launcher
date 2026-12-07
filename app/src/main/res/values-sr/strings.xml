@@ -377,4 +377,8 @@
         <item quantity="few">%1$s, %2$d обавештења</item>
         <item quantity="other">%1$s, %2$d обавештења</item>
     </plurals>
+    <string name="app_theme_title">Изглед</string>
+    <string name="app_theme_system">Системска</string>
+    <string name="app_theme_light">Светла</string>
+    <string name="app_theme_dark">Тамна</string>
 </resources>

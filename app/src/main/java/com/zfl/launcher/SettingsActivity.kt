@@ -37,6 +37,7 @@ import com.zfl.launcher.ui.settings.SettingsViewModel
 import com.zfl.launcher.ui.theme.AccentColors
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.theme.LauncherTheme
 import kotlin.math.roundToInt
 
 /**
@@ -89,6 +90,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
                 LocalGlassStyle provides settings.glassStyle(),
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
             ) {
+                LauncherTheme(settings.appTheme, window, wallpaperWindow = false) {
                 // First launch: the setup, unless opened on a given screen (e.g. from a widget).
                 Crossfade(settings.onboardingDone || initialRoute != null, label = "onboarding") { setUp ->
                     if (setUp) {
@@ -96,6 +98,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
                     } else {
                         OnboardingFlow(vm, actions = this, OnboardingMode.Full, onFinish = ::completeOnboarding)
                     }
+                }
                 }
             }
         }

@@ -209,7 +209,7 @@ private fun StackRow(item: PageWidgetEntry, modifier: Modifier, handle: Modifier
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.Launch, stringResource(R.string.stack_take_out), tint = Tokens.TextSecondary, modifier = Modifier.size(20.dp)) }
         Box(
-            handle.size(40.dp).background(Color.White.copy(alpha = 0.08f), CircleShape),
+            handle.size(40.dp).background(Tokens.TextPrimary.copy(alpha = 0.08f), CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Rounded.DragHandle, stringResource(R.string.stack_reorder), tint = Tokens.TextSecondary, modifier = Modifier.size(22.dp)) }
     }

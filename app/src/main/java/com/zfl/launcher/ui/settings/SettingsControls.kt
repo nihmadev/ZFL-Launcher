@@ -59,6 +59,7 @@ import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.theme.Haptics
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Motion
+import com.zfl.launcher.ui.theme.LocalLauncherPalette
 
 /** Sizes of the iOS controls (Apple HIG): 51×31 switches and sliders with a round knob. */
 private object ControlStyle {
@@ -68,15 +69,15 @@ private object ControlStyle {
     val KnobWidth = 27.dp
     /** The knob stretches a little while held, like on iOS. */
     val KnobPressedWidth = 33.dp
-    val Track = Color.White.copy(alpha = 0.18f)
+    val Track: Color @Composable get() = LocalLauncherPalette.current.text.copy(alpha = 0.18f)
     val SliderTrackHeight = 4.dp
     val SliderKnobWidth = 26.dp
     val SliderKnobHeight = 26.dp
     const val SLIDER_PRESSED_SCALE = 1.15f
     val SegmentHeight = 36.dp
     val PrimaryButtonHeight = 52.dp
-    val SegmentTrack = Color.White.copy(alpha = 0.10f)
-    val SegmentSelected = Color.White.copy(alpha = 0.22f)
+    val SegmentTrack: Color @Composable get() = LocalLauncherPalette.current.control
+    val SegmentSelected: Color @Composable get() = LocalLauncherPalette.current.selectedControl
     val ButtonSize = 44.dp
 }
 
@@ -264,7 +265,8 @@ fun SegmentedControl(options: List<String>, selectedIndex: Int, onSelect: (Int) 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             options.forEachIndexed { index, label ->
                 val color by animateColorAsState(
-                    if (index == selectedIndex) Color.White else SettingsStyle.SecondaryText, label = "segmentText",
+                    if (index == selectedIndex) SettingsStyle.PrimaryText else SettingsStyle.SecondaryText,
+                    animationSpec = Motion.quickFade(), label = "segmentText",
                 )
                 Box(
                     Modifier
@@ -298,7 +300,7 @@ fun GlassCircleButton(icon: ImageVector, contentDescription: String?, onClick: (
         Icon(
             icon,
             contentDescription = contentDescription,
-            tint = if (pressed) SettingsStyle.SecondaryText else Color.White,
+            tint = if (pressed) SettingsStyle.SecondaryText else SettingsStyle.PrimaryText,
             modifier = Modifier.size(26.dp),
         )
     }
@@ -316,6 +318,6 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = Color.White.copy(alpha = if (enabled) 1f else 0.6f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(text, color = LocalAccent.current.onPrimary.copy(alpha = if (enabled) 1f else 0.6f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
     }
 }

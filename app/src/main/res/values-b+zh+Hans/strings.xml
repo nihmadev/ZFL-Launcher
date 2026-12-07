@@ -370,4 +370,8 @@
     <plurals name="icon_badge_description">
         <item quantity="other">%1$s，%2$d 条通知</item>
     </plurals>
+    <string name="app_theme_title">外观</string>
+    <string name="app_theme_system">跟随系统</string>
+    <string name="app_theme_light">浅色</string>
+    <string name="app_theme_dark">深色</string>
 </resources>

@@ -235,7 +235,8 @@ private fun FolderTitle(
 }
 
 internal fun folderTitleStyle(scale: Float): TextStyle = TextStyle(
-    color = Tokens.TextPrimary,
+    // The title sits outside the panel over the darkened wallpaper in both appearances.
+    color = Color.White,
     fontSize = Tokens.FolderTitleSize * scale,
     fontWeight = FontWeight.Normal,
     textAlign = TextAlign.Center,

@@ -52,19 +52,21 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zfl.launcher.ui.theme.LocalAccent
+import com.zfl.launcher.ui.theme.LocalLauncherPalette
+import com.zfl.launcher.ui.theme.Tokens
 import com.zfl.launcher.R
 import com.zfl.launcher.ui.settings.SettingsStyle
 import com.zfl.launcher.ui.shape.SquircleShape
 
 /** Sizes and colors of the setup screens (iOS Setup Assistant proportions). */
 internal object OnboardingStyle {
-    val Background = Color.Black
+    val Background: Color @Composable get() = if (LocalLauncherPalette.current.dark) Color.Black else LocalLauncherPalette.current.page
     val SideMargin = 24.dp
     val BottomMargin = 16.dp
     val ButtonHeight = 50.dp
     val LinkHeight = 44.dp
     val ProgressHeight = 4.dp
-    val ProgressTrack = Color.White.copy(alpha = 0.16f)
+    val ProgressTrack: Color @Composable get() = Tokens.TextPrimary.copy(alpha = 0.16f)
     val GlyphSize = 64.dp
     val LogoSize = 96.dp
     val HeaderTop = 48.dp
@@ -132,7 +134,7 @@ internal fun StepScaffold(
 internal fun StepTitle(text: String, modifier: Modifier = Modifier, size: TextUnit = OnboardingStyle.TitleSize) {
     Text(
         text,
-        color = Color.White,
+        color = Tokens.TextPrimary,
         fontSize = size,
         lineHeight = size * 1.15f,
         fontWeight = FontWeight.Bold,
@@ -216,6 +218,8 @@ internal fun TextLinkButton(text: String, onClick: () -> Unit) {
 private fun StepProgressBar(progress: StepProgress?) {
     val fraction by animateFloatAsState(progress?.fraction ?: 0f, tween(OnboardingStyle.PROGRESS_MS), label = "setupProgress")
     val description = progress?.let { stringResource(R.string.onboarding_progress, it.position, it.total) }
+    val track = OnboardingStyle.ProgressTrack
+    val foreground = Tokens.TextPrimary
     Spacer(
         Modifier
             .fillMaxWidth()
@@ -225,9 +229,9 @@ private fun StepProgressBar(progress: StepProgress?) {
             .drawBehind {
                 if (progress == null) return@drawBehind
                 val radius = CornerRadius(size.height / 2)
-                drawRoundRect(OnboardingStyle.ProgressTrack, cornerRadius = radius)
+                drawRoundRect(track, cornerRadius = radius)
                 // Read in the draw phase: the animation only redraws the bar.
-                drawRoundRect(Color.White, size = Size(size.width * fraction, size.height), cornerRadius = radius)
+                drawRoundRect(foreground, size = Size(size.width * fraction, size.height), cornerRadius = radius)
             },
     )
 }

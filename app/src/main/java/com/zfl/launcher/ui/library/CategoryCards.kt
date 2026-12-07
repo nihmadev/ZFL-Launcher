@@ -33,6 +33,9 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import com.zfl.launcher.ui.icon.LocalIconLabelColor
+import com.zfl.launcher.ui.theme.LocalLauncherPalette
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
@@ -122,10 +125,11 @@ fun CategoryOverlay(group: AppGroup?, callbacks: LibraryCallbacks, onClose: () -
         exit = fadeOut(Motion.fade()) + scaleOut(Motion.expand(), targetScale = 0.92f),
     ) {
         val shown = last ?: return@AnimatedVisibility
+        CompositionLocalProvider(LocalIconLabelColor provides Tokens.TextPrimary) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.35f))
+                .background(LocalLauncherPalette.current.searchBackdrop)
                 .pointerInput(Unit) { detectTapGestures { onClose() } },
         ) {
             Column(
@@ -153,6 +157,7 @@ fun CategoryOverlay(group: AppGroup?, callbacks: LibraryCallbacks, onClose: () -
                     items(shown.apps, key = { it.key }) { app -> LibraryCell(app, callbacks) }
                 }
             }
+        }
         }
     }
 }
