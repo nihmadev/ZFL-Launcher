@@ -2,7 +2,6 @@ package com.zfl.launcher.ui.library
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -47,11 +46,13 @@ import kotlinx.coroutines.delay
 private val CardShape = ContinuousRoundedShape(30.dp)
 private val CardPadding = 14.dp
 private val CardGap = 12.dp
+private val CardGlassTint = Color.White.copy(alpha = 0.08f)
 
 /** A category keeps its own geometry while the chosen insertion slot opens inside it. */
 @Composable
 internal fun CategoryCard(
     group: AppGroup,
+    cardWidth: Dp,
     onOpenGroup: () -> Unit,
     callbacks: LibraryCallbacks,
     drag: DragController?,
@@ -62,7 +63,9 @@ internal fun CategoryCard(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val picked = (drag?.session?.takeIf { it.active }?.entry as? AppEntry)?.app
     val selected = (drag?.target as? DropPosition.Library)?.takeIf { it.groupId == group.id }
-    val rest = group.apps.filter { it.key != picked?.key }
+    val rest = remember(group.apps, picked?.key) {
+        if (picked == null) group.apps else group.apps.filter { it.key != picked.key }
+    }
     val gap = selected?.beforeKey?.let { key -> rest.indexOfFirst { it.key == key } }?.coerceAtLeast(0) ?: rest.size
     val preview = if (selected != null && picked != null) {
         rest.map<AppInfo, AppInfo?> { it }.toMutableList().apply { add(gap.coerceAtMost(size), null) }
@@ -89,14 +92,15 @@ internal fun CategoryCard(
             if (drag.isDragging && drag.target == selected) onOpenGroup()
         }
     }
+    val big = ((cardWidth - CardPadding * 2 - CardGap) / 2).coerceAtLeast(0.dp)
+    val cluster = preview.size > 4
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        BoxWithConstraints(
+        Box(
             Modifier.fillMaxWidth().aspectRatio(1f)
-                .then(bounds.modifier).onGloballyPositioned { drag?.refreshTarget() }
-                .glass(CardShape, tint = Color.White.copy(alpha = 0.08f)),
+                .then(bounds.modifier)
+                .then(if (drag?.isDragging == true) Modifier.onGloballyPositioned { drag.refreshTarget() } else Modifier)
+                .glass(CardShape, tint = CardGlassTint),
         ) {
-            val big = (maxWidth - CardPadding * 2 - CardGap) / 2
-            val cluster = preview.size > 4
             preview.take(if (cluster) 3 else 4).forEachIndexed { index, app ->
                 CardApp(app, big, callbacks, Modifier.offset(
                     x = CardPadding + (big + CardGap) * (index % 2),

@@ -6,13 +6,18 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -38,6 +43,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
 import com.zfl.launcher.ui.theme.launcherHaptics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -68,7 +74,7 @@ interface LibraryCallbacks {
  * a button that switches the view, and the apps as category cards, one grid, or an A–Z list.
  * Each view keeps its own scroll position while the launcher runs.
  */
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun AppLibraryPage(
     library: AppLibraryState?,
@@ -79,8 +85,13 @@ fun AppLibraryPage(
     modifier: Modifier = Modifier,
     drag: DragController? = null,
 ) {
+    val backdrop = Modifier
+        .fillMaxSize()
+        .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+        .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
+        .then(modifier)
     if (library == null) {
-        Box(modifier.fillMaxSize())
+        Box(backdrop)
         return
     }
     // Hoisted, so switching views and back returns to where each one was.
@@ -91,11 +102,11 @@ fun AppLibraryPage(
     val view = library.view
     val header: @Composable () -> Unit = { LibraryHeader(view, onSearch, onViewChange) }
     when (view) {
-        LibraryView.Categories -> CategoriesView(library, header, onOpenGroup, callbacks, cardsState, modifier, drag)
+        LibraryView.Categories -> CategoriesView(library, header, onOpenGroup, callbacks, cardsState, backdrop, drag)
         LibraryView.Grid -> if (arranging || library.manualGrid) {
-            LibraryPlacementGrid(library.gridApps, header, callbacks, gridState, drag, modifier)
-        } else AllAppsGrid(library, header, callbacks, gridState, modifier)
-        LibraryView.List -> AllAppsList(library, header, callbacks, listState, modifier)
+            LibraryPlacementGrid(library.gridApps, header, callbacks, gridState, drag, backdrop)
+        } else AllAppsGrid(library, header, callbacks, gridState, backdrop)
+        LibraryView.List -> AllAppsList(library, header, callbacks, listState, backdrop)
     }
 }
 
@@ -172,6 +183,8 @@ internal class WindowBounds {
     val modifier: Modifier = Modifier.onPlaced { coordinates = it }
 
     fun current(): Rect = coordinates?.takeIf { it.isAttached }?.boundsInWindow() ?: Rect.Zero
+
+    fun position(): Offset = coordinates?.takeIf { it.isAttached }?.positionInWindow() ?: Offset.Zero
 }
 
 /** An App Library icon: tap opens the app, long-press shows its menu. */

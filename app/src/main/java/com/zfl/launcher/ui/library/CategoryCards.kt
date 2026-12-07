@@ -11,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -43,14 +42,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.mutableIntStateOf
 import com.zfl.launcher.ui.icon.badgeOverhang
 import com.zfl.launcher.data.AppGroup
 import com.zfl.launcher.data.AppInfo
@@ -84,6 +87,10 @@ internal fun CategoriesView(
     val areas = remember { linkedMapOf<String, (Offset) -> DropPosition.Library?>() }
     val owner = remember { Any() }
     val bounds = remember { WindowBounds() }
+    val windowWidthPx = LocalWindowInfo.current.containerSize.width
+    var gridWidthPx by remember(windowWidthPx) { mutableIntStateOf(windowWidthPx) }
+    val density = LocalDensity.current
+    val cardWidth = with(density) { ((gridWidthPx.toDp() - 44.dp - 24.dp) / 2f).coerceAtLeast(0.dp) }
     DisposableEffect(drag) {
         if (drag != null) drag.libraryTargets[owner] = { point -> areas.values.firstNotNullOfOrNull { it(point) } }
         onDispose { drag?.libraryTargets?.remove(owner) }
@@ -93,7 +100,11 @@ internal fun CategoriesView(
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         state = state,
-        modifier = modifier.fillMaxSize().then(bounds.modifier).onGloballyPositioned { drag?.refreshTarget() },
+        modifier = modifier
+            .fillMaxSize()
+            .onSizeChanged { if (it.width > 0 && it.width != gridWidthPx) gridWidthPx = it.width }
+            .then(bounds.modifier)
+            .then(if (drag?.isDragging == true) Modifier.onGloballyPositioned { drag.refreshTarget() } else Modifier),
         contentPadding = PaddingValues(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -101,7 +112,7 @@ internal fun CategoriesView(
         item(key = "header", span = { GridItemSpan(2) }) { header() }
         // Group ids never collide with each other: system, user and smart ids have their own forms.
         items(library.cards, key = { "group:${it.id}" }) { group ->
-            CategoryCard(group, onOpenGroup = { onOpenGroup(group.id) }, callbacks = callbacks, drag = drag, areas = areas)
+            CategoryCard(group, cardWidth, onOpenGroup = { onOpenGroup(group.id) }, callbacks = callbacks, drag = drag, areas = areas)
         }
     }
 }

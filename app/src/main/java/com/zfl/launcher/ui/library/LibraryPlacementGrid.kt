@@ -43,11 +43,12 @@ internal fun LibraryPlacementGrid(
     groupId: String? = null,
 ) {
     val picked = (drag?.session?.takeIf { it.active }?.entry as? AppEntry)?.app
-    val rest = remember(apps, picked?.key) { apps.filter { it.key != picked?.key } }
+    val rest = remember(apps, picked?.key) { if (picked == null) apps else apps.filter { it.key != picked.key } }
     val position = (drag?.target as? DropPosition.Library)?.takeIf { it.groupId == groupId }
     val gap = position?.beforeKey?.let { key -> rest.indexOfFirst { it.key == key }.takeIf { it >= 0 } } ?: rest.size
     val slots = remember(rest, picked, gap) {
-        rest.map<AppInfo, AppInfo?> { it }.toMutableList().apply { if (picked != null) add(gap, null) }
+        if (picked == null) rest
+        else rest.map<AppInfo, AppInfo?> { it }.toMutableList().apply { add(gap, null) }
     }
     val currentRest by rememberUpdatedState(rest)
     val firstCell = if (header == null) 0 else 1
@@ -84,7 +85,10 @@ internal fun LibraryPlacementGrid(
     LazyVerticalGrid(
         columns = GridCells.Fixed(Tokens.LibraryColumns),
         state = state,
-        modifier = modifier.fillMaxSize().then(bounds.modifier).onGloballyPositioned { drag?.refreshTarget() },
+        modifier = modifier
+            .fillMaxSize()
+            .then(bounds.modifier)
+            .then(if (drag?.isDragging == true) Modifier.onGloballyPositioned { drag.refreshTarget() } else Modifier),
         contentPadding = PaddingValues(start = 12.dp, end = 12.dp,
             top = if (header == null) badgeOverhang(Tokens.IconSize) else 12.dp, bottom = if (groupId == null) 24.dp else 0.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
