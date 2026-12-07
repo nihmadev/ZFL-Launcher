@@ -11,8 +11,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.layer.CompositingStrategy as LayerCompositingStrategy
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
@@ -21,7 +25,10 @@ import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.node.requireGraphicsContext
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.ceil
 import kotlin.math.min
 import com.zfl.launcher.ui.theme.LiquidGlassTokens
 
@@ -59,6 +66,21 @@ internal class GlassNode(
     private val frame = LiquidGlassFrame()
     private var liquidDrawn = false
 
+    // Cached offscreen Liquid glass backdrop when stationary (e.g. dock and pill during swipes).
+    private var liquidLayer: GraphicsLayer? = null
+    private var liquidCacheValid = false
+    private var prevDrawPos = Offset.Unspecified
+    private var cachedSource: GlassSource? = null
+    private var cachedStyle: GlassStyle? = null
+    private var cachedSize = Size.Unspecified
+    private var cachedPos = Offset.Unspecified
+    private var cachedShape: Shape? = null
+    private var cachedTint = Color.Unspecified
+    private var cachedStroke = Color.Unspecified
+    private var cachedProfile: GlassProfile? = null
+    private var cachedDirection = LayoutDirection.Ltr
+    private var cachedLightAngle = 0f
+
     // Background brightness under the element, recomputed when it moves or the wallpaper changes.
     private var toneValid = false
     private var toneSource: GlassSource? = null
@@ -78,20 +100,30 @@ internal class GlassNode(
     }
 
     fun update(shape: Shape, tint: Color, stroke: Color, profile: GlassProfile) {
+        var changed = false
         if (shape != this.shape) {
             this.shape = shape
             outlineValid = false
+            changed = true
         }
         if (tint != this.tint) {
             this.tint = tint
             toneValid = false
+            changed = true
         }
-        this.stroke = stroke
+        if (stroke != this.stroke) {
+            this.stroke = stroke
+            changed = true
+        }
         if (profile != this.profile) {
             this.profile = profile
             if (isAttached) syncTouchNode()
+            changed = true
         }
-        invalidateDraw()
+        if (changed) {
+            liquidCacheValid = false
+            invalidateDraw()
+        }
     }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
@@ -110,6 +142,7 @@ internal class GlassNode(
             outlineSize = size
             outlineDirection = layoutDirection
             outlineValid = true
+            liquidCacheValid = false
             frosted.onResize()
         }
         // Read in the draw phase, so a new wallpaper, style or light redraws this node.
@@ -120,18 +153,21 @@ internal class GlassNode(
         if (style.mode == GlassMode.Liquid && source?.sharp != null && Build.VERSION.SDK_INT >= LIQUID_GLASS_MIN_SDK) {
             // A pressed button grows and follows the finger, content included; the hit area stays put.
             if (press.measure(size.width, size.height, LiquidGlassTokens.PressGrow.toPx(), LiquidGlassTokens.DragStretch.toPx())) {
+                liquidCacheValid = false
                 withTransform({
                     translate(press.translationX, press.translationY)
                     scale(press.scaleX, press.scaleY, center)
                 }) {
-                    liquidDrawn = drawLiquid(source, style)
+                    liquidDrawn = drawLiquidDirect(source, style)
                     if (liquidDrawn) this@draw.drawContent()
                 }
             } else {
-                liquidDrawn = drawLiquid(source, style)
+                liquidDrawn = drawLiquidCachedOrDirect(source, style)
                 if (liquidDrawn) drawContent()
             }
             if (liquidDrawn) return
+        } else {
+            releaseLiquidLayer()
         }
 
         // Frosted, or the flat tint without a wallpaper.
@@ -144,7 +180,77 @@ internal class GlassNode(
     }
 
     @RequiresApi(LIQUID_GLASS_MIN_SDK)
-    private fun DrawScope.drawLiquid(source: GlassSource, style: GlassStyle): Boolean {
+    private fun ContentDrawScope.drawLiquidCachedOrDirect(source: GlassSource, style: GlassStyle): Boolean {
+        if (frame.outline == null || source.body == null) return false
+        val lightAngle = currentValueOf(LocalGlassLight).angle
+        val moving = prevDrawPos != windowPos
+        prevDrawPos = windowPos
+        if (moving) {
+            liquidCacheValid = false
+            return drawLiquidDirect(source, style, lightAngle)
+        }
+        val margin = LiquidGlassTokens.ShadowRadius.toPx() + LiquidGlassTokens.ShadowOffsetY.toPx()
+        val w = ceil(size.width + margin * 2f).toInt()
+        val h = ceil(size.height + margin * 2f).toInt()
+        if (w <= 0 || h <= 0) return false
+        val layer = liquidLayer ?: requireGraphicsContext().createGraphicsLayer().also {
+            it.compositingStrategy = LayerCompositingStrategy.Offscreen
+            liquidLayer = it
+        }
+        val hit = liquidCacheValid &&
+            source === cachedSource &&
+            style == cachedStyle &&
+            size == cachedSize &&
+            windowPos == cachedPos &&
+            shape == cachedShape &&
+            tint == cachedTint &&
+            stroke == cachedStroke &&
+            profile == cachedProfile &&
+            layoutDirection == cachedDirection &&
+            lightAngle == cachedLightAngle
+        if (!hit) {
+            prepareFrame(source, style, lightAngle)
+            val painter = liquid ?: LiquidGlassPainter().also { liquid = it }
+            var ok = false
+            layer.record(size = IntSize(w, h)) {
+                translate(margin, margin) {
+                    ok = with(painter) { draw(frame, source) }
+                }
+            }
+            if (!ok) {
+                liquidCacheValid = false
+                return false
+            }
+            liquidCacheValid = true
+            cachedSource = source
+            cachedStyle = style
+            cachedSize = size
+            cachedPos = windowPos
+            cachedShape = shape
+            cachedTint = tint
+            cachedStroke = stroke
+            cachedProfile = profile
+            cachedDirection = layoutDirection
+            cachedLightAngle = lightAngle
+        }
+        translate(-margin, -margin) {
+            drawLayer(layer)
+        }
+        return true
+    }
+
+    @RequiresApi(LIQUID_GLASS_MIN_SDK)
+    private fun DrawScope.drawLiquidDirect(
+        source: GlassSource,
+        style: GlassStyle,
+        lightAngle: Float = currentValueOf(LocalGlassLight).angle,
+    ): Boolean {
+        prepareFrame(source, style, lightAngle)
+        val painter = liquid ?: LiquidGlassPainter().also { liquid = it }
+        return with(painter) { draw(frame, source) }
+    }
+
+    private fun DrawScope.prepareFrame(source: GlassSource, style: GlassStyle, lightAngle: Float) {
         updateTone(source, style)
         val rimToken = when (profile) {
             GlassProfile.Panel -> LiquidGlassTokens.PanelRim
@@ -162,13 +268,11 @@ internal class GlassNode(
         )
         frame.highlight = stroke
         frame.edge = style.edge
-        frame.lightAngle = currentValueOf(LocalGlassLight).angle
+        frame.lightAngle = lightAngle
         val touch = press.touch
         frame.touchX = touch.x
         frame.touchY = touch.y
         frame.touchAmount = press.amount.coerceIn(0f, 1f)
-        val painter = liquid ?: LiquidGlassPainter().also { liquid = it }
-        return with(painter) { draw(frame, source) }
     }
 
     /** Recomputes the tint for the background brightness only when something it depends on changed. */
@@ -201,10 +305,17 @@ internal class GlassNode(
         }
     }
 
+    private fun releaseLiquidLayer() {
+        liquidLayer?.let { requireGraphicsContext().releaseGraphicsLayer(it) }
+        liquidLayer = null
+        liquidCacheValid = false
+    }
+
     /** Frosted glass has nothing to light up: its buttons don't react. */
     private fun touchEnabled(): Boolean = liquidDrawn
 
     override fun onDetach() {
+        releaseLiquidLayer()
         press.reset()
     }
 }

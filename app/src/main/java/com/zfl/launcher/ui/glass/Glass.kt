@@ -118,6 +118,8 @@ internal class FrostedGlass {
     private val matrix = android.graphics.Matrix()
     private var strokeBrush: Brush? = null
     private var strokeColor: Color = Color.Unspecified
+    private var strokeWidthPx: Float = -1f
+    private var strokeStyle: Stroke? = null
 
     /** Fills [path] with the wallpaper under [windowPos] tinted by [color], or a flat tint without [source]. */
     fun DrawScope.drawBody(path: Path, source: GlassSource?, color: Color, windowPos: Offset, fallback: Color) {
@@ -152,7 +154,13 @@ internal class FrostedGlass {
             strokeBrush = it
             strokeColor = stroke
         }
-        drawPath(path, brush, style = Stroke(Tokens.GlassStrokeWidth.toPx()))
+        val widthPx = Tokens.GlassStrokeWidth.toPx()
+        val style = strokeStyle?.takeIf { strokeWidthPx == widthPx }
+            ?: Stroke(widthPx).also {
+                strokeStyle = it
+                strokeWidthPx = widthPx
+            }
+        drawPath(path, brush, style = style)
     }
 
     /** The gradient spans the element's height, so it is rebuilt after a resize. */

@@ -58,11 +58,21 @@ float sdf(float2 p, out float2 normal) {
     float2 q = abs(p) - size * 0.5 + a;
     float2 s = float2(p.x > 0.0 ? 1.0 : -1.0, p.y > 0.0 ? 1.0 : -1.0);
     if (q.x > 0.0 && q.y > 0.0) {
+        if (exponent <= 2.01) {
+            float lq = length(q);
+            normal = s * (q / max(lq, 1e-5));
+            return lq - a;
+        }
         float2 u = q / a;
-        float norm = pow(pow(u.x, exponent) + pow(u.y, exponent), 1.0 / exponent);
-        float2 g = pow(u / norm, float2(exponent - 1.0));
-        float len = length(g);
-        normal = s * g / len;
+        float pm1 = exponent - 1.0;
+        float px = pow(u.x, pm1);
+        float py = pow(u.y, pm1);
+        float sNorm = max(px * u.x + py * u.y, 1e-12);
+        float norm = pow(sNorm, 1.0 / exponent);
+        float2 g0 = float2(px, py);
+        float len0 = max(length(g0), 1e-12);
+        normal = s * g0 / len0;
+        float len = len0 * (norm / sNorm);
         return (norm - 1.0) * a / len;
     }
     if (q.x > q.y) {
@@ -98,10 +108,12 @@ half4 main(float2 fragCoord) {
     float coverage = clamp(0.5 - d, 0.0, 1.0);
     float shadowAlpha = 0.0;
     if (coverage < 1.0) {
-        float2 shadowNormal;
-        float ds = sdf(fragCoord - float2(0.0, shadowShape.y) - size * 0.5, shadowNormal);
-        float fade = 1.0 - clamp(ds / shadowShape.x, 0.0, 1.0);
-        shadowAlpha = shadowOpacity * fade * fade * (1.0 - coverage);
+        if (d < shadowShape.x + abs(shadowShape.y)) {
+            float2 shadowNormal;
+            float ds = sdf(fragCoord - float2(0.0, shadowShape.y) - size * 0.5, shadowNormal);
+            float fade = 1.0 - clamp(ds / shadowShape.x, 0.0, 1.0);
+            shadowAlpha = shadowOpacity * fade * fade * (1.0 - coverage);
+        }
         if (coverage <= 0.0) {
             return half4(0.0, 0.0, 0.0, half(shadowAlpha));
         }
@@ -126,7 +138,11 @@ half4 main(float2 fragCoord) {
 
     // Specular rim: bright where the edge faces the light, weaker on the opposite side.
     float facing = dot(n, lightDir);
-    float lit = pow(max(facing, 0.0), specular.w) + specular.y * pow(max(-facing, 0.0), specular.w);
+    float fPos = max(facing, 0.0);
+    float fNeg = max(-facing, 0.0);
+    float lit = (specular.w == 2.0)
+        ? (fPos * fPos + specular.y * fNeg * fNeg)
+        : (pow(fPos, specular.w) + specular.y * pow(fNeg, specular.w));
     float edge = 1.0 - clamp(depth / specular.x, 0.0, 1.0);
     float rim = edge * edge * (specular.z + lit) + optics.w * bend * lit;
     col += rimColor.rgb * (rimColor.a * rim) + touchLight(fragCoord);

@@ -1,5 +1,6 @@
 package com.zfl.launcher.ui.shape
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.LayoutDirection
  * Create it either with a fixed radius (`ContinuousRoundedShape(16.dp)`) or with a
  * radius relative to the shorter side (`ContinuousRoundedShape.ratio(0.225f)`).
  */
+@Immutable
 class ContinuousRoundedShape private constructor(
     private val radiusDp: Dp?,
     private val radiusRatio: Float?,
@@ -68,6 +70,7 @@ fun iconOutline(w: Float, h: Float, cornerRatio: Float): Path {
 }
 
 /** Icon shape with the user's corner ratio, see [iconOutline]. */
+@Immutable
 data class IconShape(val cornerRatio: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
         Outline.Generic(iconOutline(size.width, size.height, cornerRatio))
