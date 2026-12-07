@@ -18,10 +18,10 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,16 +33,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -51,20 +50,17 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.zfl.launcher.R
 import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.data.HomeEntry
-import com.zfl.launcher.data.WidgetEntry
-import com.zfl.launcher.ui.widgets.WidgetBody
 import androidx.compose.ui.unit.DpSize
 import com.zfl.launcher.data.PlaceholderEntry
 import com.zfl.launcher.data.itemAtCell
@@ -73,12 +69,16 @@ import com.zfl.launcher.data.span
 import com.zfl.launcher.ui.glass.GlassProfile
 import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.icon.AppIconImage
+import com.zfl.launcher.ui.library.WindowBounds
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.theme.Tokens
 import kotlin.math.roundToInt
 import com.zfl.launcher.ui.theme.launcherHaptics
 import com.zfl.launcher.ui.theme.Haptics
 import com.zfl.launcher.ui.theme.Motion
+
+private val PromptGlassShape = ContinuousRoundedShape(20.dp)
+private val PillGlassShape = ContinuousRoundedShape(Tokens.PillHeight / 2)
 
 /** One home screen page; long-press on empty space enters edit mode, a tap leaves it. */
 @Composable
@@ -88,7 +88,8 @@ internal fun PageContent(
     grid: GridSpec,
     metrics: AreaMetrics,
     cells: Map<String, Int>,
-    isCurrent: Boolean,
+    isCurrent: () -> Boolean,
+    activeDrag: Boolean,
     editMode: Boolean,
     drag: DragController,
     liftedId: String?,
@@ -106,31 +107,35 @@ internal fun PageContent(
 ) {
     val density = LocalDensity.current
     val haptic = launcherHaptics()
-    var origin by remember { mutableStateOf(Offset.Zero) }
-    var geometry by remember { mutableStateOf<GridGeometry?>(null) }
+    val pageBounds = remember { WindowBounds() }
+    val geometryRef = remember { arrayOfNulls<() -> GridGeometry>(1) }
     val settings = LocalSettingsState.current
-    val currentEntries by rememberUpdatedState(entries)
-    val currentCells by rememberUpdatedState(cells)
     val currentAction by rememberUpdatedState(onAction)
     val currentBehavior by rememberUpdatedState(behavior)
     val window = LocalWindowInfo.current
     val enabled = gesturesEnabled && !editMode && window.isWindowFocused
     val currentEnabled by rememberUpdatedState(enabled)
+    val spans = remember(entries) { entries.map { it.span } }
+    val packedCells = remember(spans, grid, entries, cells) {
+        packCells(spans, grid, entries.map { cells[it.id] })
+    }
+    val currentSpans by rememberUpdatedState(spans)
+    val currentPacked by rememberUpdatedState(packedCells)
     // Icons handle their own gestures; the page only reacts to touches on empty space.
     fun isOnIcon(local: Offset): Boolean {
-        val grid = geometry ?: return false
-        val p = origin + local
-        val inside = p.x >= grid.origin.x && p.y >= grid.origin.y &&
-            p.x < grid.origin.x + grid.cellWidth * grid.columns && p.y < grid.origin.y + grid.cellHeight * grid.rows
+        val gridGeometry = geometryRef[0]?.invoke() ?: return false
+        val p = pageBounds.position() + local
+        val inside = p.x >= gridGeometry.origin.x && p.y >= gridGeometry.origin.y &&
+            p.x < gridGeometry.origin.x + gridGeometry.cellWidth * gridGeometry.columns &&
+            p.y < gridGeometry.origin.y + gridGeometry.cellHeight * gridGeometry.rows
         if (!inside) return false
-        val spans = currentEntries.map { it.span }
-        return itemAtCell(spans, packCells(spans, grid.grid, currentEntries.map { currentCells[it.id] }), grid.cellAt(p), grid.grid) != null
+        return itemAtCell(currentSpans, currentPacked, gridGeometry.cellAt(p), gridGeometry.grid) != null
     }
 
     Box(
         modifier
             .fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInWindow() }
+            .then(pageBounds.modifier)
             .pointerInput(editMode, enabled, behavior.emptyDoubleTap) {
                 detectTapGestures(
                     onDoubleTap = if (enabled && behavior.emptyDoubleTap != HomeAction.None) ({ p ->
@@ -160,14 +165,20 @@ internal fun PageContent(
             margins = settings.gridMargins,
             alignment = settings.gridAlignment,
             cells = cells,
+            activeDrag = activeDrag,
             header = if (showGlassPrompt) ({ GlassPrompt(onGlassPrompt) }) else null,
-            onGeometry = {
-                geometry = it
-                if (isCurrent) drag.updatePageGrid(it)
+            onGeometry = { provider ->
+                geometryRef[0] = provider
+                if (activeDrag && isCurrent()) drag.updatePageGrid(provider())
             },
             dropOrigin = drag::takeDropOrigin,
         ) { entry, slot ->
             if (entry is PageWidgetEntry) {
+                val slotSize = if (slot.cellWidth.isSpecified && slot.cellHeight.isSpecified) {
+                    DpSize(slot.cellWidth * entry.span.columns, slot.cellHeight * entry.span.rows)
+                } else {
+                    DpSize.Unspecified
+                }
                 HomeWidget(
                     entry = entry,
                     slot = slot,
@@ -177,6 +188,7 @@ internal fun PageContent(
                     // No name under widgets: the widget itself says what it is.
                     withLabel = false,
                     draggable = true,
+                    slotSize = slotSize,
                     hidden = entry.id == liftedId,
                     mergeTarget = drag.mergeArmed && drag.mergeCandidate == entry.id,
                 )
@@ -260,7 +272,7 @@ internal fun GlassPrompt(onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp)
-            .glass(ContinuousRoundedShape(20.dp))
+            .glass(PromptGlassShape)
             .clickable(onClick = onClick)
             .padding(16.dp),
     ) {
@@ -286,15 +298,16 @@ internal fun PagePill(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val current = pager.currentPage - firstPage
     // Dots in edit mode, while swiping and away from the first page; "Search" otherwise.
-    val showDots = pageCount > 1 && (editMode || pager.isScrollInProgress || current != 0)
+    val showDots by remember(pager, firstPage, pageCount, editMode) {
+        derivedStateOf { pageCount > 1 && (editMode || pager.isScrollInProgress || pager.currentPage != firstPage) }
+    }
     AnimatedContent(
         targetState = showDots,
         transitionSpec = { fadeIn(Motion.fade()) togetherWith fadeOut(Motion.fade()) },
         modifier = modifier
             .height(Tokens.PillHeight)
-            .glass(ContinuousRoundedShape(Tokens.PillHeight / 2), profile = GlassProfile.Button)
+            .glass(PillGlassShape, profile = GlassProfile.Button)
             .clickable(interactionSource = null, indication = null, enabled = !showDots, onClick = onSearch),
         label = "pill",
     ) { dots ->
@@ -306,15 +319,20 @@ internal fun PagePill(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (dots) {
-                repeat(pageCount) { i ->
-                    Box(
-                        Modifier
-                            .size(7.dp)
-                            .background(
-                                if (i == current) Color.White else Color.White.copy(alpha = 0.35f),
-                                CircleShape,
-                            ),
-                    )
+                val dotColor = Tokens.TextPrimary
+                val dotInactiveColor = dotColor.copy(alpha = 0.35f)
+                val dotsWidth = 7.dp * pageCount + 8.dp * (pageCount - 1).coerceAtLeast(0)
+                Canvas(Modifier.width(dotsWidth).height(7.dp)) {
+                    val radius = 3.5.dp.toPx()
+                    val step = 15.dp.toPx()
+                    val current = pager.currentPage - firstPage
+                    repeat(pageCount) { i ->
+                        drawCircle(
+                            color = if (i == current) dotColor else dotInactiveColor,
+                            radius = radius,
+                            center = Offset(radius + i * step, center.y),
+                        )
+                    }
                 }
             } else {
                 Icon(Icons.Filled.Search, null, tint = Tokens.TextPrimary, modifier = Modifier.size(14.dp))

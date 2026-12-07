@@ -28,28 +28,23 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.data.GridSpec
 import com.zfl.launcher.settings.GridAlignment
@@ -68,6 +63,7 @@ import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
 import com.zfl.launcher.ui.icon.groupBadgeModifier
+import com.zfl.launcher.ui.library.WindowBounds
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.shape.IconShape
 import com.zfl.launcher.ui.theme.Tokens
@@ -86,7 +82,8 @@ internal val SlotSpring = Motion.settle<IntOffset>()
  *
  * @param header optional content above the grid (e.g. the glass access prompt); its height
  *   is taken out of the grid's area.
- * @param onGeometry receives the window-space grid layout (used for drag and drop hit tests).
+ * @param activeDrag whether a home drag session is active and needs live [onGloballyPositioned] updates.
+ * @param onGeometry receives a lazy provider of the window-space grid layout (used for hit tests and drag).
  * @param dropOrigin returns where a just-dropped item was released, to animate it from there.
  */
 @Composable
@@ -97,8 +94,9 @@ fun IconGrid(
     modifier: Modifier = Modifier,
     margins: GridMargins = GridMargins.Default,
     alignment: GridAlignment = GridAlignment.Top,
+    activeDrag: Boolean = false,
     header: (@Composable () -> Unit)? = null,
-    onGeometry: ((GridGeometry) -> Unit)? = null,
+    onGeometry: ((() -> GridGeometry) -> Unit)? = null,
     dropOrigin: (String) -> Offset? = { null },
     cells: Map<String, Int> = emptyMap(),
     item: @Composable (HomeEntry, IconSlot) -> Unit,
@@ -120,24 +118,34 @@ fun IconGrid(
             val cellHeightPx = with(density) { frame.cellHeight.toPx() }
             val iconPx = with(density) { frame.iconSize.toPx() }
             val widthPx = cellWidthPx * grid.columns
-            var originInWindow by remember { mutableStateOf(Offset.Zero) }
+            val gridBounds = remember { WindowBounds() }
+            val geometryProvider = remember(gridBounds, cellWidthPx, cellHeightPx, grid, iconPx, rtl) {
+                { GridGeometry(gridBounds.position(), cellWidthPx, cellHeightPx, grid, iconPx, rtl) }
+            }
+            if (onGeometry != null) {
+                SideEffect { onGeometry(geometryProvider) }
+            }
+            val geometryModifier = if (onGeometry != null && activeDrag) {
+                Modifier.onGloballyPositioned { onGeometry(geometryProvider) }
+            } else {
+                Modifier
+            }
             Box(
                 Modifier
                     .padding(start = frame.side, top = frame.top)
                     .size(frame.width, frame.height)
-                    .onGloballyPositioned { coordinates ->
-                        originInWindow = coordinates.positionInWindow()
-                        onGeometry?.invoke(GridGeometry(originInWindow, cellWidthPx, cellHeightPx, grid, iconPx, rtl))
-                    },
+                    .then(gridBounds.modifier)
+                    .then(geometryModifier),
             ) {
                 fun slotOffset(cell: Int) = IntOffset(
                     (grid.columnOf(cell) * cellWidthPx).roundToInt(),
                     (grid.rowOf(cell) * cellHeightPx).roundToInt(),
                 )
                 // Widgets take several cells; apps flow around them (see packCells).
-                val spans = entries.map { it.span }
-                val preferred = entries.map { cells[it.id] }
-                val placed = remember(spans, grid, preferred) { packCells(spans, grid, preferred) }
+                val spans = remember(entries) { entries.map { it.span } }
+                val placed = remember(spans, grid, entries, cells) {
+                    packCells(spans, grid, entries.map { cells[it.id] })
+                }
                 entries.forEachIndexed { index, entry ->
                     val cell = placed[index] ?: return@forEachIndexed
                     val span = spans[index]
@@ -146,6 +154,7 @@ fun IconGrid(
                             target = slotOffset(cell),
                             initial = dropOrigin(entry.id)?.let { origin ->
                                 // The released icon's top-left → this slot's start (offsets mirror in RTL).
+                                val originInWindow = gridBounds.position()
                                 val left = origin.x - originInWindow.x - (cellWidthPx - iconPx) / 2
                                 val x = if (rtl) widthPx - left - cellWidthPx * span.columns else left
                                 IntOffset(x.roundToInt(), (origin.y - originInWindow.y).roundToInt())

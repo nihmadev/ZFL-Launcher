@@ -109,9 +109,10 @@ private val PressedDim = ColorFilter.tint(Color.Black.copy(alpha = 0.3f), BlendM
 /** Name under an icon at [scale] × the label size, in sp, so the system font size applies too. */
 @Composable
 fun IconLabel(text: String, scale: Float = LocalSettingsState.current.labelScale) {
+    val style = remember(scale) { iconLabelStyle(scale) }
     Text(
         text = text,
-        style = iconLabelStyle(scale),
+        style = style,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )

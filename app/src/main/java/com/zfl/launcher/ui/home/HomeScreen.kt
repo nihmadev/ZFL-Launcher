@@ -129,9 +129,12 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     }
 
     // While dragging, show the layout with a gap where the item would land.
+    val dragActive = drag.session != null
     val pages = if (drag.isDragging) drag.previewPages() else state.pages
     val dock = if (drag.isDragging) drag.previewDock() else state.dock
-    val pageMap = HomePages(pages.size, settings.homeBehavior.showToday, settings.appLibrary)
+    val pageMap = remember(pages.size, settings.homeBehavior.showToday, settings.appLibrary) {
+        HomePages(pages.size, settings.homeBehavior.showToday, settings.appLibrary)
+    }
     SideEffect {
         val previous = pagerMap.value
         when {
@@ -143,6 +146,10 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
         }
         pagerMap.value = pageMap
     }
+    LaunchedEffect(pager, drag) {
+        snapshotFlow { if (drag.isDragging) null else pager.currentPage - pagerMap.value.firstHome }
+            .collect { page -> if (page != null) drag.currentPage = page }
+    }
     val windowWidth = LocalWindowInfo.current.containerSize.width.toFloat()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     // Each area resolves its own icon size and names; the pages leave room for the dock it measures.
@@ -153,7 +160,6 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     SideEffect {
         drag.state = state
         drag.pageMap = pageMap
-        drag.currentPage = pager.currentPage - pageMap.firstHome
         drag.screenWidth = windowWidth
         drag.rtl = rtl
         drag.dockCapacity = settings.dockSlots
@@ -182,6 +188,11 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val widgetMenu = remember { widgetMenuActions(vm, actions) }
 
     val dispatcher = remember(vm, actions, drag, pager, scope) { homeDispatcher(vm, actions, drag, pager, scope) }
+    val onPageAction = remember(dispatcher, vm, drag) {
+        { action: com.zfl.launcher.settings.HomeAction ->
+            dispatcher.execute(action, vm.settings.state.value.appLibrary, vm.globalGestureBlocked(drag))
+        }
+    }
     LaunchedEffect(dispatcher) {
         vm.homePressed.collect {
             val prefs = vm.settings.state.value
@@ -257,8 +268,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .recordHomeContent(homeLayer, blur, hasWallpaper = homeWallpaper != null)
-                    .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility),
+                    .recordHomeContent(homeLayer, blur, hasWallpaper = homeWallpaper != null),
             ) {
                 HorizontalPager(
                     state = pager,
@@ -278,6 +288,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             onExitEdit = vm::exitEditMode,
                             modifier = Modifier
                                 .pageTransition(settings.pageTransition) { (page - pager.currentPage) - pager.currentPageOffsetFraction }
+                                .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                                 .padding(top = editInset)
                                 .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility),
                         )
@@ -291,8 +302,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             onViewChange = vm.library::setView,
                             callbacks = libraryCallbacks,
                             drag = drag,
-                            modifier = Modifier.padding(top = editInset)
-                                .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility),
+                            modifier = Modifier.padding(top = editInset),
                         )
                         return@HorizontalPager
                     }
@@ -304,7 +314,8 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         grid = state.grid,
                         metrics = homeMetrics,
                         cells = if (drag.isDragging) drag.previewCells() else state.cells,
-                        isCurrent = page == pager.currentPage,
+                        isCurrent = remember(pager, page) { { page == pager.currentPage } },
+                        activeDrag = dragActive,
                         editMode = editMode,
                         drag = drag,
                         liftedId = liftedId,
@@ -317,11 +328,12 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         onExitEdit = vm::exitEditMode,
                         behavior = settings.homeBehavior,
                         gesturesEnabled = !vm.globalGestureBlocked(drag),
-                        onAction = { dispatcher.execute(it, vm.settings.state.value.appLibrary, vm.globalGestureBlocked(drag)) },
+                        onAction = onPageAction,
                         modifier = Modifier
                             .pageTransition(settings.pageTransition) {
                                 (page - pager.currentPage) - pager.currentPageOffsetFraction
                             }
+                            .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                             .padding(top = editInset, bottom = settings.bottomBarHeight(dockMetrics.labelBlock))
                             .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility),
                     )
@@ -361,6 +373,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         slots = settings.dockSlots,
                         height = settings.dockHeight(dockMetrics.labelBlock),
                         background = settings.dockBackground,
+                        activeDrag = dragActive,
                         onBounds = { drag.dockBounds = it },
                         dropOrigin = drag::takeDropOrigin,
                     ) { entry, slot ->

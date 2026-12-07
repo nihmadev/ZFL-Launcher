@@ -38,8 +38,12 @@ fun Modifier.recordHomeContent(layer: GraphicsLayer, progress: State<Float>, has
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
     .drawWithContent {
-        layer.record { this@drawWithContent.drawContent() }
-        drawLayer(layer)
+        if (progress.value <= 0f) {
+            drawContent()
+        } else {
+            layer.record { this@drawWithContent.drawContent() }
+            drawLayer(layer)
+        }
     }
 
 /** Blurs [wallpaper] and the recorded foreground together, then fades in the complete backdrop. */
@@ -64,9 +68,10 @@ fun BlurredHomeCopy(
                 alpha = p
                 // Without the effect a hidden copy costs nothing: an invisible node isn't drawn.
                 renderEffect = if (p > 0f) effect else null
-                clip = true
+                clip = p > 0f
             }
             .drawBehind {
+                if (progress.value <= 0f) return@drawBehind
                 // The preview is center-cropped to the full display at 1/3 scale. Keep that
                 // mapping when the keyboard resizes the window: crop, never squash the image.
                 if (wallpaper != null) {

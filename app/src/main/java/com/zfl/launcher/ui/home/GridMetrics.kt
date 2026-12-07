@@ -118,6 +118,9 @@ data class IconSlot(
     val width: Dp,
     val showLabel: Boolean,
     val labelScale: Float,
+    val cellWidth: Dp = Dp.Unspecified,
+    val cellHeight: Dp = Dp.Unspecified,
 )
 
-fun GridFrame.iconSlot(metrics: AreaMetrics): IconSlot = IconSlot(iconSize, itemWidth, showLabels, metrics.labelScale)
+fun GridFrame.iconSlot(metrics: AreaMetrics): IconSlot =
+    IconSlot(iconSize, itemWidth, showLabels, metrics.labelScale, cellWidth, cellHeight)

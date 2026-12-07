@@ -20,14 +20,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
+import com.zfl.launcher.ui.library.WindowBounds
 import com.zfl.launcher.ui.theme.launcherHaptics
 import androidx.compose.ui.unit.dp
 import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.data.HomeEntry
-import com.zfl.launcher.data.WidgetEntry
 import com.zfl.launcher.data.PlaceholderEntry
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
@@ -70,8 +68,8 @@ fun HomeIcon(
 ) {
     if (entry is PlaceholderEntry || entry is PageWidgetEntry) return
     val haptic = launcherHaptics()
-    var bounds by remember { mutableStateOf(Rect.Zero) }
-    var columnOrigin by remember { mutableStateOf(Offset.Zero) }
+    val iconBounds = remember { WindowBounds() }
+    val columnBounds = remember { WindowBounds() }
     var pressed by remember { mutableStateOf(false) }
     val currentEntry by rememberUpdatedState(entry)
     val currentCallbacks by rememberUpdatedState(callbacks)
@@ -86,13 +84,13 @@ fun HomeIcon(
                     val event = awaitPointerEvent()
                     val change = event.changes.firstOrNull { it.id == down.id } ?: break
                     if (!change.pressed) {
-                        currentCallbacks.onTap(currentEntry, bounds)
+                        currentCallbacks.onTap(currentEntry, iconBounds.current())
                         break
                     }
                     if ((change.position - start).getDistance() > viewConfiguration.touchSlop) {
                         change.consume()
                         haptic.performHapticFeedback(Haptics.Lift)
-                        currentCallbacks.onDragStart(currentEntry, bounds, columnOrigin + change.position)
+                        currentCallbacks.onDragStart(currentEntry, iconBounds.current(), columnBounds.current().topLeft + change.position)
                         break
                     }
                 }
@@ -106,10 +104,10 @@ fun HomeIcon(
                     tryAwaitRelease()
                     pressed = false
                 },
-                onTap = { currentCallbacks.onTap(currentEntry, bounds) },
+                onTap = { currentCallbacks.onTap(currentEntry, iconBounds.current()) },
                 onLongPress = { position ->
                     haptic.performHapticFeedback(Haptics.Lift)
-                    currentCallbacks.onLongPress(currentEntry, bounds, columnOrigin + position)
+                    currentCallbacks.onLongPress(currentEntry, iconBounds.current(), columnBounds.current().topLeft + position)
                 },
             )
         }
@@ -118,7 +116,7 @@ fun HomeIcon(
     Column(
         modifier
             .width(slot.width)
-            .onGloballyPositioned { columnOrigin = it.boundsInWindow().topLeft }
+            .then(columnBounds.modifier)
             .graphicsLayer { alpha = if (hidden) 0f else 1f }
             .jiggle(editMode, jiggleSeed)
             .then(gestures),
@@ -126,7 +124,7 @@ fun HomeIcon(
     ) {
         Box(contentAlignment = Alignment.Center) {
             MergeHalo(visible = mergeTarget && entry is AppEntry, size = slot.iconSize)
-            val iconModifier = Modifier.onGloballyPositioned { bounds = it.boundsInWindow() }
+            val iconModifier = iconBounds.modifier
             // Edit mode hides badges, as on iOS: nothing sits next to the "−" button.
             val badge = if (editMode) IconBadge.Hidden else IconBadge.Shown
             when (entry) {
@@ -136,7 +134,7 @@ fun HomeIcon(
             }
             if (editMode && entry is AppEntry) {
                 RemoveBadge(
-                    onClick = { callbacks.onRemove(entry) },
+                    onClick = { (currentEntry as? AppEntry)?.let(currentCallbacks::onRemove) },
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .offset(x = (-8).dp, y = (-8).dp),

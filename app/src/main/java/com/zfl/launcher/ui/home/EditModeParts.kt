@@ -153,8 +153,8 @@ fun RemoveAppDialog(app: AppInfo, onRemoveFromHome: () -> Unit, onUninstall: () 
             Modifier
                 .width(320.dp)
                 .clip(shape)
-                .background(Color(0xF02C2C2E))
-                .shapeBorder(1.dp, Color.White.copy(alpha = 0.12f), shape)
+                .background(Tokens.MenuBackground)
+                .shapeBorder(1.dp, Tokens.MenuStroke, shape)
                 .padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

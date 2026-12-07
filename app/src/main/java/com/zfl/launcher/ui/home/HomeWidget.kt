@@ -10,23 +10,21 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
+import com.zfl.launcher.ui.library.WindowBounds
 import com.zfl.launcher.ui.theme.launcherHaptics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.min
 import com.zfl.launcher.data.WidgetEntry
 import com.zfl.launcher.data.AppWidgetEntry
@@ -40,9 +38,8 @@ import com.zfl.launcher.ui.widgets.PageWidgetBody
 import androidx.compose.ui.platform.LocalContext
 import com.zfl.launcher.data.WidgetSize
 import com.zfl.launcher.ui.icon.IconLabel
-import com.zfl.launcher.ui.widgets.WidgetBody
-import com.zfl.launcher.ui.widgets.titleRes
 import com.zfl.launcher.ui.theme.Haptics
+import com.zfl.launcher.ui.widgets.titleRes
 
 /** What a [HomeWidget] reports back. Bounds and pointers are in window coordinates. */
 interface WidgetCallbacks {
@@ -99,11 +96,12 @@ fun HomeWidget(
     draggable: Boolean,
     modifier: Modifier = Modifier,
     slotInset: Dp? = null,
+    slotSize: DpSize = DpSize.Unspecified,
     hidden: Boolean = false,
     mergeTarget: Boolean = false,
 ) {
     val haptic = launcherHaptics()
-    var bounds by remember { mutableStateOf(Rect.Zero) }
+    val bounds = remember { WindowBounds() }
     val currentEntry by rememberUpdatedState(entry)
     val currentCallbacks by rememberUpdatedState(callbacks)
     val showLabel = withLabel && slot.showLabel
@@ -119,7 +117,8 @@ fun HomeWidget(
                     if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) {
                         change.consume()
                         haptic.performHapticFeedback(Haptics.Lift)
-                        currentCallbacks.onDragStart(currentEntry, bounds, bounds.topLeft + change.position)
+                        val rect = bounds.current()
+                        currentCallbacks.onDragStart(currentEntry, rect, rect.topLeft + change.position)
                         break
                     }
                 }
@@ -129,18 +128,19 @@ fun HomeWidget(
         Modifier.pointerInput(false) {
             detectTapGestures(
                 onTap = { p ->
-                    currentCallbacks.onTap(currentEntry, Offset(p.x / size.width, p.y / size.height), bounds)
+                    currentCallbacks.onTap(currentEntry, Offset(p.x / size.width, p.y / size.height), bounds.current())
                 },
                 onLongPress = { p ->
                     haptic.performHapticFeedback(Haptics.Lift)
-                    currentCallbacks.onLongPress(currentEntry, bounds, bounds.topLeft + p)
+                    val rect = bounds.current()
+                    currentCallbacks.onLongPress(currentEntry, rect, rect.topLeft + p)
                 },
             )
         }
     }
 
-    BoxWithConstraints(modifier, contentAlignment = Alignment.TopCenter) {
-        val body = widgetBodySize(DpSize(maxWidth, maxHeight), entry.span, entry.isSquare, slot.iconSize, showLabel, slotInset)
+    @Composable
+    fun Content(body: DpSize) {
         Column(
             Modifier
                 .graphicsLayer { alpha = if (hidden) 0f else 1f }
@@ -150,28 +150,28 @@ fun HomeWidget(
             Box(Modifier.stackMergeHighlight(mergeTarget)) {
                 val bodyModifier = Modifier
                     .size(body)
-                    .onGloballyPositioned { bounds = it.boundsInWindow() }
+                    .then(bounds.modifier)
                 if (entry is WidgetStackEntry) {
                     WidgetStackBody(
                         entry,
                         bodyModifier,
                         interactive = !editMode,
-                        onTap = { item, position -> currentCallbacks.onTap(item, position, bounds) },
-                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds, pointer) },
+                        onTap = { item, position -> currentCallbacks.onTap(item, position, bounds.current()) },
+                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds.current(), pointer) },
                         onSettled = { index -> currentCallbacks.onStackSettled(currentEntry.id, index) },
                     )
                 } else {
                     PageWidgetBody(
                         entry,
                         bodyModifier,
-                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds, pointer) },
+                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds.current(), pointer) },
                     )
                 }
                 // Our own gesture layer; over another app's widget (and a stack, which has its own) only in edit mode.
                 if (entry is WidgetEntry || editMode) Box(Modifier.matchParentSize().then(gestures))
                 if (editMode) {
                     RemoveBadge(
-                        onClick = { callbacks.onRemove(entry) },
+                        onClick = { currentCallbacks.onRemove(currentEntry) },
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .offset(x = (-8).dp, y = (-8).dp),
@@ -182,6 +182,16 @@ fun HomeWidget(
                 LabelSpacer()
                 IconLabel(widgetLabel(entry), scale = slot.labelScale)
             }
+        }
+    }
+
+    if (slotSize.isSpecified) {
+        Box(modifier, contentAlignment = Alignment.TopCenter) {
+            Content(widgetBodySize(slotSize, entry.span, entry.isSquare, slot.iconSize, showLabel, slotInset))
+        }
+    } else {
+        BoxWithConstraints(modifier, contentAlignment = Alignment.TopCenter) {
+            Content(widgetBodySize(DpSize(maxWidth, maxHeight), entry.span, entry.isSquare, slot.iconSize, showLabel, slotInset))
         }
     }
 }
