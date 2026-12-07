@@ -18,6 +18,7 @@ import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.shape.IconShape
 import com.zfl.launcher.ui.theme.LiquidGlassTokens
 import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.widgets.WidgetShape
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -31,6 +32,7 @@ internal fun glassOutlineOf(shape: Shape, size: Size, layoutDirection: LayoutDir
     val h = size.height
     return when (shape) {
         is ContinuousRoundedShape -> GlassOutline.continuous(w, h, shape.cornerRadius(size, density))
+        is WidgetShape -> GlassOutline.continuous(w, h, shape.cornerRadiusPx(size, density))
         is IconShape -> {
             val side = min(w, h)
             if (shape.cornerRatio <= CONTINUOUS_LIMIT_RATIO) {

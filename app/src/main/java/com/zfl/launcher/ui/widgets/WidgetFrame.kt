@@ -16,9 +16,7 @@ import com.zfl.launcher.data.PageWidgetEntry
 import com.zfl.launcher.data.WidgetStackEntry
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
@@ -26,12 +24,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import com.zfl.launcher.R
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.CalendarEvent
@@ -42,8 +47,11 @@ import com.zfl.launcher.data.WidgetKind
 import com.zfl.launcher.data.WidgetSize
 import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
+import com.zfl.launcher.ui.shape.continuousRect
 import com.zfl.launcher.ui.shape.shapeBorder
 import com.zfl.launcher.ui.theme.Tokens
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Size every widget is designed at (iOS widget points). The content is laid out at this
@@ -59,6 +67,28 @@ val WidgetSize.designSize: DpSize
 /** Corner radius at [designSize]; it scales with the widget. */
 private val WidgetRadius = 22.dp
 
+/** Continuous-corner shape whose radius scales proportionally from [WidgetSize.designSize]. */
+@Immutable
+internal class WidgetShape(val widgetSize: WidgetSize) : Shape {
+    fun cornerRadiusPx(size: Size, density: Density): Float = with(density) {
+        val design = widgetSize.designSize
+        val dw = design.width.toPx()
+        val dh = design.height.toPx()
+        val scale = if (dw > 0f && dh > 0f && size.width > 0f && size.height > 0f) {
+            min(size.width / dw, size.height / dh)
+        } else {
+            1f
+        }
+        WidgetRadius.toPx() * scale
+    }
+
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        Outline.Generic(continuousRect(size.width, size.height, cornerRadiusPx(size, density)))
+
+    override fun equals(other: Any?): Boolean = other is WidgetShape && other.widgetSize == widgetSize
+    override fun hashCode(): Int = widgetSize.hashCode()
+}
+
 /** Live data that widgets show. Provided once by the home screen. */
 @Immutable
 data class WidgetEnvironment(
@@ -70,6 +100,8 @@ data class WidgetEnvironment(
 
 val LocalWidgetEnvironment = compositionLocalOf { WidgetEnvironment() }
 
+private val SuggestionsGlassTint = Color.White.copy(alpha = 0.06f)
+
 /**
  * A widget's card filling the size given by [modifier]. The content is laid out on a canvas
  * with the design height (see [designSize]) and the card's aspect ratio, then scaled to the
@@ -77,26 +109,45 @@ val LocalWidgetEnvironment = compositionLocalOf { WidgetEnvironment() }
  */
 @Composable
 fun WidgetBody(entry: WidgetEntry, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+    val shape = remember(entry.size) { WidgetShape(entry.size) }
+    val clippedModifier = if (entry.kind == WidgetKind.Photo) {
+        // Photo widgets fill edge-to-edge; caching the clip inside its own layer avoids
+        // per-frame software mask texture uploads when swiping pages.
+        Modifier.graphicsLayer {
+            compositingStrategy = CompositingStrategy.Offscreen
+            this.shape = shape
+            clip = true
+        }
+    } else {
+        Modifier
+    }
+    Box(
+        modifier
+            .widgetBackground(entry, shape)
+            .then(clippedModifier),
+        contentAlignment = Alignment.Center,
+    ) {
         val design = entry.size.designSize
-        val scale = min(maxWidth / design.width.value, maxHeight / design.height.value).value
-        val canvas = DpSize(maxWidth / scale, maxHeight / scale)
-        val shape = ContinuousRoundedShape(WidgetRadius * scale)
-        Box(
-            Modifier
-                .fillMaxSize()
-                .widgetBackground(entry, shape)
-                .clip(shape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                Modifier
-                    .requiredSize(canvas)
-                    .graphicsLayer {
+        Layout(content = { WidgetContent(entry) }) { measurables, constraints ->
+            val dw = design.width.toPx()
+            val dh = design.height.toPx()
+            val maxW = if (constraints.hasBoundedWidth) constraints.maxWidth else dw.roundToInt()
+            val maxH = if (constraints.hasBoundedHeight) constraints.maxHeight else dh.roundToInt()
+            val scale = if (dw > 0f && dh > 0f) min(maxW / dw, maxH / dh) else 1f
+            val canvasW = if (scale > 0f) (maxW / scale).roundToInt().coerceAtLeast(1) else maxW
+            val canvasH = if (scale > 0f) (maxH / scale).roundToInt().coerceAtLeast(1) else maxH
+            val childConstraints = Constraints.fixed(canvasW, canvasH)
+            val placeables = measurables.map { it.measure(childConstraints) }
+            layout(maxW, maxH) {
+                placeables.forEach { placeable ->
+                    val x = (maxW - placeable.width) / 2
+                    val y = (maxH - placeable.height) / 2
+                    placeable.placeRelativeWithLayer(x, y) {
                         scaleX = scale
                         scaleY = scale
-                    },
-            ) { WidgetContent(entry) }
+                    }
+                }
+            }
         }
     }
 }
@@ -114,8 +165,8 @@ private fun WidgetContent(entry: WidgetEntry) {
 }
 
 @Composable
-private fun Modifier.widgetBackground(entry: WidgetEntry, shape: ContinuousRoundedShape): Modifier = when (entry.kind) {
-    WidgetKind.Suggestions -> glass(shape, tint = Color.White.copy(alpha = 0.06f))
+private fun Modifier.widgetBackground(entry: WidgetEntry, shape: Shape): Modifier = when (entry.kind) {
+    WidgetKind.Suggestions -> glass(shape, tint = SuggestionsGlassTint)
     WidgetKind.Weather -> {
         val forecast = LocalWidgetEnvironment.current.weather.forecast
         background(weatherBrush(forecast?.condition, forecast?.isDay ?: false), shape)

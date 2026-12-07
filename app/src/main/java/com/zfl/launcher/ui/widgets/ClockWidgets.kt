@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -69,7 +70,7 @@ internal fun rememberNow(stepMillis: Long): State<Long> {
 @Composable
 internal fun AnalogClockWidget() {
     val now = rememberNow(1000)
-    val measurer = rememberTextMeasurer()
+    val measurer = rememberTextMeasurer(cacheSize = 16)
     Box(Modifier.fillMaxSize().padding(8.dp)) {
         ClockDial(now, ZoneId.systemDefault(), measurer, seconds = true, Modifier.fillMaxSize())
     }
@@ -85,8 +86,9 @@ private val WorldCities = listOf(
 /** Medium "World Clock": the local time and three cities, with the hour difference. */
 @Composable
 internal fun WorldClockWidget() {
-    val now = rememberNow(1000)
-    val measurer = rememberTextMeasurer()
+    val secondNow = rememberNow(1000)
+    val minuteNow = rememberNow(60_000)
+    val measurer = rememberTextMeasurer(cacheSize = 16)
     val local = ZoneId.systemDefault()
     val zones = listOf(stringResource(R.string.city_now) to local) +
         WorldCities.map { (name, zone) -> stringResource(name) to ZoneId.of(zone) }
@@ -96,11 +98,11 @@ internal fun WorldClockWidget() {
     ) {
         zones.forEach { (name, zone) ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                ClockDial(now, zone, measurer, seconds = true, Modifier.size(78.dp))
+                ClockDial(secondNow, zone, measurer, seconds = true, Modifier.size(78.dp))
                 Spacer(Modifier.height(6.dp))
                 Text(name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(dayLabel(now.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
-                Text(offsetLabel(now.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(dayLabel(minuteNow.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(offsetLabel(minuteNow.value, zone, local), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
             }
         }
     }
@@ -126,15 +128,23 @@ private fun offsetLabel(now: Long, zone: ZoneId, local: ZoneId): String {
     return stringResource(R.string.clock_offset_hours, if (hours > 0) "+$hours" else hours.toString())
 }
 
+private class NumeralCache {
+    var radius: Float = -1f
+    var density: Float = -1f
+    var fontScale: Float = -1f
+    var layouts: List<TextLayoutResult> = emptyList()
+}
+
 /** An iOS-style analog dial: minute ticks, numerals 1–12, black hands, orange second hand. */
 @Composable
 private fun ClockDial(now: State<Long>, zone: ZoneId, measurer: TextMeasurer, seconds: Boolean, modifier: Modifier) {
     val numeralStyle = remember { TextStyle(color = ClockInk, fontWeight = FontWeight.Medium) }
+    val numeralCache = remember { NumeralCache() }
     Canvas(modifier) {
         val radius = size.minDimension / 2
         drawCircle(ClockFace, radius)
         drawTicks(radius)
-        drawNumerals(radius, measurer, numeralStyle)
+        drawNumerals(radius, measurer, numeralStyle, numeralCache)
         // Read the time here, in the draw phase: ticking redraws only this canvas.
         val time = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now.value), zone)
         val minutes = time.minute + time.second / 60f
@@ -164,12 +174,17 @@ private fun DrawScope.drawTicks(radius: Float) {
     }
 }
 
-private fun DrawScope.drawNumerals(radius: Float, measurer: TextMeasurer, style: TextStyle) {
-    val fontSize = (radius * 0.22f).toSp()
-    for (hour in 1..12) {
-        val angle = Math.toRadians(hour * 30.0 - 90)
-        val layout = measurer.measure(hour.toString(), style.copy(fontSize = fontSize))
-        val r = radius * 0.7f
+private fun DrawScope.drawNumerals(radius: Float, measurer: TextMeasurer, style: TextStyle, cache: NumeralCache) {
+    if (cache.radius != radius || cache.density != density || cache.fontScale != fontScale || cache.layouts.isEmpty()) {
+        val styled = style.copy(fontSize = (radius * 0.22f).toSp())
+        cache.layouts = (1..12).map { measurer.measure(it.toString(), styled) }
+        cache.radius = radius
+        cache.density = density
+        cache.fontScale = fontScale
+    }
+    val r = radius * 0.7f
+    cache.layouts.forEachIndexed { index, layout ->
+        val angle = Math.toRadians((index + 1) * 30.0 - 90)
         val x = center.x + (r * cos(angle)).toFloat() - layout.size.width / 2f
         val y = center.y + (r * sin(angle)).toFloat() - layout.size.height / 2f
         drawText(layout, topLeft = Offset(x, y))

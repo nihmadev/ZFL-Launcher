@@ -14,12 +14,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionInWindow
+import com.zfl.launcher.ui.library.WindowBounds
 import com.zfl.launcher.ui.theme.launcherHaptics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -34,6 +34,7 @@ import com.zfl.launcher.ui.theme.Haptics
 
 /** Corner radius of the stack's clip while its widgets slide; matches hosted and built-in widgets. */
 private val StackRadius = 22.dp
+private val StackShape = ContinuousRoundedShape(StackRadius)
 
 /** How long the shown hosted widget rests before its snapshot (used while swiping) is refreshed. */
 private const val SNAPSHOT_DELAY_MS = 800L
@@ -81,13 +82,19 @@ fun WidgetStackBody(
     }
     if (shown !is AppWidgetEntry) SideEffect { state.liveView = null }
 
-    val origin = remember { floatArrayOf(0f, 0f) }
+    val stackBounds = remember { WindowBounds() }
     Box(
         modifier
             .onSizeChanged { state.pageHeight = it.height.toFloat().coerceAtLeast(1f) }
-            .onGloballyPositioned { val p = it.positionInWindow(); origin[0] = p.x; origin[1] = p.y }
+            .then(stackBounds.modifier)
             .stackIndicator(state)
-            .clip(ContinuousRoundedShape(StackRadius))
+            .graphicsLayer {
+                if (state.scrolling) {
+                    compositingStrategy = CompositingStrategy.Offscreen
+                    shape = StackShape
+                    clip = true
+                }
+            }
             .stackSwipe(state, enabled = interactive && entry.items.size > 1),
     ) {
         val window = if (state.scrolling) (state.settled - 1)..(state.settled + 1) else state.settled..state.settled
@@ -118,7 +125,7 @@ fun WidgetStackBody(
                                         onTap = { p -> currentOnTap(item, Offset(p.x / size.width, p.y / size.height)) },
                                         onLongPress = { p ->
                                             haptic.performHapticFeedback(Haptics.Lift)
-                                            currentOnLongPress(Offset(origin[0] + p.x, origin[1] + p.y))
+                                            currentOnLongPress(stackBounds.position() + p)
                                         },
                                     )
                                 },
