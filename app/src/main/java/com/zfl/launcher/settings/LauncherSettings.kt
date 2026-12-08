@@ -42,60 +42,73 @@ class LauncherSettings private constructor(context: Context) {
      * writing: one change, one emission. (A SharedPreferences listener is held only weakly and
      * R8 strips a write-only field, so a listener silently stopped working after a GC in release.)
      */
-    private fun write(block: SharedPreferences.Editor.() -> Unit) {
+    private fun write(commit: Boolean = false, block: SharedPreferences.Editor.() -> Unit) {
         // apply() updates the in-memory values synchronously, so read() already sees them.
-        prefs.edit(action = block)
+        prefs.edit(commit = commit, action = block)
         _state.value = read()
     }
 
     /** Applies [transform] to the current settings and saves the result (values are clamped to their ranges). */
     fun update(transform: (SettingsState) -> SettingsState) {
         val next = transform(_state.value).sanitized()
-        write {
-            putBoolean(KEY_HIDE_NAV, next.hideNavigation)
-            putBoolean(KEY_BLUR, next.blurEffect)
-            putBoolean(KEY_CUSTOM_TEXT, next.customTextSize)
-            putFloat(KEY_TEXT_SCALE, next.textScale)
-            putFloat(KEY_GRID_SIDE, next.gridMargins.side.value)
-            putFloat(KEY_GRID_TOP, next.gridMargins.top.value)
-            putFloat(KEY_GRID_BOTTOM, next.gridMargins.bottom.value)
-            putString(KEY_GRID_ALIGNMENT, next.gridAlignment.name)
-            putBoolean(KEY_LAYOUT_LOCKED, next.layoutLocked)
-            putString(KEY_TRANSITION, next.pageTransition.name)
-            putBoolean(KEY_OPEN_ANIM, next.openCloseAnimation)
-            putBoolean(KEY_RESUME_ANIM, next.resumeAnimation)
-            putFloat(KEY_GLASS_TINT, next.glassTint)
-            putBoolean(KEY_GLASS_EDGE, next.glassEdge)
-            putString(KEY_GLASS_MODE, next.glassMode.name)
-            putFloat(KEY_GLASS_REFRACTION, next.glassRefraction)
-            putBoolean(KEY_GLASS_TILT, next.glassTiltLight)
-            putBoolean(KEY_HOME_BLUR, next.homeBlur)
-            putFloat(KEY_HOME_BLUR_RADIUS, next.homeBlurRadius)
-            putFloat(KEY_MENU_DIM, next.menuDim)
-            putFloat(KEY_ICON_SCALE, next.iconScale)
-            putFloat(KEY_ICON_CORNER, next.iconCorner)
-            putBoolean(KEY_SHOW_LABELS, next.showLabels)
-            IconArea.entries.forEach { putAreaStyle(it, next.style(it)) }
-            putFolders(next.folders)
-            putString(KEY_ICON_APPEARANCE, next.iconAppearance.name)
-            putBoolean(KEY_ICON_TINT_WALLPAPER, next.iconTintFromWallpaper)
-            putInt(KEY_ICON_TINT_COLOR, next.iconTintColor)
-            putFloat(KEY_ICON_TINT_SATURATION, next.iconTintSaturation)
-            putBoolean(KEY_TINT_CUSTOM_ICONS, next.tintCustomIcons)
-            putBoolean(KEY_ICON_EDGE, next.iconEdge)
-            putString(KEY_BADGES, next.badges.name)
-            putBoolean(KEY_SHOW_DOCK, next.showDock)
-            putInt(KEY_DOCK_SLOTS, next.dockSlots)
-            putBoolean(KEY_DOCK_BACKGROUND, next.dockBackground)
-            putBoolean(KEY_SHOW_PILL, next.showPagePill)
-            putHomeBehavior(next.homeBehavior)
-            putBoolean(KEY_APP_LIBRARY, next.appLibrary)
-            putString(KEY_LIBRARY, next.library.toJson())
-            putStringSet(KEY_HIDDEN_MENU, next.hiddenMenuActions.map { it.name }.toSet())
-            putBoolean(KEY_DYNAMIC_COLOR, next.dynamicColor)
-            putIsland(next.island)
-            putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
+        write { putState(next) }
+    }
+
+    /** Replaces every setting from a restored backup in a single committed write. */
+    fun restore(next: SettingsState) {
+        val clean = next.sanitized()
+        write(commit = true) {
+            putState(clean)
+            putStringSet(KEY_HIDDEN, clean.hiddenApps)
+            putString(KEY_LABELS, JSONObject(clean.customLabels as Map<*, *>).toString())
+            putString(KEY_ICONS, JSONObject(clean.customIcons as Map<*, *>).toString())
         }
+    }
+
+    private fun SharedPreferences.Editor.putState(next: SettingsState) {
+        putBoolean(KEY_HIDE_NAV, next.hideNavigation)
+        putBoolean(KEY_BLUR, next.blurEffect)
+        putBoolean(KEY_CUSTOM_TEXT, next.customTextSize)
+        putFloat(KEY_TEXT_SCALE, next.textScale)
+        putFloat(KEY_GRID_SIDE, next.gridMargins.side.value)
+        putFloat(KEY_GRID_TOP, next.gridMargins.top.value)
+        putFloat(KEY_GRID_BOTTOM, next.gridMargins.bottom.value)
+        putString(KEY_GRID_ALIGNMENT, next.gridAlignment.name)
+        putBoolean(KEY_LAYOUT_LOCKED, next.layoutLocked)
+        putString(KEY_TRANSITION, next.pageTransition.name)
+        putBoolean(KEY_OPEN_ANIM, next.openCloseAnimation)
+        putBoolean(KEY_RESUME_ANIM, next.resumeAnimation)
+        putFloat(KEY_GLASS_TINT, next.glassTint)
+        putBoolean(KEY_GLASS_EDGE, next.glassEdge)
+        putString(KEY_GLASS_MODE, next.glassMode.name)
+        putFloat(KEY_GLASS_REFRACTION, next.glassRefraction)
+        putBoolean(KEY_GLASS_TILT, next.glassTiltLight)
+        putBoolean(KEY_HOME_BLUR, next.homeBlur)
+        putFloat(KEY_HOME_BLUR_RADIUS, next.homeBlurRadius)
+        putFloat(KEY_MENU_DIM, next.menuDim)
+        putFloat(KEY_ICON_SCALE, next.iconScale)
+        putFloat(KEY_ICON_CORNER, next.iconCorner)
+        putBoolean(KEY_SHOW_LABELS, next.showLabels)
+        IconArea.entries.forEach { putAreaStyle(it, next.style(it)) }
+        putFolders(next.folders)
+        putString(KEY_ICON_APPEARANCE, next.iconAppearance.name)
+        putBoolean(KEY_ICON_TINT_WALLPAPER, next.iconTintFromWallpaper)
+        putInt(KEY_ICON_TINT_COLOR, next.iconTintColor)
+        putFloat(KEY_ICON_TINT_SATURATION, next.iconTintSaturation)
+        putBoolean(KEY_TINT_CUSTOM_ICONS, next.tintCustomIcons)
+        putBoolean(KEY_ICON_EDGE, next.iconEdge)
+        putString(KEY_BADGES, next.badges.name)
+        putBoolean(KEY_SHOW_DOCK, next.showDock)
+        putInt(KEY_DOCK_SLOTS, next.dockSlots)
+        putBoolean(KEY_DOCK_BACKGROUND, next.dockBackground)
+        putBoolean(KEY_SHOW_PILL, next.showPagePill)
+        putHomeBehavior(next.homeBehavior)
+        putBoolean(KEY_APP_LIBRARY, next.appLibrary)
+        putString(KEY_LIBRARY, next.library.toJson())
+        putStringSet(KEY_HIDDEN_MENU, next.hiddenMenuActions.map { it.name }.toSet())
+        putBoolean(KEY_DYNAMIC_COLOR, next.dynamicColor)
+        putIsland(next.island)
+        putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
     }
 
     /** "Get Started" on the last onboarding step: the setup is never shown again. */
@@ -152,9 +165,11 @@ class LauncherSettings private constructor(context: Context) {
         write { putString(KEY_LABELS, JSONObject(next as Map<*, *>).toString()) }
     }
 
+    /** Directory holding custom icon PNG files. */
+    fun customIconsDir(): File = File(appContext.filesDir, "icons")
+
     /** Where the custom icon image of an app is stored (it may not exist). */
-    fun customIconFile(appKey: String): File =
-        File(appContext.filesDir, "icons/${appKey.replace(Regex("[^A-Za-z0-9._-]"), "_")}.png")
+    fun customIconFile(appKey: String): File = File(customIconsDir(), customIconFileName(appKey))
 
     /** Call after writing [customIconFile]; bumps the version so every icon cache reloads it. */
     fun markCustomIconChanged(appKey: String) {
@@ -312,6 +327,9 @@ class LauncherSettings private constructor(context: Context) {
             val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             return if (prefs.contains(KEY_LEGACY_GRID_ROWS)) prefs.getInt(KEY_LEGACY_GRID_ROWS, 0) else null
         }
+
+        fun customIconFileName(appKey: String): String =
+            "${appKey.replace(Regex("[^A-Za-z0-9._-]"), "_")}.png"
 
         private const val PREFS_NAME = "settings"
 

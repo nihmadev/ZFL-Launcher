@@ -1,5 +1,6 @@
 package com.zfl.launcher.ui.search
 
+import android.content.pm.ShortcutInfo
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -25,14 +26,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.Cancel
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,42 +47,54 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.R
 import com.zfl.launcher.SearchMode
 import com.zfl.launcher.data.AppInfo
+import com.zfl.launcher.data.AppRepository
+import com.zfl.launcher.data.CachedShortcut
+import com.zfl.launcher.data.SettingsSearchEntry
+import com.zfl.launcher.data.SpotlightItem
+import com.zfl.launcher.data.letterSections
+import com.zfl.launcher.data.rankSpotlight
+import com.zfl.launcher.data.resolveSpotlightSubmit
+import com.zfl.launcher.data.searchApps
+import com.zfl.launcher.data.settingsSearchEntries
 import com.zfl.launcher.ui.glass.GlassProfile
 import com.zfl.launcher.ui.glass.glass
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
 import com.zfl.launcher.ui.icon.IconLabel
-import com.zfl.launcher.ui.shape.ContinuousRoundedShape
-import com.zfl.launcher.ui.theme.Tokens
-import java.text.Collator
-import java.util.Locale
-import com.zfl.launcher.data.letterSections
-import com.zfl.launcher.ui.library.AppListRow
 import com.zfl.launcher.ui.library.LetterIndexedList
 import com.zfl.launcher.ui.library.LibraryCallbacks
+import com.zfl.launcher.ui.settings.SettingsRoute
+import com.zfl.launcher.ui.shape.ContinuousRoundedShape
+import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Motion
+import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.theme.launcherHaptics
 
 /** What search reports back. */
 interface SearchCallbacks {
     fun onLaunch(app: AppInfo, bounds: Rect)
+    fun onLaunchShortcut(shortcut: ShortcutInfo, bounds: Rect)
+    fun onOpenSettings(route: SettingsRoute)
     fun onLongPress(app: AppInfo, bounds: Rect)
     fun onWebSearch(query: String)
     fun onClose()
@@ -88,7 +102,8 @@ interface SearchCallbacks {
 
 /**
  * Search over the blurred Home Screen, in one of two looks from iOS27L:
- * - [SearchMode.Spotlight] (home screen swipe): suggestions on top, the field above the keyboard;
+ * - [SearchMode.Spotlight] (home screen swipe): suggestions on top, instant calculator, shortcuts,
+ *   ZFL settings, and a search field above the keyboard;
  * - [SearchMode.Library] (App Library pill): field on top and every app A–Z with a letter index.
  * Matching is local and instant; Enter opens the best match.
  */
@@ -97,6 +112,8 @@ fun SearchOverlay(
     mode: SearchMode?,
     apps: List<AppInfo>,
     suggestions: List<AppInfo>,
+    shortcuts: List<CachedShortcut>,
+    repository: AppRepository,
     callbacks: SearchCallbacks,
 ) {
     BackHandler(enabled = mode != null, onBack = callbacks::onClose)
@@ -108,19 +125,37 @@ fun SearchOverlay(
         exit = fadeOut(Motion.fade()) + slideOutVertically(Motion.expand()) { -it / 12 },
     ) {
         var query by remember { mutableStateOf("") }
-        val results = remember(query, apps) { search(apps, query) }
+        val context = LocalContext.current
+        val locale = LocalConfiguration.current.locales[0]
+        val settingsEntries = remember(locale) { settingsSearchEntries(context) }
+
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.45f))
+                .background(Tokens.Scrim)
                 .pointerInput(Unit) { detectTapGestures { callbacks.onClose() } }
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .imePadding(),
         ) {
             when (lastMode) {
-                SearchMode.Library -> LibrarySearch(query, { query = it }, results, callbacks)
-                else -> SpotlightSearch(query, { query = it }, results, suggestions, callbacks)
+                SearchMode.Library -> {
+                    val results = remember(query, apps) { searchApps(apps, query) }
+                    LibrarySearch(query, { query = it }, results, callbacks)
+                }
+                else -> {
+                    val spotlightItems = remember(query, apps, shortcuts, settingsEntries) {
+                        rankSpotlight(query, apps, shortcuts, settingsEntries)
+                    }
+                    SpotlightSearch(
+                        query = query,
+                        onQueryChange = { query = it },
+                        items = spotlightItems,
+                        suggestions = suggestions,
+                        repository = repository,
+                        callbacks = callbacks,
+                    )
+                }
             }
         }
     }
@@ -132,17 +167,28 @@ fun SearchOverlay(
 private fun SpotlightSearch(
     query: String,
     onQueryChange: (String) -> Unit,
-    results: List<AppInfo>,
+    items: List<SpotlightItem<AppInfo, CachedShortcut, SettingsSearchEntry>>,
     suggestions: List<AppInfo>,
+    repository: AppRepository,
     callbacks: SearchCallbacks,
 ) {
     var showMore by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val haptic = launcherHaptics()
+    val libraryCallbacks = remember(callbacks) { callbacks.asLibraryCallbacks() }
+
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(24.dp))
         if (query.isBlank()) {
             if (suggestions.isNotEmpty()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp)) {
-                    Text(stringResource(R.string.search_suggestions), color = Tokens.TextSecondary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.search_suggestions),
+                        color = Tokens.TextSecondary,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                    )
                     if (suggestions.size > SUGGESTIONS_ROW) {
                         Text(
                             stringResource(if (showMore) R.string.search_show_less else R.string.search_show_more),
@@ -155,15 +201,39 @@ private fun SpotlightSearch(
                 }
                 SuggestionsCard(suggestions.take(if (showMore) SUGGESTIONS_ROW * 2 else SUGGESTIONS_ROW), callbacks)
             }
+            Spacer(Modifier.weight(1f))
         } else {
-            ResultsCard(query, results.take(MAX_SPOTLIGHT_RESULTS), callbacks)
+            Box(
+                Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                SpotlightResultsColumn(
+                    query = query,
+                    items = items,
+                    repository = repository,
+                    libraryCallbacks = libraryCallbacks,
+                    onCopyMath = { copyMathResult(context, haptic, it.expression, it.result) },
+                    onLaunchShortcut = callbacks::onLaunchShortcut,
+                    onOpenSettings = callbacks::onOpenSettings,
+                    onWebSearch = callbacks::onWebSearch,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
         }
-        Spacer(Modifier.weight(1f))
         SearchField(
             query = query,
             onQueryChange = onQueryChange,
             hint = stringResource(R.string.search_hint),
-            onSubmit = { submit(query, results, callbacks) },
+            onSubmit = {
+                when (val top = resolveSpotlightSubmit(items)) {
+                    is SpotlightItem.App -> callbacks.onLaunch(top.app, Rect.Zero)
+                    is SpotlightItem.Math -> copyMathResult(context, haptic, top.expression, top.result)
+                    is SpotlightItem.Shortcut -> callbacks.onLaunchShortcut(top.shortcut.shortcut, Rect.Zero)
+                    is SpotlightItem.Setting -> callbacks.onOpenSettings(top.setting.route)
+                    null -> if (query.isNotBlank()) callbacks.onWebSearch(query)
+                }
+            },
             modifier = Modifier.padding(bottom = 12.dp),
         )
     }
@@ -194,45 +264,17 @@ private fun SuggestionsCard(apps: List<AppInfo>, callbacks: SearchCallbacks) {
     }
 }
 
-@Composable
-private fun ResultsCard(query: String, results: List<AppInfo>, callbacks: SearchCallbacks) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .glass(ContinuousRoundedShape(24.dp))
-            .consumeTaps()
-            .padding(vertical = 6.dp),
-    ) {
-        results.forEach { app -> ResultRow(app, callbacks) }
-        // Always offer a web search for the query, handled by the user's browser.
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable { callbacks.onWebSearch(query) }
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Public, contentDescription = null, tint = Tokens.TextPrimary, modifier = Modifier.size(26.dp))
-            }
-            Spacer(Modifier.width(14.dp))
-            Text(
-                stringResource(R.string.search_web, query),
-                color = Tokens.TextPrimary,
-                fontSize = 16.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
 // endregion
 
 // region App Library search
 
 @Composable
-private fun LibrarySearch(query: String, onQueryChange: (String) -> Unit, results: List<AppInfo>, callbacks: SearchCallbacks) {
+private fun LibrarySearch(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    results: List<AppInfo>,
+    callbacks: SearchCallbacks,
+) {
     // A–Z sections; digits and symbols go under "#".
     val sections = remember(results) { letterSections(results) { it.label } }
     val rows = remember(callbacks) { callbacks.asLibraryCallbacks() }
@@ -242,7 +284,12 @@ private fun LibrarySearch(query: String, onQueryChange: (String) -> Unit, result
                 query = query,
                 onQueryChange = onQueryChange,
                 hint = stringResource(R.string.library_title),
-                onSubmit = { submit(query, results, callbacks) },
+                onSubmit = {
+                    when {
+                        results.isNotEmpty() && query.isNotBlank() -> callbacks.onLaunch(results.first(), Rect.Zero)
+                        query.isNotBlank() -> callbacks.onWebSearch(query)
+                    }
+                },
                 modifier = Modifier.weight(1f),
             )
             Text(
@@ -315,20 +362,15 @@ private fun SearchField(
     }
 }
 
-@Composable
-private fun ResultRow(app: AppInfo, callbacks: SearchCallbacks) {
-    AppListRow(app, remember(callbacks) { callbacks.asLibraryCallbacks() })
-}
-
 /** Search rows are the App Library's list rows. */
 private fun SearchCallbacks.asLibraryCallbacks(): LibraryCallbacks = object : LibraryCallbacks {
     override fun onLaunch(app: AppInfo, bounds: Rect) = this@asLibraryCallbacks.onLaunch(app, bounds)
-    override fun onLongPress(app: AppInfo, bounds: Rect, pointer: androidx.compose.ui.geometry.Offset) =
+    override fun onLongPress(app: AppInfo, bounds: Rect, pointer: Offset) =
         this@asLibraryCallbacks.onLongPress(app, bounds)
 }
 
 @Composable
-private fun TappableIcon(app: AppInfo, size: androidx.compose.ui.unit.Dp, callbacks: SearchCallbacks) {
+private fun TappableIcon(app: AppInfo, size: Dp, callbacks: SearchCallbacks) {
     var bounds by remember { mutableStateOf(Rect.Zero) }
     AppIconImage(
         app = app,
@@ -348,53 +390,9 @@ private fun TappableIcon(app: AppInfo, size: androidx.compose.ui.unit.Dp, callba
 /** Stops taps on content from reaching the "tap outside to close" handler behind it. */
 private fun Modifier.consumeTaps(): Modifier = pointerInput(Unit) { detectTapGestures { } }
 
-private fun submit(query: String, results: List<AppInfo>, callbacks: SearchCallbacks) {
-    when {
-        results.isNotEmpty() && query.isNotBlank() -> callbacks.onLaunch(results.first(), Rect.Zero)
-        query.isNotBlank() -> callbacks.onWebSearch(query)
-    }
-}
-
-/**
- * Apps matching [query], best first: label starts with it, then a word starts with it,
- * then it appears anywhere. An empty query returns every app A–Z.
- */
-internal fun search(apps: List<AppInfo>, query: String): List<AppInfo> {
-    val collator = Collator.getInstance()
-    val sorted = apps.sortedWith(compareBy<AppInfo, String>(collator) { it.label }.thenBy { it.key })
-    val q = query.trim().lowercase(Locale.getDefault())
-    if (q.isEmpty()) return sorted
-    return sorted
-        .mapNotNull { app ->
-            val label = app.label.lowercase(Locale.getDefault())
-            // Also match the Latin spelling of Cyrillic names: "tel" finds «Телефон».
-            val rank = listOf(label, transliterate(label)).minOf { name ->
-                when {
-                    name.startsWith(q) -> 0
-                    name.split(' ', '-', '.', '_').any { it.startsWith(q) } -> 1
-                    q in name -> 2
-                    else -> Int.MAX_VALUE
-                }
-            }
-            if (rank == Int.MAX_VALUE) null else rank to app
-        }
-        .sortedBy { it.first }
-        .map { it.second }
-}
-
-private val CyrillicToLatin: Map<Char, String> = mapOf(
-    'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e", 'ё' to "e", 'ж' to "zh",
-    'з' to "z", 'и' to "i", 'й' to "y", 'к' to "k", 'л' to "l", 'м' to "m", 'н' to "n", 'о' to "o",
-    'п' to "p", 'р' to "r", 'с' to "s", 'т' to "t", 'у' to "u", 'ф' to "f", 'х' to "h", 'ц' to "ts",
-    'ч' to "ch", 'ш' to "sh", 'щ' to "sch", 'ъ' to "", 'ы' to "y", 'ь' to "", 'э' to "e", 'ю' to "yu", 'я' to "ya",
-)
-
-/** Lower-case Cyrillic → Latin, other characters unchanged. */
-private fun transliterate(text: String): String = buildString {
-    text.forEach { c -> append(CyrillicToLatin[c] ?: c.toString()) }
-}
+/** App search helper kept in `ui.search` for existing settings pickers. */
+internal fun search(apps: List<AppInfo>, query: String): List<AppInfo> = searchApps(apps, query)
 
 private const val SUGGESTIONS_ROW = 4
-private const val MAX_SPOTLIGHT_RESULTS = 6
 
 // endregion

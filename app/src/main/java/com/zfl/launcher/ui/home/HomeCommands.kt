@@ -22,6 +22,9 @@ internal fun homeDispatcher(
         override fun settings() = actions.openSettings()
         override fun library() { scope.launch { pager.animateScrollToPage(pages().libraryPosition) } }
         override fun mainPage() { scope.launch { pager.animateScrollToPage(pages().main(vm.settings.state.value.homeBehavior.mainPage)) } }
+        override fun notifications() = actions.openNotifications()
+        override fun quickSettings() = actions.openQuickSettings()
+        override fun lockScreen() = actions.lockScreen()
         override fun launch(target: AppTarget) {
             val snapshot = vm.repository.snapshot.value
             resolveHomeTarget(target, snapshot.apps, snapshot.unavailableUsers) { it.key }?.let { actions.launch(it, Rect.Zero) }

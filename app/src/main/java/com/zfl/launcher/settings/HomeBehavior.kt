@@ -14,6 +14,9 @@ sealed interface HomeAction {
     data object Settings : HomeAction
     /** Only offered for Repeat Home. */
     data object MainPage : HomeAction
+    data object Notifications : HomeAction
+    data object QuickSettings : HomeAction
+    data object LockScreen : HomeAction
     data class OpenApp(val target: AppTarget) : HomeAction
 }
 
@@ -61,6 +64,9 @@ object HomeActionCodec {
         HomeAction.AppLibrary -> "library"
         HomeAction.Settings -> "settings"
         HomeAction.MainPage -> "main"
+        HomeAction.Notifications -> "notifications"
+        HomeAction.QuickSettings -> "quick_settings"
+        HomeAction.LockScreen -> "lock_screen"
         is HomeAction.OpenApp -> "app1:${part(action.target.component)}:${part(action.target.profile)}"
     }
 
@@ -69,6 +75,9 @@ object HomeActionCodec {
         "library" -> HomeAction.AppLibrary
         "settings" -> HomeAction.Settings
         "main" -> HomeAction.MainPage
+        "notifications" -> HomeAction.Notifications
+        "quick_settings" -> HomeAction.QuickSettings
+        "lock_screen" -> HomeAction.LockScreen
         else -> runCatching {
             val parts = value?.takeIf { it.length <= 4096 }?.split(':') ?: return HomeAction.None
             if (parts.size != 3 || parts[0] != "app1") return HomeAction.None

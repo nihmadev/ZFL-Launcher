@@ -19,6 +19,13 @@ data class IslandPreferences(
     val topOffset: Float = 0f,
     val collapseSeconds: Float = DEFAULT_COLLAPSE_SECONDS,
 ) {
+    fun sanitized(): IslandPreferences = copy(
+        compactWidth = compactWidth.takeIf { it.isFinite() }?.coerceIn(COMPACT_WIDTH_RANGE) ?: DEFAULT_COMPACT_WIDTH,
+        sideMargin = sideMargin.takeIf { it.isFinite() }?.coerceIn(SIDE_MARGIN_RANGE) ?: DEFAULT_SIDE_MARGIN,
+        topOffset = topOffset.takeIf { it.isFinite() }?.coerceIn(TOP_OFFSET_RANGE) ?: 0f,
+        collapseSeconds = collapseSeconds.takeIf { it.isFinite() }?.coerceIn(COLLAPSE_RANGE) ?: DEFAULT_COLLAPSE_SECONDS,
+    )
+
     fun storedValues(): Map<String, Any> = mapOf(
         ENABLED to enabled, CHARGING to charging, TIMERS to timers, ALWAYS_ON to alwaysOn, BLUR to blur,
         ARTWORK_TINT to artworkTint, COMPACT_WIDTH to compactWidth, SIDE_MARGIN to sideMargin,

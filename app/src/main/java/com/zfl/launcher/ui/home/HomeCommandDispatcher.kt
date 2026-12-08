@@ -10,6 +10,9 @@ interface HomeCommands {
     fun library()
     fun settings()
     fun mainPage()
+    fun notifications()
+    fun quickSettings()
+    fun lockScreen()
     fun launch(target: AppTarget)
     /** Closes the existing top state, returning true if it handled Home. */
     fun closeTop(): Boolean
@@ -24,6 +27,9 @@ class HomeCommandDispatcher(private val commands: HomeCommands) {
             HomeAction.AppLibrary -> if (libraryEnabled) commands.library()
             HomeAction.Settings -> commands.settings()
             HomeAction.MainPage -> commands.mainPage()
+            HomeAction.Notifications -> commands.notifications()
+            HomeAction.QuickSettings -> commands.quickSettings()
+            HomeAction.LockScreen -> commands.lockScreen()
             is HomeAction.OpenApp -> commands.launch(action.target)
         }
     }

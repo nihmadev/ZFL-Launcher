@@ -34,8 +34,9 @@ is a goal we keep working toward.
   give your wallpaper room to shine.
 - **Your own arrangement.** Move apps between pages, keep favorites in the dock,
   and bring related apps together in folders.
-- **Apps within reach.** Find an app through home screen search or browse the
-  App Library when you want to see everything.
+- **Apps within reach.** Find apps, app shortcuts, ZFL settings sections, and
+  instant calculator answers in local home screen search, or browse the App
+  Library when you want to see everything.
 - **Useful little details.** Add clocks, calendars, photos, weather, or widgets
   from your installed apps.
 - **Personal touches.** Customize icons, labels, and page transitions to make the
@@ -84,10 +85,13 @@ Five ways to move between your home screen pages, recorded on the same phone.
 
 Open **Settings → Gestures and Home**. Swipe up, swipe down, double tap on empty
 space and pressing Home again each have a saved assignment. Choose no action,
-Search, App Library, an installed app (activity and profile), or Settings. Repeat
-Home also offers **Main home page**. App Library is offered only while its page
-is enabled; disabling the page later preserves its assignment and shows it as
-unavailable. It does not enable itself again.
+Search, App Library, an installed app (activity and profile), Settings,
+Notifications, Quick Settings, or Lock Screen. Repeat Home also offers
+**Main home page**. App Library is offered only while its page is enabled;
+disabling the page later preserves its assignment and shows it as unavailable.
+It does not enable itself again. Notifications, Quick Settings, and Lock Screen
+run via `AccessibilityService.performGlobalAction(...)` through ZFL's
+accessibility service when enabled by the user.
 
 | Setting | Default |
 | --- | --- |
@@ -192,6 +196,18 @@ window lifecycle, player interoperability, touch behavior, morph appearance and
 idle/frame performance still require validation on a connected device. It does
 not integrate calls, messages, navigation, third-party timers or other notifications.
 
+## Backup & Restore
+
+Open **Settings → Backup & Restore** to export your entire setup into a single
+versioned `.zfl` ZIP archive (`manifest.json`, `layout.json`, `settings.json`,
+`icons/*`, and `widgets/*`) using Android's system file picker (Storage Access
+Framework). Restoring a `.zfl` file previews its creation date, app version,
+and counts before replacing your pages, dock, folders, App Library configuration,
+settings, custom labels, custom icons, and widget photos. Built-in widgets and
+Smart Stacks are preserved; third-party app widgets (`AppWidgetItem`) whose
+host IDs are unavailable on another device or after reinstallation are cleanly
+skipped with a preview warning.
+
 ## Privacy comes with it
 
 No advertising SDKs, trackers, analytics, crash reporters, Firebase, or Google Play
@@ -205,11 +221,16 @@ access; you can choose a city manually instead. Web searches open in an external
 On Android 13+, wallpaper blur needs **All files access** to read the wallpaper
 bitmap. ZFL uses that permission only for the wallpaper; it does not scan, read,
 or write your personal files. Without it, glass surfaces use a translucent tint.
-Calendar access is requested when you choose to show upcoming events in a widget.
+Backup & Restore uses the system file picker (Storage Access Framework) and does not
+request extra storage permissions. Calendar access is requested when you choose
+to show upcoming events in a widget.
 Island's optional notification access is used only to query/control MediaSessions;
 notification delivery types are filtered out and ordinary notification payloads
 are not read. It stores no tracks, session tokens, PendingIntents or artwork, and
-does not use the network. Overlay access is used only for the Island window.
+does not use the network. ZFL's optional accessibility service (`IslandWindowService`)
+receives no accessibility events and cannot read screen content; it is used only
+for the Island overlay window and user-assigned system gestures (Notifications,
+Quick Settings, Lock Screen).
 
 ## Try it
 

@@ -167,6 +167,39 @@ class IconLoader(
         }
     }
 
+    /** Cache key for a shortcut icon styled with the active icon spec. */
+    fun shortcutCacheKey(appKey: String, shortcutId: String, iconVersion: Int, sizePx: Int): String? {
+        val suffix = spec?.keySuffixes()?.firstOrNull() ?: return null
+        return "shortcut:$appKey:$shortcutId:$iconVersion:$sizePx:$suffix"
+    }
+
+    /** Returns the cached shortcut icon of [sizePx] without blocking, or `null` on a miss. */
+    fun cachedShortcut(appKey: String, shortcutId: String, iconVersion: Int, sizePx: Int): ImageBitmap? =
+        shortcutCacheKey(appKey, shortcutId, iconVersion, sizePx)?.let(cache::get)
+
+    /**
+     * Loads and styles a shortcut icon off the main thread, storing the bounded [sizePx] bitmap
+     * in [cache] so scrolling and typing never re-decode it.
+     */
+    suspend fun loadShortcut(
+        appKey: String,
+        shortcutId: String,
+        iconVersion: Int,
+        sizePx: Int,
+        loadDrawable: () -> Drawable?,
+    ): ImageBitmap? {
+        val currentSpec = spec ?: return null
+        val suffix = currentSpec.keySuffixes().firstOrNull() ?: return null
+        val key = "shortcut:$appKey:$shortcutId:$iconVersion:$sizePx:$suffix"
+        cache.get(key)?.let { return it }
+        return withContext(Dispatchers.IO) {
+            val drawable = loadDrawable() ?: return@withContext null
+            val icon = render(drawable, currentSpec, sizePx)
+            if (liveSuffixes.any(key::endsWith)) cache.put(key, icon)
+            icon
+        }
+    }
+
     private fun loadCustom(app: AppInfo, spec: IconSpec, s: Int): ImageBitmap? {
         val bitmap = BitmapFactory.decodeFile(settings.customIconFile(app.key).path) ?: return null
         val scaled = bitmap.scale(s, s)

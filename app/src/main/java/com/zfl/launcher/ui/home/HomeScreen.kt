@@ -55,6 +55,7 @@ import com.zfl.launcher.settings.SettingsState
 import com.zfl.launcher.ui.library.AppLibraryPage
 import com.zfl.launcher.ui.theme.Motion
 import androidx.compose.runtime.snapshotFlow
+import com.zfl.launcher.ui.settings.SettingsRoute
 import com.zfl.launcher.ui.theme.launcherHaptics
 import com.zfl.launcher.ui.theme.Haptics
 
@@ -66,9 +67,13 @@ interface LauncherActions {
     fun uninstall(app: AppInfo)
     fun requestGlassAccess()
     fun openSettings()
+    fun openSettingsRoute(route: SettingsRoute)
     fun openWallpaperPicker()
     /** Opens the user's browser / search app for [query]. */
     fun webSearch(query: String)
+    fun openNotifications()
+    fun openQuickSettings()
+    fun lockScreen()
 
     // Widget taps.
     fun openClock()

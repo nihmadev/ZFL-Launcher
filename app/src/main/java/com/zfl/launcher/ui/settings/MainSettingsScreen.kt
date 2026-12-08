@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Dock
@@ -191,6 +192,12 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
         item { SectionHeader(stringResource(R.string.settings_section_system)) }
         item {
             SettingsCard {
+                NavRow(
+                    Icons.Rounded.Backup,
+                    stringResource(R.string.row_backup),
+                    onClick = { navigate(SettingsRoute.Backup) },
+                    tileColor = SettingsStyle.Tile.Indigo,
+                )
                 NavRow(
                     Icons.Rounded.SystemUpdateAlt,
                     stringResource(R.string.row_import),

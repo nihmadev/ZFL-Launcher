@@ -16,6 +16,9 @@ class HomeBehaviorRoutingTest {
         override fun library() { calls += "library" }
         override fun settings() { calls += "settings" }
         override fun mainPage() { calls += "main" }
+        override fun notifications() { calls += "notifications" }
+        override fun quickSettings() { calls += "quick_settings" }
+        override fun lockScreen() { calls += "lock_screen" }
         override fun launch(target: AppTarget) { calls += target.key }
         override fun closeTop(): Boolean = overlay.also { if (it) { calls += "close"; overlay = false } }
     }
@@ -38,7 +41,15 @@ class HomeBehaviorRoutingTest {
     @Test fun commandsExecuteOnceAndRespectAvailabilityAndInputBlocking() {
         val commands = Commands()
         val dispatcher = HomeCommandDispatcher(commands)
-        for (action in listOf(HomeAction.Search, HomeAction.Settings, HomeAction.AppLibrary, HomeAction.OpenApp(AppTarget("a/.Main", "10")))) {
+        for (action in listOf(
+            HomeAction.Search,
+            HomeAction.Settings,
+            HomeAction.AppLibrary,
+            HomeAction.Notifications,
+            HomeAction.QuickSettings,
+            HomeAction.LockScreen,
+            HomeAction.OpenApp(AppTarget("a/.Main", "10")),
+        )) {
             dispatcher.execute(action, true, blocked = true)
         }
         dispatcher.execute(HomeAction.AppLibrary, false)
@@ -46,10 +57,16 @@ class HomeBehaviorRoutingTest {
         dispatcher.execute(HomeAction.Search, true)
         dispatcher.execute(HomeAction.Settings, true)
         dispatcher.execute(HomeAction.AppLibrary, true)
+        dispatcher.execute(HomeAction.Notifications, true)
+        dispatcher.execute(HomeAction.QuickSettings, true)
+        dispatcher.execute(HomeAction.LockScreen, true)
         dispatcher.execute(HomeAction.OpenApp(AppTarget("a/.Main", "10")), true)
-        assertEquals(listOf("search", "settings", "library", "a/.Main#10"), commands.calls)
+        assertEquals(
+            listOf("search", "settings", "library", "notifications", "quick_settings", "lock_screen", "a/.Main#10"),
+            commands.calls,
+        )
         dispatcher.returned(HomeReturn.Stay)
-        assertEquals(4, commands.calls.size)
+        assertEquals(7, commands.calls.size)
         dispatcher.returned(HomeReturn.MainPage)
         assertEquals("main", commands.calls.last())
     }

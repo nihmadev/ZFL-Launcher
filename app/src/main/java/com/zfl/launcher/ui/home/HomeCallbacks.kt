@@ -1,6 +1,8 @@
 package com.zfl.launcher.ui.home
 
+import android.content.pm.ShortcutInfo
 import com.zfl.launcher.data.PageWidgetEntry
+import com.zfl.launcher.ui.settings.SettingsRoute
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -148,6 +150,16 @@ internal fun searchCallbacks(vm: LauncherViewModel, actions: LauncherActions): S
     override fun onLaunch(app: AppInfo, bounds: Rect) {
         vm.closeSearch()
         actions.launch(app, bounds)
+    }
+
+    override fun onLaunchShortcut(shortcut: ShortcutInfo, bounds: Rect) {
+        vm.closeSearch()
+        actions.launchShortcut(shortcut, bounds)
+    }
+
+    override fun onOpenSettings(route: SettingsRoute) {
+        vm.closeSearch()
+        actions.openSettingsRoute(route)
     }
 
     override fun onLongPress(app: AppInfo, bounds: Rect) = vm.openMenu(AppEntry(app), bounds, inDock = false)

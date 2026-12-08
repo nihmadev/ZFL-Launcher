@@ -44,6 +44,13 @@ class LayoutRepository private constructor(context: Context) {
         }
     }
 
+    /** Saves [next] synchronously on the repository IO dispatcher and publishes it. */
+    suspend fun replace(next: LayoutData) {
+        withContext(io) { store.save(next) }
+        loaded = true
+        _layout.value = next
+    }
+
     /**
      * Moves the layout to [grid] ([withGrid]): one transformation and one save, grid and cells
      * in the same file. Nothing changes when an item doesn't fit ([GridChange.Blocked]).

@@ -1,9 +1,11 @@
 package com.zfl.launcher
 
 import android.Manifest
+import android.accessibilityservice.AccessibilityService
 import android.content.ContentUris
 import android.provider.AlarmClock
 import android.provider.CalendarContract
+import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import android.app.ActivityOptions
@@ -46,6 +48,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import androidx.activity.compose.setContent
 import com.zfl.launcher.data.AppInfo
+import com.zfl.launcher.island.IslandAccess
 import com.zfl.launcher.island.NotificationBadgeFeed
 import com.zfl.launcher.settings.AppLanguage
 import com.zfl.launcher.settings.BadgeStyle
@@ -280,7 +283,8 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect) {
-        runCatching { launcherApps.startShortcut(shortcut, bounds.toAndroidRect(), null) }.onSuccess { homeIntents.appLaunched() }
+        val source = bounds.takeIf { it != Rect.Zero }?.toAndroidRect()
+        runCatching { launcherApps.startShortcut(shortcut, source, null) }.onSuccess { homeIntents.appLaunched() }
     }
 
     override fun openAppInfo(app: AppInfo) {
@@ -301,8 +305,24 @@ class MainActivity : ComponentActivity(), LauncherActions {
         startActivity(Intent(this, SettingsActivity::class.java))
     }
 
+    override fun openSettingsRoute(route: com.zfl.launcher.ui.settings.SettingsRoute) {
+        startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, route.name))
+    }
+
     override fun openWallpaperPicker() {
         runCatching { startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null)) }
+    }
+
+    override fun openNotifications() = runGlobalAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)
+
+    override fun openQuickSettings() = runGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
+
+    override fun lockScreen() = runGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+
+    private fun runGlobalAction(action: Int) {
+        if (!IslandAccess.performGlobalAction(action)) {
+            Toast.makeText(this, R.string.gesture_accessibility_required, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun openClock() {

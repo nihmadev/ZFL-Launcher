@@ -29,7 +29,7 @@ import com.zfl.launcher.ui.theme.Motion
 /** Screens of the settings app. */
 enum class SettingsRoute {
     Main, HomeBehavior, Grid, Transition, Animations, Glass, Icons, HomeScreen, ContextMenu,
-    HiddenApps, AppIcons, AppNames, License, Import, Weather, FinishSetup, Language,
+    HiddenApps, AppIcons, AppNames, License, Import, Backup, Weather, FinishSetup, Language,
     HomeIcons, DockIcons, FolderIcons, Folders,
     AppLibrary, LibraryPinned, LibraryCategories, LibraryCategory, Island,
 }
@@ -48,8 +48,10 @@ private val IconArea.route: SettingsRoute
  */
 @Composable
 fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: SettingsRoute? = null) {
-    // Opened from a widget: start on its screen, with the main page behind it for "back".
-    var stack by rememberSaveable { mutableStateOf(arrayListOf(*listOfNotNull(SettingsRoute.Main, initialRoute).toTypedArray())) }
+    // Opened from a widget or search: start on its screen, with the main page behind it for "back".
+    var stack by rememberSaveable {
+        mutableStateOf(arrayListOf(*listOfNotNull(SettingsRoute.Main, initialRoute?.takeIf { it != SettingsRoute.Main }).toTypedArray()))
+    }
     val navigate: (SettingsRoute) -> Unit = { stack = ArrayList(stack + it) }
     val back: () -> Unit = { if (stack.size > 1) stack = ArrayList(stack.dropLast(1)) }
     BackHandler(enabled = stack.size > 1, onBack = back)
@@ -83,7 +85,7 @@ fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: S
             SettingsRoute.DockIcons -> AreaIconsScreen(vm, IconArea.Dock, back)
             SettingsRoute.FolderIcons -> AreaIconsScreen(vm, IconArea.Folder, back)
             SettingsRoute.Folders -> FolderSettingsScreen(vm, onOpenIcons = { navigate(SettingsRoute.FolderIcons) }, onBack = back)
-            SettingsRoute.HomeBehavior -> HomeBehaviorScreen(vm, back)
+            SettingsRoute.HomeBehavior -> HomeBehaviorScreen(vm, actions, back)
             SettingsRoute.HomeScreen -> HomeScreenSettingsScreen(vm, back)
             SettingsRoute.ContextMenu -> MenuSettingsScreen(vm, back)
             SettingsRoute.HiddenApps -> AppListScreen(vm, AppListMode.Hidden, back)
@@ -91,6 +93,7 @@ fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: S
             SettingsRoute.AppNames -> AppListScreen(vm, AppListMode.Name, back)
             SettingsRoute.License -> LicenseScreen(back)
             SettingsRoute.Import -> ImportScreen(vm, back)
+            SettingsRoute.Backup -> BackupScreen(vm, actions, back)
             SettingsRoute.Weather -> WeatherSettingsScreen(back)
             SettingsRoute.Island -> IslandSettingsScreen(vm, actions, back)
             SettingsRoute.FinishSetup -> OnboardingFlow(vm, actions, OnboardingMode.FinishSetup, onFinish = back)

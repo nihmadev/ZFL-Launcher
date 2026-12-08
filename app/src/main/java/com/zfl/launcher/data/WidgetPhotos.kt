@@ -15,8 +15,13 @@ private const val PHOTO_MAX_SIDE = 1080
 
 /** Images chosen for photo widgets, one file per widget in the app's private storage. */
 object WidgetPhotos {
+    fun dir(context: Context): File = File(context.filesDir, "widgets")
+
+    fun photoFileName(widgetId: String): String =
+        "${widgetId.replace(Regex("[^A-Za-z0-9._-]"), "_")}.jpg"
+
     fun file(context: Context, widgetId: String): File =
-        File(context.filesDir, "widgets/${widgetId.replace(Regex("[^A-Za-z0-9._-]"), "_")}.jpg")
+        File(dir(context), photoFileName(widgetId))
 
     /** Copies a picked image (downscaled) for [widgetId]. Returns false if it can't be read. */
     suspend fun import(context: Context, widgetId: String, image: Uri): Boolean = withContext(Dispatchers.IO) {

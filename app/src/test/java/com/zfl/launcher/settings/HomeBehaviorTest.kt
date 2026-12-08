@@ -21,7 +21,18 @@ class HomeBehaviorTest {
 
     @Test fun codecRoundTripsExactComponentAndProfile() {
         val app = HomeAction.OpenApp(AppTarget("org.example/org.example.Entry\$Alias", "10"))
-        for (action in listOf(HomeAction.None, HomeAction.Search, HomeAction.Settings, HomeAction.AppLibrary, HomeAction.MainPage, app)) {
+        val actions = listOf(
+            HomeAction.None,
+            HomeAction.Search,
+            HomeAction.Settings,
+            HomeAction.AppLibrary,
+            HomeAction.MainPage,
+            HomeAction.Notifications,
+            HomeAction.QuickSettings,
+            HomeAction.LockScreen,
+            app,
+        )
+        for (action in actions) {
             assertEquals(action, HomeActionCodec.decode(HomeActionCodec.encode(action)))
         }
         for (value in listOf(null, "future", "app1:garbage:!", "app1:", "intent:#Intent;end", "search:future")) {

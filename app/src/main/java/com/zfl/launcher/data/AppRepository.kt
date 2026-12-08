@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.text.Collator
+import java.util.concurrent.ConcurrentHashMap
 
 /** A launchable activity of an installed app, for a specific user profile (personal / work). */
 class AppInfo(
@@ -27,7 +28,7 @@ class AppInfo(
      * icon), so icon caches don't keep showing the old icon. Only meaningful within one process.
      */
     val iconVersion: Int = 0,
-) : LibraryApp {
+) : LibraryApp, SearchableApp {
     val component: ComponentName get() = info.componentName
     val user: UserHandle get() = info.user
     val packageName: String get() = component.packageName
@@ -79,27 +80,64 @@ class AppRepository(context: Context) {
     private val _apps = MutableStateFlow<List<AppInfo>>(emptyList())
     val apps: StateFlow<List<AppInfo>> = _apps
 
+    private val _shortcutEpoch = MutableStateFlow(0L)
+    /** Monotonic counter bumped whenever cached app shortcuts may have changed. */
+    val shortcutEpoch: StateFlow<Long> = _shortcutEpoch
+
+    /** Thread-safe per-activity shortcut cache keyed by [AppInfo.key]. */
+    private val shortcutCache = ConcurrentHashMap<String, List<ShortcutInfo>>()
+
     /** A paused profile may still list its apps or not; either way the snapshot says it is unavailable. */
     private val profileReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = reload()
+        override fun onReceive(context: Context, intent: Intent) {
+            shortcutCache.clear()
+            _shortcutEpoch.value += 1
+            reload()
+        }
     }
 
     /** Package + user → [AppInfo.iconVersion]; touched only on the main thread. */
     private val iconVersions = HashMap<String, Int>()
 
     private val callback = object : LauncherApps.Callback() {
-        override fun onPackageRemoved(packageName: String, user: UserHandle) = reload()
+        override fun onPackageRemoved(packageName: String, user: UserHandle) {
+            invalidateShortcuts(listOf(packageName), user)
+            reload()
+        }
+
         override fun onPackageAdded(packageName: String, user: UserHandle) = changed(listOf(packageName), user)
         override fun onPackageChanged(packageName: String, user: UserHandle) = changed(listOf(packageName), user)
         override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) =
             changed(packageNames.asList(), user)
-        override fun onPackagesUnavailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) = reload()
+
+        override fun onPackagesUnavailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) {
+            invalidateShortcuts(packageNames.asList(), user)
+            reload()
+        }
+
+        override fun onShortcutsChanged(
+            packageName: String,
+            shortcuts: MutableList<ShortcutInfo>,
+            user: UserHandle,
+        ) {
+            invalidateShortcuts(listOf(packageName), user)
+        }
     }
 
     /** New icons may come with the changed packages: bump their version, then reload. */
     private fun changed(packageNames: List<String>, user: UserHandle) {
         packageNames.forEach { iconVersions.merge(versionKey(it, user), 1, Int::plus) }
+        invalidateShortcuts(packageNames, user)
         reload()
+    }
+
+    private fun invalidateShortcuts(packageNames: List<String>, user: UserHandle) {
+        if (packageNames.isEmpty()) return
+        val suffix = "#${profileId(user)}"
+        shortcutCache.keys.removeAll { key ->
+            key.endsWith(suffix) && packageNames.any { pkg -> key.startsWith("$pkg/") }
+        }
+        _shortcutEpoch.value += 1
     }
 
     private fun versionKey(packageName: String, user: UserHandle): String = "$packageName#${profileId(user)}"
@@ -136,12 +174,22 @@ class AppRepository(context: Context) {
         _apps.value = apps
     }
 
+    /** Whether Android currently grants this launcher access to app shortcuts. */
+    fun hasShortcutHostPermission(): Boolean = launcherApps.hasShortcutHostPermission()
+
     /**
      * App shortcuts for the long-press menu (e.g. "New tab" in a browser).
      * Android only exposes them to the current default launcher, otherwise this is empty.
      */
-    fun shortcuts(app: AppInfo): List<ShortcutInfo> {
+    fun shortcuts(app: AppInfo): List<ShortcutInfo> = searchableShortcuts(app).take(4)
+
+    /**
+     * Returns cached enabled shortcuts for [app], querying [LauncherApps] if not yet cached.
+     * Safe to call from background threads (`Dispatchers.IO`).
+     */
+    fun searchableShortcuts(app: AppInfo): List<ShortcutInfo> {
         if (!launcherApps.hasShortcutHostPermission()) return emptyList()
+        shortcutCache[app.key]?.let { return it }
         val query = LauncherApps.ShortcutQuery()
             .setPackage(app.packageName)
             .setActivity(app.component)
@@ -150,10 +198,12 @@ class AppRepository(context: Context) {
                     LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or
                     LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED
             )
-        return runCatching { launcherApps.getShortcuts(query, app.user).orEmpty() }
+        val loaded = runCatching { launcherApps.getShortcuts(query, app.user).orEmpty() }
             .getOrDefault(emptyList())
+            .filter { it.isEnabled }
             .sortedBy { it.rank }
-            .take(4)
+        shortcutCache[app.key] = loaded
+        return loaded
     }
 
     /** Icon of an app shortcut, or `null` if it has none. */

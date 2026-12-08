@@ -1,17 +1,22 @@
 package com.zfl.launcher.ui.settings
 
 import android.app.Application
+import android.net.Uri
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.AppRepository
+import com.zfl.launcher.data.BackupManifest
+import com.zfl.launcher.data.BackupStats
+import com.zfl.launcher.data.BackupStorage
 import com.zfl.launcher.data.HomeState
 import com.zfl.launcher.data.ImportPreview
 import com.zfl.launcher.data.ImportSource
 import com.zfl.launcher.data.LauncherImporter
 import com.zfl.launcher.data.LayoutRepository
 import com.zfl.launcher.data.LayoutStore
+import com.zfl.launcher.data.StagedBackup
 import com.zfl.launcher.data.toLayout
 import com.zfl.launcher.data.buildHomeLayout
 import com.zfl.launcher.data.AppLibraryState
@@ -195,7 +200,32 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     // endregion
 
+    // region Backup & Restore
+
+    private val backupStorage = BackupStorage(app, settings, layoutRepository)
+
+    fun backupSummary(): BackupStats {
+        val prefs = settings.state.value
+        val current = currentLayout(repository.snapshot.value.apps, prefs)
+        return backupStorage.currentStats(current, prefs)
+    }
+
+    suspend fun exportBackup(uri: Uri, versionName: String): Result<BackupManifest> {
+        val prefs = settings.state.value
+        val current = layoutRepository.load() ?: currentLayout(repository.snapshot.value.apps, prefs)
+        return backupStorage.exportToUri(uri, current, versionName)
+    }
+
+    suspend fun previewBackup(uri: Uri): Result<StagedBackup> = backupStorage.previewFromUri(uri)
+
+    suspend fun restoreBackup(staged: StagedBackup): Result<Unit> = backupStorage.restore(staged)
+
+    fun clearBackupPreview() = backupStorage.clearPreviews()
+
+    // endregion
+
     override fun onCleared() {
+        backupStorage.clearPreviews()
         repository.close()
     }
 }

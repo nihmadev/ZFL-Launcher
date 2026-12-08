@@ -25,6 +25,9 @@ object IslandAccess {
     var windowContext: Context? = null
         private set
 
+    @Volatile
+    private var serviceInstance: IslandWindowService? = null
+
     fun component(context: Context): ComponentName = ComponentName(context, IslandListenerService::class.java)
 
     fun read(context: Context): IslandGrants = IslandGrants(
@@ -38,6 +41,10 @@ object IslandAccess {
         mutable.value = read(context)
     }
 
+    /** Performs a global accessibility action via the connected [IslandWindowService], or returns false if unavailable. */
+    fun performGlobalAction(action: Int): Boolean =
+        serviceInstance?.performGlobalAction(action) == true
+
     internal fun connection(context: Context, connected: Boolean): Unit {
         mutable.value = read(context).copy(connected = connected)
     }
@@ -46,6 +53,7 @@ object IslandAccess {
     internal fun windowService(service: IslandWindowService, context: Context?): Unit {
         if (context == null && windowContext !== service) return
         windowContext = context
+        serviceInstance = if (context != null) service else null
         refresh(service)
     }
 

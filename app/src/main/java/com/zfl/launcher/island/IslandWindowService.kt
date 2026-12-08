@@ -5,9 +5,10 @@ import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
 
 /**
- * Accessibility service whose only job is to own the Island window: an accessibility overlay is
- * the one window type above the status bar, so the capsule around the camera can be touched.
- * It subscribes to no events, cannot read window content and performs no actions.
+ * Accessibility service that owns the Island window (an accessibility overlay is the one window
+ * type above the status bar, so the capsule around the camera can be touched) and runs
+ * user-assigned global home gestures (notifications, quick settings, lock screen) via
+ * [performGlobalAction]. It subscribes to no events and cannot read window content.
  */
 class IslandWindowService : AccessibilityService() {
     override fun onServiceConnected(): Unit {

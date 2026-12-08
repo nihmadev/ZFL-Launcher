@@ -67,6 +67,7 @@ internal fun HomeOverlays(
     val chooserApp by vm.library.choosingCategory.collectAsStateWithLifecycle()
     val gallery by vm.widgetGallery.collectAsStateWithLifecycle()
     val editingStack by vm.stacks.editing.collectAsStateWithLifecycle()
+    val shortcuts by vm.shortcutIndex.shortcuts.collectAsStateWithLifecycle()
 
     AnimatedVisibility(
         visible = editMode,
@@ -104,6 +105,8 @@ internal fun HomeOverlays(
         mode = search,
         apps = visibleApps,
         suggestions = vm.launchStats.suggestions(visibleApps, 8),
+        shortcuts = shortcuts,
+        repository = vm.repository,
         callbacks = searchCallbacks,
     )
 

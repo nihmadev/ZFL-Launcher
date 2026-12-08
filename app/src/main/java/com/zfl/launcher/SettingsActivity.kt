@@ -77,7 +77,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
 
         val iconSizePx = (Tokens.IconSize.value * resources.displayMetrics.density).roundToInt()
         val iconLoader = IconLoader(this, iconSizePx, vm.settings)
-        val initialRoute = SettingsRoute.Weather.takeIf { intent.getStringExtra(EXTRA_ROUTE) == ROUTE_WEATHER }
+        val initialRoute = resolveSettingsRoute(intent.getStringExtra(EXTRA_ROUTE))
 
         setContent {
             val settings by vm.settings.state.collectAsStateWithLifecycle()
@@ -174,8 +174,20 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
     }
 
     companion object {
-        /** Opens settings on a given screen, e.g. from a widget. */
+        /** Opens settings on a given screen, e.g. from a widget or Spotlight search. */
         const val EXTRA_ROUTE: String = "com.zfl.launcher.extra.ROUTE"
         const val ROUTE_WEATHER: String = "weather"
     }
+}
+
+/**
+ * Resolves a string extra from [SettingsActivity.EXTRA_ROUTE] into a safe [SettingsRoute].
+ * Unknown values, `Main`, and editor-only routes return `null` so settings open at [SettingsRoute.Main].
+ */
+internal fun resolveSettingsRoute(raw: String?): SettingsRoute? {
+    val value = raw?.trim().orEmpty()
+    if (value.isEmpty()) return null
+    if (value.equals(SettingsActivity.ROUTE_WEATHER, ignoreCase = true)) return SettingsRoute.Weather
+    val route = SettingsRoute.entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: return null
+    return route.takeIf { it != SettingsRoute.Main && it != SettingsRoute.LibraryCategory }
 }

@@ -3,10 +3,12 @@ package com.zfl.launcher.ui.settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zfl.launcher.R
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.profileId
+import com.zfl.launcher.island.IslandAccess
 import com.zfl.launcher.settings.AppTarget
 import com.zfl.launcher.settings.HomeAction
 import com.zfl.launcher.settings.HomeBehavior
@@ -31,9 +34,10 @@ import com.zfl.launcher.ui.search.search
 
 /** Settings for real commands; the app chooser uses the current local repository. */
 @Composable
-fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+fun HomeBehaviorScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: () -> Unit) {
     val settings by vm.settings.state.collectAsStateWithLifecycle()
     val snapshot by vm.repository.snapshot.collectAsStateWithLifecycle()
+    val grants by IslandAccess.state.collectAsStateWithLifecycle()
     val behavior = settings.homeBehavior
     var binding by rememberSaveable { mutableStateOf<HomeBinding?>(null) }
     var choosingApp by rememberSaveable { mutableStateOf(false) }
@@ -59,8 +63,15 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     }
     val selected = binding
     if (selected != null) {
-        val options = listOf(HomeAction.None, HomeAction.Search, HomeAction.AppLibrary, HomeAction.Settings) +
-            if (selected == HomeBinding.RepeatHome) listOf(HomeAction.MainPage) else emptyList()
+        val options = listOf(
+            HomeAction.None,
+            HomeAction.Search,
+            HomeAction.AppLibrary,
+            HomeAction.Settings,
+            HomeAction.Notifications,
+            HomeAction.QuickSettings,
+            HomeAction.LockScreen,
+        ) + if (selected == HomeBinding.RepeatHome) listOf(HomeAction.MainPage) else emptyList()
         SettingsPage(title = stringResource(selected.title), onBack = back) {
             item {
                 SettingsCard {
@@ -71,6 +82,9 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                     }
                     NavRow(Icons.Rounded.Apps, stringResource(R.string.gesture_open_app), onClick = { choosingApp = true })
                 }
+            }
+            if (behavior[selected].needsAccessibility() && !grants.window) {
+                item { AccessibilityAccessCard(actions) }
             }
         }
         return
@@ -106,6 +120,9 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
             }
         }
+        if (HomeBinding.entries.any { behavior[it].needsAccessibility() } && !grants.window) {
+            item { AccessibilityAccessCard(actions) }
+        }
         item { SectionHeader(stringResource(R.string.gesture_home_behavior)) }
         item {
             SettingsCard {
@@ -130,6 +147,21 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 }
 
 @Composable
+private fun AccessibilityAccessCard(actions: SettingsActions) {
+    Spacer(Modifier.height(12.dp))
+    SettingsCard {
+        NavRow(
+            Icons.Rounded.Layers,
+            stringResource(R.string.gesture_enable_accessibility),
+            onClick = actions::requestIslandWindowAccess,
+            value = stringResource(R.string.island_allow),
+            tileColor = SettingsStyle.Tile.Purple,
+        )
+    }
+    SectionFooter(stringResource(R.string.gesture_accessibility_footer))
+}
+
+@Composable
 private fun HomeAppChooser(apps: List<AppInfo>, onBack: () -> Unit, onSelect: (AppInfo) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     SettingsPage(title = stringResource(R.string.gesture_open_app), onBack = onBack) {
@@ -149,6 +181,9 @@ private fun HomeAppChooser(apps: List<AppInfo>, onBack: () -> Unit, onSelect: (A
     }
 }
 
+private fun HomeAction.needsAccessibility(): Boolean =
+    this == HomeAction.Notifications || this == HomeAction.QuickSettings || this == HomeAction.LockScreen
+
 @Composable
 private fun actionTitle(action: HomeAction, apps: List<AppInfo>, unavailable: Set<String>, library: Boolean): String = when (action) {
     HomeAction.None -> stringResource(R.string.gesture_none)
@@ -156,6 +191,9 @@ private fun actionTitle(action: HomeAction, apps: List<AppInfo>, unavailable: Se
     HomeAction.AppLibrary -> if (library) stringResource(R.string.library_title) else stringResource(R.string.gesture_library_unavailable)
     HomeAction.Settings -> stringResource(R.string.settings_title)
     HomeAction.MainPage -> stringResource(R.string.home_main_page)
+    HomeAction.Notifications -> stringResource(R.string.gesture_notifications)
+    HomeAction.QuickSettings -> stringResource(R.string.gesture_quick_settings)
+    HomeAction.LockScreen -> stringResource(R.string.gesture_lock_screen)
     is HomeAction.OpenApp -> {
         val app = apps.firstOrNull { it.key == action.target.key }
         if (app == null || action.target.profile in unavailable) {

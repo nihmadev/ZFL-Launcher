@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Island window only: no events, no window content, no gestures or actions. -->
+<!-- Island window and user-assigned global home actions only: no events, no window content. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/island_window_description"
     android:accessibilityFeedbackType="feedbackGeneric"

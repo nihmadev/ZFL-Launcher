@@ -35,6 +35,7 @@ import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.AppItem
 import com.zfl.launcher.data.AppRepository
+import com.zfl.launcher.data.ShortcutIndex
 import com.zfl.launcher.data.DropPosition
 import com.zfl.launcher.data.HomeEntry
 import com.zfl.launcher.data.HomeItem
@@ -119,6 +120,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val search: MutableStateFlow<SearchMode?> = MutableStateFlow(null)
+    val shortcutIndex: ShortcutIndex = ShortcutIndex(repository, visibleApps, search, viewModelScope)
 
     val weather: WeatherRepository = WeatherRepository.get(app)
     val appWidgets: AppWidgets = AppWidgets.get(app)
