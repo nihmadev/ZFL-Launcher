@@ -217,6 +217,7 @@ fun SliderRow(
     valueRange: ClosedFloatingPointRange<Float>,
     enabled: Boolean = true,
     onValueChangeCancelled: () -> Unit = {},
+    description: String? = null,
 ) {
     Column(
         Modifier
@@ -226,6 +227,10 @@ fun SliderRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             RowTitle(title, modifier = Modifier.weight(1f))
             RowValue(valueText)
+        }
+        if (description != null) {
+            Spacer(Modifier.height(2.dp))
+            Text(description, color = SettingsStyle.SecondaryText, fontSize = SettingsStyle.SubtitleSize)
         }
         Spacer(Modifier.height(8.dp))
         IosSlider(

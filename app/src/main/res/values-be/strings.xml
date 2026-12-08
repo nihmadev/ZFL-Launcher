@@ -389,4 +389,54 @@
     <string name="settings_section_system">Сістэма</string>
     <string name="settings_section_about">Пра праграму</string>
     <string name="gesture_section_navigation">Навігацыя</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Налада анімацыі</string>
+    <string name="tune_section_open">Адкрыццё</string>
+    <string name="tune_section_close">Закрыццё</string>
+    <string name="tune_section_look">Колер і вуглы</string>
+    <string name="tune_section_others">Іншыя значкі і док</string>
+    <string name="tune_press_time">Час націскання</string>
+    <string name="tune_press_time_desc">Колькі часу націснуты значок уціскаецца, перш чым расці.</string>
+    <string name="tune_press_size">Памер націскання</string>
+    <string name="tune_press_size_desc" formatted="false">Наколькі значок памяншаецца пры націсканні. 100% — без уціскання.</string>
+    <string name="tune_grow_time">Час росту</string>
+    <string name="tune_grow_time_desc">Колькі часу значок расце ад націскання да поўнага экрана.</string>
+    <string name="tune_easing_x1">Крывая x1</string>
+    <string name="tune_easing_y1">Крывая y1</string>
+    <string name="tune_easing_x2">Крывая x2</string>
+    <string name="tune_easing_y2">Крывая y2</string>
+    <string name="tune_open_x1_desc">Крывая адкрыцця, пачатак: як доўга застаецца павольнай. Больш — мякчэйшы старт.</string>
+    <string name="tune_open_y1_desc">Крывая адкрыцця, пачатак: наколькі рэзка рушае. 0 — з месца; больш — раней вырываецца наперад.</string>
+    <string name="tune_open_x2_desc">Крывая адкрыцця, канец: калі пачынае тармазіць. Менш — ранейшы і мякчэйшы прыпынак.</string>
+    <string name="tune_open_y2_desc">Крывая адкрыцця, канец: 1 спыняецца дакладна. Больш за 1 — спачатку праскоквае канец (націсканне апускаецца ніжэй за памер).</string>
+    <string name="tune_per_ring">Закрыццё па кольцах</string>
+    <string name="tune_per_ring_desc">Кожная картка закрываецца са сваім кольцам значкоў: цэнтр хутка, краі і док павольней (ранейшы выгляд). Час закрыцця задае цэнтр; крывая закрыцця не выкарыстоўваецца.</string>
+    <string name="tune_close_time">Час закрыцця</string>
+    <string name="tune_close_time_desc">Колькі часу картка сціскаецца назад у значок (пры закрыцці па кольцах: цэнтральны значок).</string>
+    <string name="tune_close_x1_desc">Крывая закрыцця, пачатак: як доўга застаецца павольнай. Больш — мякчэйшы старт.</string>
+    <string name="tune_close_y1_desc">Крывая закрыцця, пачатак: наколькі рэзка рушае. 0 — з месца; больш — раней вырываецца наперад.</string>
+    <string name="tune_close_x2_desc">Крывая закрыцця, канец: калі пачынае тармазіць. Менш — ранейшы і мякчэйшы прыпынак.</string>
+    <string name="tune_close_y2_desc">Крывая закрыцця, канец: 1 спыняецца дакладна. Больш за 1 — картка даходзіць да значка раней і чакае там.</string>
+    <string name="tune_color_start">Колер пачынаецца з</string>
+    <string name="tune_color_start_desc">Наколькі вырасла картка, перш чым значок пачне набываць колер праграмы.</string>
+    <string name="tune_color_end">Поўны колер пры</string>
+    <string name="tune_color_end_desc">Наколькі вырасла картка, калі яна цалкам колеру праграмы.</string>
+    <string name="tune_close_color_full">Закрыццё: колер да</string>
+    <string name="tune_close_color_full_desc" formatted="false">Пры закрыцці картка застаецца колеру праграмы, пакуль не зменшыцца да гэтага памеру (100% = увесь экран).</string>
+    <string name="tune_close_color_gone">Закрыццё: значок з</string>
+    <string name="tune_close_color_gone_desc">Пры закрыцці картка цалкам становіцца значком на гэтым памеры.</string>
+    <string name="tune_screen_corner">Вугал на ўвесь экран</string>
+    <string name="tune_screen_corner_desc">Памер вуглоў, калі картка запаўняе экран. Экран — як вуглы вашага тэлефона.</string>
+    <string name="tune_corner_screen">Экран</string>
+    <string name="tune_icon_time">Час значкоў</string>
+    <string name="tune_icon_time_desc">Колькі часу іншыя значкі разлятаюцца і вяртаюцца. 2x — удвая даўжэй.</string>
+    <string name="tune_icon_spread">Разлёт значкоў</string>
+    <string name="tune_icon_spread_desc">Наколькі далёка разлятаюцца іншыя значкі. 0 пакідае іх на месцы.</string>
+    <string name="tune_dock_delay">Затрымка дока</string>
+    <string name="tune_dock_delay_desc">Колькі док чакае, перш чым апусціцца пры адкрыцці праграмы.</string>
+    <string name="tune_splash_fit">Значок памеру застаўкі</string>
+    <string name="tune_splash_fit_desc">Значок застаецца ў памеры застаўкі праграмы (тэкст як 77 не раздзімаецца), на сваім колеры фону, які пераходзіць у колер праграмы.</string>
+    <string name="tune_splash_icon">Памер значка застаўкі</string>
+    <string name="tune_splash_icon_desc">Памер значка на застаўцы праграмы, для параметра Значок памеру застаўкі.</string>
+    <string name="tune_reset">Скінуць да прадвызначаных</string>
 </resources>

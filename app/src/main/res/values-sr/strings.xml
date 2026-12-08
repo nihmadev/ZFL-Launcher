@@ -386,4 +386,54 @@
     <string name="settings_section_system">Систем</string>
     <string name="settings_section_about">О апликацији</string>
     <string name="gesture_section_navigation">Навигација</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Подешавање анимација</string>
+    <string name="tune_section_open">Отварање</string>
+    <string name="tune_section_close">Затварање</string>
+    <string name="tune_section_look">Боја и углови</string>
+    <string name="tune_section_others">Остале иконе и док</string>
+    <string name="tune_press_time">Трајање притиска</string>
+    <string name="tune_press_time_desc">Колико дуго се додирнута икона утискује пре него што порасте.</string>
+    <string name="tune_press_size">Величина притиска</string>
+    <string name="tune_press_size_desc" formatted="false">Колико се икона смањи када је притиснута. 100% значи без утискивања.</string>
+    <string name="tune_grow_time">Трајање раста</string>
+    <string name="tune_grow_time_desc">Колико дуго икона расте од притиснуте до целог екрана.</string>
+    <string name="tune_easing_x1">Крива x1</string>
+    <string name="tune_easing_y1">Крива y1</string>
+    <string name="tune_easing_x2">Крива x2</string>
+    <string name="tune_easing_y2">Крива y2</string>
+    <string name="tune_open_x1_desc">Крива отварања, почетак: колико дуго остаје спора. Више значи блажи почетак.</string>
+    <string name="tune_open_y1_desc">Крива отварања, почетак: колико снажно креће. 0 креће из мировања; више раније полети.</string>
+    <string name="tune_open_x2_desc">Крива отварања, крај: када почиње да кочи. Мање значи раније и мекше заустављање.</string>
+    <string name="tune_open_y2_desc">Крива отварања, крај: 1 стаје тачно. Изнад 1 прво пређе крај (притисак падне испод величине).</string>
+    <string name="tune_per_ring">Затварање по прстеновима</string>
+    <string name="tune_per_ring_desc">Свака картица се затвара са својим прстеном икона: средина брзо, ивице и док спорије (ранији изглед). Трајање затварања одређује средину; крива затварања се не користи.</string>
+    <string name="tune_close_time">Трајање затварања</string>
+    <string name="tune_close_time_desc">Колико дуго се картица скупља назад у своју икону (уз затварање по прстеновима: средња икона).</string>
+    <string name="tune_close_x1_desc">Крива затварања, почетак: колико дуго остаје спора. Више значи блажи почетак.</string>
+    <string name="tune_close_y1_desc">Крива затварања, почетак: колико снажно креће. 0 креће из мировања; више раније полети.</string>
+    <string name="tune_close_x2_desc">Крива затварања, крај: када почиње да кочи. Мање значи раније и мекше заустављање.</string>
+    <string name="tune_close_y2_desc">Крива затварања, крај: 1 стаје тачно. Изнад 1 картица раније стигне до иконе и тамо чека.</string>
+    <string name="tune_color_start">Боја почиње на</string>
+    <string name="tune_color_start_desc">Колико је картица порасла пре него што икона почне да прелази у боју апликације.</string>
+    <string name="tune_color_end">Пуна боја на</string>
+    <string name="tune_color_end_desc">Колико је картица порасла када је потпуно у боји апликације.</string>
+    <string name="tune_close_color_full">Затварање: боја до</string>
+    <string name="tune_close_color_full_desc" formatted="false">При затварању картица задржава боју апликације док се не смањи на ову величину (100% = цео екран).</string>
+    <string name="tune_close_color_gone">Затварање: икона од</string>
+    <string name="tune_close_color_gone_desc">При затварању картица се на овој величини потпуно враћа у икону.</string>
+    <string name="tune_screen_corner">Угао преко целог екрана</string>
+    <string name="tune_screen_corner_desc">Величина углова када картица испуни екран. Екран прати углове вашег телефона.</string>
+    <string name="tune_corner_screen">Екран</string>
+    <string name="tune_icon_time">Трајање икона</string>
+    <string name="tune_icon_time_desc">Колико дуго остале иконе одлећу и враћају се. 2x је двоструко дуже.</string>
+    <string name="tune_icon_spread">Расипање икона</string>
+    <string name="tune_icon_spread_desc">Колико далеко остале иконе одлећу. 0 их оставља на месту.</string>
+    <string name="tune_dock_delay">Кашњење дока</string>
+    <string name="tune_dock_delay_desc">Колико док чека пре него што се спусти при отварању апликације.</string>
+    <string name="tune_splash_fit">Икона величине уводног екрана</string>
+    <string name="tune_splash_fit_desc">Икона остаје у величини коју приказује уводни екран апликације (текст као 77 се не надувава), на својој боји позадине која прелази у боју апликације.</string>
+    <string name="tune_splash_icon">Величина иконе уводног екрана</string>
+    <string name="tune_splash_icon_desc">Величина иконе на уводном екрану апликације, за опцију Икона величине уводног екрана.</string>
+    <string name="tune_reset">Врати подразумевано</string>
 </resources>

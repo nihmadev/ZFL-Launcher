@@ -386,4 +386,54 @@
     <string name="settings_section_system">Sistema</string>
     <string name="settings_section_about">Informazioni</string>
     <string name="gesture_section_navigation">Navigazione</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Regolazione animazioni</string>
+    <string name="tune_section_open">Apertura</string>
+    <string name="tune_section_close">Chiusura</string>
+    <string name="tune_section_look">Colore e angoli</string>
+    <string name="tune_section_others">Altre icone e dock</string>
+    <string name="tune_press_time">Durata pressione</string>
+    <string name="tune_press_time_desc">Quanto impiega l’icona toccata a premersi prima di crescere.</string>
+    <string name="tune_press_size">Dimensione pressione</string>
+    <string name="tune_press_size_desc" formatted="false">Quanto si rimpicciolisce l’icona quando è premuta. 100% significa nessuna pressione.</string>
+    <string name="tune_grow_time">Durata crescita</string>
+    <string name="tune_grow_time_desc">Quanto impiega l’icona a passare da premuta a schermo intero.</string>
+    <string name="tune_easing_x1">Curva x1</string>
+    <string name="tune_easing_y1">Curva y1</string>
+    <string name="tune_easing_x2">Curva x2</string>
+    <string name="tune_easing_y2">Curva y2</string>
+    <string name="tune_open_x1_desc">Curva di apertura, inizio: quanto resta lenta. Più alto significa partenza più morbida.</string>
+    <string name="tune_open_y1_desc">Curva di apertura, inizio: quanto spinge. 0 parte da ferma; più alto scatta prima.</string>
+    <string name="tune_open_x2_desc">Curva di apertura, fine: quando inizia a frenare. Più basso significa arrivo prima e più morbido.</string>
+    <string name="tune_open_y2_desc">Curva di apertura, fine: 1 si ferma esattamente. Sopra 1 prima supera la fine (la pressione scende sotto la sua dimensione).</string>
+    <string name="tune_per_ring">Chiusura per anello</string>
+    <string name="tune_per_ring_desc">Ogni scheda si chiude con il proprio anello di icone: centro veloce, bordi e dock più lenti (l’aspetto precedente). La durata di chiusura imposta il centro; la curva di chiusura non è usata.</string>
+    <string name="tune_close_time">Durata chiusura</string>
+    <string name="tune_close_time_desc">Quanto impiega la scheda a rimpicciolirsi nella sua icona (con la chiusura per anello: l’icona centrale).</string>
+    <string name="tune_close_x1_desc">Curva di chiusura, inizio: quanto resta lenta. Più alto significa partenza più morbida.</string>
+    <string name="tune_close_y1_desc">Curva di chiusura, inizio: quanto spinge. 0 parte da ferma; più alto scatta prima.</string>
+    <string name="tune_close_x2_desc">Curva di chiusura, fine: quando inizia a frenare. Più basso significa arrivo prima e più morbido.</string>
+    <string name="tune_close_y2_desc">Curva di chiusura, fine: 1 si ferma esattamente. Sopra 1 la scheda raggiunge la sua icona prima e lì attende.</string>
+    <string name="tune_color_start">Il colore inizia a</string>
+    <string name="tune_color_start_desc">Quanto è cresciuta la scheda prima che l’icona prenda il colore dell’app.</string>
+    <string name="tune_color_end">Colore pieno a</string>
+    <string name="tune_color_end_desc">Quanto è cresciuta la scheda quando ha del tutto il colore dell’app.</string>
+    <string name="tune_close_color_full">Chiusura: colore fino a</string>
+    <string name="tune_close_color_full_desc" formatted="false">In chiusura la scheda resta del colore dell’app finché non si riduce a questa dimensione (100% = schermo intero).</string>
+    <string name="tune_close_color_gone">Chiusura: icona da</string>
+    <string name="tune_close_color_gone_desc">In chiusura la scheda torna del tutto all’icona a questa dimensione.</string>
+    <string name="tune_screen_corner">Angolo a schermo intero</string>
+    <string name="tune_screen_corner_desc">Dimensione degli angoli quando la scheda riempie lo schermo. Schermo usa gli angoli del telefono.</string>
+    <string name="tune_corner_screen">Schermo</string>
+    <string name="tune_icon_time">Tempi delle icone</string>
+    <string name="tune_icon_time_desc">Quanto impiegano le altre icone ad allontanarsi e tornare. 2x è il doppio.</string>
+    <string name="tune_icon_spread">Distanza delle icone</string>
+    <string name="tune_icon_spread_desc">Quanto si allontanano le altre icone. 0 le lascia ferme.</string>
+    <string name="tune_dock_delay">Ritardo del dock</string>
+    <string name="tune_dock_delay_desc">Quanto aspetta il dock prima di scendere quando si apre un’app.</string>
+    <string name="tune_splash_fit">Icona a dimensione splash</string>
+    <string name="tune_splash_fit_desc">L’icona resta alla dimensione mostrata dalla schermata iniziale dell’app (un testo come 77 non viene ingrandito), sul proprio colore di sfondo che diventa il colore dell’app.</string>
+    <string name="tune_splash_icon">Dimensione icona splash</string>
+    <string name="tune_splash_icon_desc">Dimensione dell’icona nella schermata iniziale dell’app, usata da Icona a dimensione splash.</string>
+    <string name="tune_reset">Ripristina predefiniti</string>
 </resources>
