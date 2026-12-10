@@ -382,4 +382,54 @@
     <string name="settings_section_system">System</string>
     <string name="settings_section_about">Über die App</string>
     <string name="gesture_section_navigation">Navigation</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Animations-Feinabstimmung</string>
+    <string name="tune_section_open">Öffnen</string>
+    <string name="tune_section_close">Schließen</string>
+    <string name="tune_section_look">Farbe und Ecken</string>
+    <string name="tune_section_others">Andere Symbole und Dock</string>
+    <string name="tune_press_time">Drückdauer</string>
+    <string name="tune_press_time_desc">Wie lange das angetippte Symbol eingedrückt wird, bevor es wächst.</string>
+    <string name="tune_press_size">Drückgröße</string>
+    <string name="tune_press_size_desc" formatted="false">Wie klein das Symbol beim Drücken wird. 100 % heißt: kein Eindrücken.</string>
+    <string name="tune_grow_time">Wachsdauer</string>
+    <string name="tune_grow_time_desc">Wie lange das Symbol vom Eindrücken bis zum Vollbild wächst.</string>
+    <string name="tune_easing_x1">Kurve x1</string>
+    <string name="tune_easing_y1">Kurve y1</string>
+    <string name="tune_easing_x2">Kurve x2</string>
+    <string name="tune_easing_y2">Kurve y2</string>
+    <string name="tune_open_x1_desc">Öffnungskurve, Anfang: wie lange sie langsam bleibt. Höher heißt sanfterer Start.</string>
+    <string name="tune_open_y1_desc">Öffnungskurve, Anfang: wie stark sie anschiebt. 0 startet aus dem Stand, höher legt früher los.</string>
+    <string name="tune_open_x2_desc">Öffnungskurve, Ende: wann sie zu bremsen beginnt. Niedriger heißt frühere, weichere Landung.</string>
+    <string name="tune_open_y2_desc">Öffnungskurve, Ende: 1 kommt genau zur Ruhe. Über 1 schießt sie erst darüber hinaus (das Eindrücken geht unter seine Größe).</string>
+    <string name="tune_per_ring">Schließen pro Ring</string>
+    <string name="tune_per_ring_desc">Jede Karte schließt mit ihrem eigenen Symbolring: Mitte schnell, Rand und Dock langsamer (der frühere Look). Die Schließdauer gilt für die Mitte, die Schließkurve wird nicht genutzt.</string>
+    <string name="tune_close_time">Schließdauer</string>
+    <string name="tune_close_time_desc">Wie lange die Karte zurück in ihr Symbol schrumpft (mit Schließen pro Ring: das mittlere Symbol).</string>
+    <string name="tune_close_x1_desc">Schließkurve, Anfang: wie lange sie langsam bleibt. Höher heißt sanfterer Start.</string>
+    <string name="tune_close_y1_desc">Schließkurve, Anfang: wie stark sie anschiebt. 0 startet aus dem Stand, höher legt früher los.</string>
+    <string name="tune_close_x2_desc">Schließkurve, Ende: wann sie zu bremsen beginnt. Niedriger heißt frühere, weichere Landung.</string>
+    <string name="tune_close_y2_desc">Schließkurve, Ende: 1 kommt genau zur Ruhe. Über 1 erreicht die Karte ihr Symbol früher und wartet dort.</string>
+    <string name="tune_color_start">Farbe beginnt bei</string>
+    <string name="tune_color_start_desc">Wie weit die Karte gewachsen ist, bevor das Symbol die App-Farbe annimmt.</string>
+    <string name="tune_color_end">Farbe voll bei</string>
+    <string name="tune_color_end_desc">Wie weit die Karte gewachsen ist, wenn sie ganz die App-Farbe hat.</string>
+    <string name="tune_close_color_full">Schließen: Farbe bis</string>
+    <string name="tune_close_color_full_desc" formatted="false">Beim Schließen behält die Karte die App-Farbe, bis sie auf diese Größe geschrumpft ist (100% = ganzer Bildschirm).</string>
+    <string name="tune_close_color_gone">Schließen: Symbol ab</string>
+    <string name="tune_close_color_gone_desc">Beim Schließen ist die Karte bei dieser Größe wieder ganz das Symbol.</string>
+    <string name="tune_screen_corner">Ecke im Vollbild</string>
+    <string name="tune_screen_corner_desc">Eckengröße, sobald die Karte den Bildschirm füllt. Bildschirm passt zu den Ecken deines Telefons.</string>
+    <string name="tune_corner_screen">Bildschirm</string>
+    <string name="tune_icon_time">Symbol-Timing</string>
+    <string name="tune_icon_time_desc">Wie lange die anderen Symbole zum Weg- und Zurückfliegen brauchen. 2x ist doppelt so lang.</string>
+    <string name="tune_icon_spread">Symbol-Streuung</string>
+    <string name="tune_icon_spread_desc">Wie weit die anderen Symbole wegfliegen. 0 lässt sie stehen.</string>
+    <string name="tune_dock_delay">Dock-Verzögerung</string>
+    <string name="tune_dock_delay_desc">Wie lange das Dock wartet, bevor es beim Öffnen einer App wegfährt.</string>
+    <string name="tune_splash_fit">Symbol in Splash-Größe</string>
+    <string name="tune_splash_fit_desc">Das Symbol bleibt in der Größe, die der Splash-Screen der App zeigt (Text wie 77 wird nicht aufgeblasen), auf seiner eigenen Hintergrundfarbe, die in die App-Farbe übergeht.</string>
+    <string name="tune_splash_icon">Splash-Symbolgröße</string>
+    <string name="tune_splash_icon_desc">Größe des Symbols auf dem Splash-Screen der App, genutzt von Symbol in Splash-Größe.</string>
+    <string name="tune_reset">Auf Standard zurücksetzen</string>
 </resources>

@@ -383,4 +383,54 @@
     <string name="settings_section_system">Sistem</string>
     <string name="settings_section_about">Hakkında</string>
     <string name="gesture_section_navigation">Gezinme</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Animasyon ayarı</string>
+    <string name="tune_section_open">Açılış</string>
+    <string name="tune_section_close">Kapanış</string>
+    <string name="tune_section_look">Renk ve köşeler</string>
+    <string name="tune_section_others">Diğer simgeler ve dock</string>
+    <string name="tune_press_time">Basma süresi</string>
+    <string name="tune_press_time_desc">Dokunulan simgenin büyümeden önce ne kadar sürede içeri basıldığı.</string>
+    <string name="tune_press_size">Basma boyutu</string>
+    <string name="tune_press_size_desc" formatted="false">Basıldığında simgenin ne kadar küçüldüğü. 100% basma yok demektir.</string>
+    <string name="tune_grow_time">Büyüme süresi</string>
+    <string name="tune_grow_time_desc">Simgenin basılı hâlden tam ekrana ne kadar sürede büyüdüğü.</string>
+    <string name="tune_easing_x1">Eğri x1</string>
+    <string name="tune_easing_y1">Eğri y1</string>
+    <string name="tune_easing_x2">Eğri x2</string>
+    <string name="tune_easing_y2">Eğri y2</string>
+    <string name="tune_open_x1_desc">Açılış eğrisi, başlangıç: ne kadar süre yavaş kaldığı. Yüksek değer daha yumuşak başlangıç demektir.</string>
+    <string name="tune_open_y1_desc">Açılış eğrisi, başlangıç: ne kadar güçlü başladığı. 0 duruştan başlar; yüksek değer daha erken atılır.</string>
+    <string name="tune_open_x2_desc">Açılış eğrisi, son: ne zaman frenlemeye başladığı. Düşük değer daha erken ve yumuşak varış demektir.</string>
+    <string name="tune_open_y2_desc">Açılış eğrisi, son: 1 tam yerinde durur. 1 üzeri önce sonu aşar (basma kendi boyutunun altına iner).</string>
+    <string name="tune_per_ring">Halkaya göre kapanış</string>
+    <string name="tune_per_ring_desc">Her kart kendi simge halkasıyla kapanır: orta hızlı, kenarlar ve dock daha yavaş (önceki görünüm). Kapanış süresi ortayı belirler; kapanış eğrisi kullanılmaz.</string>
+    <string name="tune_close_time">Kapanış süresi</string>
+    <string name="tune_close_time_desc">Kartın simgesine geri küçülmesinin ne kadar sürdüğü (halkaya göre kapanışta: ortadaki simge).</string>
+    <string name="tune_close_x1_desc">Kapanış eğrisi, başlangıç: ne kadar süre yavaş kaldığı. Yüksek değer daha yumuşak başlangıç demektir.</string>
+    <string name="tune_close_y1_desc">Kapanış eğrisi, başlangıç: ne kadar güçlü başladığı. 0 duruştan başlar; yüksek değer daha erken atılır.</string>
+    <string name="tune_close_x2_desc">Kapanış eğrisi, son: ne zaman frenlemeye başladığı. Düşük değer daha erken ve yumuşak varış demektir.</string>
+    <string name="tune_close_y2_desc">Kapanış eğrisi, son: 1 tam yerinde durur. 1 üzerinde kart simgesine erken ulaşır ve orada bekler.</string>
+    <string name="tune_color_start">Renk başlangıcı</string>
+    <string name="tune_color_start_desc">Simge uygulama rengine dönmeye başlamadan önce kartın ne kadar büyüdüğü.</string>
+    <string name="tune_color_end">Tam renk</string>
+    <string name="tune_color_end_desc">Kart tamamen uygulama rengindeyken ne kadar büyümüş olduğu.</string>
+    <string name="tune_close_color_full">Kapatma: renk şu boyuta kadar</string>
+    <string name="tune_close_color_full_desc" formatted="false">Kapatırken kart bu boyuta küçülene kadar uygulama renginde kalır (%100 = tam ekran).</string>
+    <string name="tune_close_color_gone">Kapatma: simge şu boyutta</string>
+    <string name="tune_close_color_gone_desc">Kapatırken kart bu boyutta tamamen simgeye döner.</string>
+    <string name="tune_screen_corner">Tam ekran köşesi</string>
+    <string name="tune_screen_corner_desc">Kart ekranı doldurduğunda köşe boyutu. Ekran, telefonunuzun köşelerine uyar.</string>
+    <string name="tune_corner_screen">Ekran</string>
+    <string name="tune_icon_time">Simge süresi</string>
+    <string name="tune_icon_time_desc">Diğer simgelerin uzaklaşıp geri dönmesinin ne kadar sürdüğü. 2x iki kat uzundur.</string>
+    <string name="tune_icon_spread">Simge dağılımı</string>
+    <string name="tune_icon_spread_desc">Diğer simgelerin ne kadar uzağa gittiği. 0 onları yerinde tutar.</string>
+    <string name="tune_dock_delay">Dock gecikmesi</string>
+    <string name="tune_dock_delay_desc">Bir uygulama açılırken dock aşağı inmeden önce ne kadar beklediği.</string>
+    <string name="tune_splash_fit">Açılış ekranı boyutunda simge</string>
+    <string name="tune_splash_fit_desc">Simge, uygulamanın açılış ekranındaki boyutta kalır (77 gibi yazılar büyümez); arka plan simgenin kendi renginden uygulama rengine geçer.</string>
+    <string name="tune_splash_icon">Açılış simgesi boyutu</string>
+    <string name="tune_splash_icon_desc">Uygulama açılış ekranındaki simge boyutu; Açılış ekranı boyutunda simge için kullanılır.</string>
+    <string name="tune_reset">Varsayılanlara sıfırla</string>
 </resources>

@@ -379,4 +379,54 @@
     <string name="settings_section_system">系统</string>
     <string name="settings_section_about">关于</string>
     <string name="gesture_section_navigation">导航</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">动画调节</string>
+    <string name="tune_section_open">打开</string>
+    <string name="tune_section_close">关闭</string>
+    <string name="tune_section_look">颜色与圆角</string>
+    <string name="tune_section_others">其他图标与程序坞</string>
+    <string name="tune_press_time">按下时间</string>
+    <string name="tune_press_time_desc">点按的图标在放大前按下所需的时间。</string>
+    <string name="tune_press_size">按下尺寸</string>
+    <string name="tune_press_size_desc" formatted="false">按下时图标缩小的程度。100% 表示不按下。</string>
+    <string name="tune_grow_time">放大时间</string>
+    <string name="tune_grow_time_desc">图标从按下状态放大到全屏所需的时间。</string>
+    <string name="tune_easing_x1">曲线 x1</string>
+    <string name="tune_easing_y1">曲线 y1</string>
+    <string name="tune_easing_x2">曲线 x2</string>
+    <string name="tune_easing_y2">曲线 y2</string>
+    <string name="tune_open_x1_desc">打开曲线开头：保持缓慢的时长。数值越大，起步越柔和。</string>
+    <string name="tune_open_y1_desc">打开曲线开头：起步的力度。0 从静止开始；越大越早加速。</string>
+    <string name="tune_open_x2_desc">打开曲线结尾：开始减速的时机。越小停得越早越柔和。</string>
+    <string name="tune_open_y2_desc">打开曲线结尾：1 刚好停住。大于 1 会先冲过终点（按下会小于设定尺寸）。</string>
+    <string name="tune_per_ring">按圈关闭</string>
+    <string name="tune_per_ring_desc">每张卡片随所在的那圈图标一起关闭：中间快，边缘和程序坞慢（以前的效果）。关闭时间决定中间的时长；不使用关闭曲线。</string>
+    <string name="tune_close_time">关闭时间</string>
+    <string name="tune_close_time_desc">卡片缩回到图标所需的时间（按圈关闭时为中间图标）。</string>
+    <string name="tune_close_x1_desc">关闭曲线开头：保持缓慢的时长。数值越大，起步越柔和。</string>
+    <string name="tune_close_y1_desc">关闭曲线开头：起步的力度。0 从静止开始；越大越早加速。</string>
+    <string name="tune_close_x2_desc">关闭曲线结尾：开始减速的时机。越小停得越早越柔和。</string>
+    <string name="tune_close_y2_desc">关闭曲线结尾：1 刚好停住。大于 1 时卡片会提前回到图标并停在那里。</string>
+    <string name="tune_color_start">颜色起点</string>
+    <string name="tune_color_start_desc">图标开始变成应用颜色之前，卡片已放大的程度。</string>
+    <string name="tune_color_end">颜色终点</string>
+    <string name="tune_color_end_desc">卡片完全变成应用颜色时已放大的程度。</string>
+    <string name="tune_close_color_full">关闭：颜色保持到</string>
+    <string name="tune_close_color_full_desc" formatted="false">关闭时，卡片保持应用颜色，直到缩小到这个大小（100% = 全屏）。</string>
+    <string name="tune_close_color_gone">关闭：图标出现于</string>
+    <string name="tune_close_color_gone_desc">关闭时，卡片在这个大小时完全变回图标。</string>
+    <string name="tune_screen_corner">全屏圆角</string>
+    <string name="tune_screen_corner_desc">卡片铺满屏幕时的圆角大小。屏幕表示与手机屏幕圆角一致。</string>
+    <string name="tune_corner_screen">屏幕</string>
+    <string name="tune_icon_time">图标时间</string>
+    <string name="tune_icon_time_desc">其他图标飞出并飞回所需的时间。2x 为两倍时长。</string>
+    <string name="tune_icon_spread">图标散开</string>
+    <string name="tune_icon_spread_desc">其他图标飞出的距离。0 表示不动。</string>
+    <string name="tune_dock_delay">程序坞延迟</string>
+    <string name="tune_dock_delay_desc">打开应用时，程序坞开始下移前等待的时间。</string>
+    <string name="tune_splash_fit">图标保持启动画面大小</string>
+    <string name="tune_splash_fit_desc">图标保持应用启动画面中的大小（像 77 这样的文字不会被放大），背景先是图标自身的颜色，再变为应用的颜色。</string>
+    <string name="tune_splash_icon">启动画面图标大小</string>
+    <string name="tune_splash_icon_desc">应用启动画面上的图标大小，用于“图标保持启动画面大小”。</string>
+    <string name="tune_reset">恢复默认值</string>
 </resources>

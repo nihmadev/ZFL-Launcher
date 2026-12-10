@@ -61,12 +61,13 @@ const val CONTINUOUS_LIMIT_RATIO: Float = 0.5f / ContinuousCorner.EXTENT
 /**
  * Outline of an app icon of size [w] x [h] with corners of [cornerRatio] × the shorter side:
  * continuous (iOS) corners while they fit, a plain rounded rectangle up to a circle at 0.5.
+ * [into] is reset and refilled, so an animation can reuse one Path instead of allocating per frame.
  */
-fun iconOutline(w: Float, h: Float, cornerRatio: Float): Path {
+fun iconOutline(w: Float, h: Float, cornerRatio: Float, into: Path = Path()): Path {
     val side = minOf(w, h)
-    if (cornerRatio <= CONTINUOUS_LIMIT_RATIO) return continuousRect(w, h, side * cornerRatio)
+    if (cornerRatio <= CONTINUOUS_LIMIT_RATIO) return continuousRect(w, h, side * cornerRatio, into)
     val r = side * cornerRatio.coerceAtMost(0.5f)
-    return Path().apply { addRoundRect(RoundRect(0f, 0f, w, h, CornerRadius(r, r))) }
+    return into.apply { reset(); addRoundRect(RoundRect(0f, 0f, w, h, CornerRadius(r, r))) }
 }
 
 /** Icon shape with the user's corner ratio, see [iconOutline]. */
@@ -76,8 +77,8 @@ data class IconShape(val cornerRatio: Float) : Shape {
         Outline.Generic(iconOutline(size.width, size.height, cornerRatio))
 }
 
-/** Builds a continuous-corner rectangle path of size [w] x [h] with corner [radius] in px. */
-fun continuousRect(w: Float, h: Float, radius: Float): Path {
+/** Builds a continuous-corner rectangle path of size [w] x [h] with corner [radius] in px, into [into] (reset first). */
+fun continuousRect(w: Float, h: Float, radius: Float, into: Path = Path()): Path {
     val r = minOf(radius, continuousRadiusLimit(w, h))
     fun x(v: Float) = v * r
     // Control points of the corner curves, in units of the radius, see [ContinuousCorner].
@@ -88,7 +89,8 @@ fun continuousRect(w: Float, h: Float, radius: Float): Path {
     val d = ContinuousCorner.D
     val f = ContinuousCorner.F
     val g = ContinuousCorner.G
-    return Path().apply {
+    return into.apply {
+        reset()
         moveTo(x(e), 0f)
         lineTo(w - x(e), 0f)
         cubicTo(w - x(a), 0f, w - x(b), 0f, w - x(c), x(d))

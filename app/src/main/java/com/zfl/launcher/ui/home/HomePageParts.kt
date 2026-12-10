@@ -172,6 +172,7 @@ internal fun PageContent(
                 if (activeDrag && isCurrent()) drag.updatePageGrid(provider())
             },
             dropOrigin = drag::takeDropOrigin,
+            launchMotion = true,
         ) { entry, slot ->
             if (entry is PageWidgetEntry) {
                 val slotSize = if (slot.cellWidth.isSpecified && slot.cellHeight.isSpecified) {

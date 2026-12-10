@@ -386,4 +386,54 @@
     <string name="settings_section_system">Sistema</string>
     <string name="settings_section_about">Acerca de</string>
     <string name="gesture_section_navigation">Navegación</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Ajuste de animación</string>
+    <string name="tune_section_open">Abrir</string>
+    <string name="tune_section_close">Cerrar</string>
+    <string name="tune_section_look">Color y esquinas</string>
+    <string name="tune_section_others">Otros iconos y dock</string>
+    <string name="tune_press_time">Tiempo de pulsación</string>
+    <string name="tune_press_time_desc">Cuánto tarda el icono tocado en hundirse antes de crecer.</string>
+    <string name="tune_press_size">Tamaño al pulsar</string>
+    <string name="tune_press_size_desc" formatted="false">Cuánto se reduce el icono al pulsarlo. 100 % significa que no se hunde.</string>
+    <string name="tune_grow_time">Tiempo de crecimiento</string>
+    <string name="tune_grow_time_desc">Cuánto tarda el icono en crecer de pulsado a pantalla completa.</string>
+    <string name="tune_easing_x1">Curva x1</string>
+    <string name="tune_easing_y1">Curva y1</string>
+    <string name="tune_easing_x2">Curva x2</string>
+    <string name="tune_easing_y2">Curva y2</string>
+    <string name="tune_open_x1_desc">Curva de apertura, inicio: cuánto tiempo sigue lenta. Más alto significa un inicio más suave.</string>
+    <string name="tune_open_y1_desc">Curva de apertura, inicio: con cuánta fuerza arranca. 0 parte del reposo; más alto avanza antes.</string>
+    <string name="tune_open_x2_desc">Curva de apertura, final: cuándo empieza a frenar. Más bajo significa una llegada más temprana y suave.</string>
+    <string name="tune_open_y2_desc">Curva de apertura, final: 1 se detiene justo al final. Por encima de 1 se pasa primero (la pulsación baja de su tamaño).</string>
+    <string name="tune_per_ring">Cierre por anillo</string>
+    <string name="tune_per_ring_desc">Cada tarjeta se cierra con su propio anillo de iconos: el centro rápido, el borde y el dock más lentos (el aspecto anterior). El tiempo de cierre fija el centro; no se usa la curva de cierre.</string>
+    <string name="tune_close_time">Tiempo de cierre</string>
+    <string name="tune_close_time_desc">Cuánto tarda la tarjeta en encogerse de vuelta a su icono (con cierre por anillo: el icono central).</string>
+    <string name="tune_close_x1_desc">Curva de cierre, inicio: cuánto tiempo sigue lenta. Más alto significa un inicio más suave.</string>
+    <string name="tune_close_y1_desc">Curva de cierre, inicio: con cuánta fuerza arranca. 0 parte del reposo; más alto avanza antes.</string>
+    <string name="tune_close_x2_desc">Curva de cierre, final: cuándo empieza a frenar. Más bajo significa una llegada más temprana y suave.</string>
+    <string name="tune_close_y2_desc">Curva de cierre, final: 1 se detiene justo al final. Por encima de 1 la tarjeta llega antes a su icono y espera allí.</string>
+    <string name="tune_color_start">El color empieza en</string>
+    <string name="tune_color_start_desc">Cuánto ha crecido la tarjeta antes de que el icono empiece a tomar el color de la app.</string>
+    <string name="tune_color_end">Color completo en</string>
+    <string name="tune_color_end_desc">Cuánto ha crecido la tarjeta cuando ya tiene todo el color de la app.</string>
+    <string name="tune_close_color_full">Cierre: color hasta</string>
+    <string name="tune_close_color_full_desc" formatted="false">Al cerrar, la tarjeta mantiene el color de la app hasta encogerse a este tamaño (100% = pantalla completa).</string>
+    <string name="tune_close_color_gone">Cierre: icono desde</string>
+    <string name="tune_close_color_gone_desc">Al cerrar, la tarjeta vuelve a ser del todo el icono a este tamaño.</string>
+    <string name="tune_screen_corner">Esquina a pantalla completa</string>
+    <string name="tune_screen_corner_desc">Tamaño de las esquinas cuando la tarjeta llena la pantalla. Pantalla usa las esquinas de tu teléfono.</string>
+    <string name="tune_corner_screen">Pantalla</string>
+    <string name="tune_icon_time">Tiempo de los iconos</string>
+    <string name="tune_icon_time_desc">Cuánto tardan los demás iconos en alejarse y volver. 2x es el doble.</string>
+    <string name="tune_icon_spread">Dispersión de iconos</string>
+    <string name="tune_icon_spread_desc">Cuánto se alejan los demás iconos. 0 los deja quietos.</string>
+    <string name="tune_dock_delay">Retraso del dock</string>
+    <string name="tune_dock_delay_desc">Cuánto espera el dock antes de bajar al abrir una app.</string>
+    <string name="tune_splash_fit">Icono a tamaño de bienvenida</string>
+    <string name="tune_splash_fit_desc">El icono se queda al tamaño que muestra la pantalla de bienvenida de la app (el texto como 77 no se agranda), sobre su propio color de fondo, que pasa al color de la app.</string>
+    <string name="tune_splash_icon">Tamaño del icono de bienvenida</string>
+    <string name="tune_splash_icon_desc">Tamaño del icono en la pantalla de bienvenida de la app, usado por Icono a tamaño de bienvenida.</string>
+    <string name="tune_reset">Restablecer valores</string>
 </resources>

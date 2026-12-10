@@ -48,6 +48,8 @@ interface HomeIconCallbacks {
  *
  * Normal mode: tap opens, long-press shows the menu. Edit mode: icons jiggle, apps get a
  * "−" badge instead of their notification badge, dragging starts as soon as the finger moves, taps open folders.
+ * RegisterAppLaunchSource exposes this cell's existing measured icon and cached artwork to the
+ * optional root overlay; it adds no layout/View boundary. See that owner for lifecycle/validation.
  *
  * @param jiggleSeed varies the jiggle phase per icon (its position works well).
  * @param hidden keeps the slot but draws nothing (the icon is lifted by the menu).
@@ -69,6 +71,7 @@ fun HomeIcon(
     if (entry is PlaceholderEntry || entry is PageWidgetEntry) return
     val haptic = launcherHaptics()
     val iconBounds = remember { WindowBounds() }
+    val launchHidden = RegisterAppLaunchSource(entry, slot, iconBounds, enabled = !hidden && !editMode)
     val columnBounds = remember { WindowBounds() }
     var pressed by remember { mutableStateOf(false) }
     val currentEntry by rememberUpdatedState(entry)
@@ -117,7 +120,7 @@ fun HomeIcon(
         modifier
             .width(slot.width)
             .then(columnBounds.modifier)
-            .graphicsLayer { alpha = if (hidden) 0f else 1f }
+            .graphicsLayer { alpha = if (hidden || launchHidden) 0f else 1f }
             .jiggle(editMode, jiggleSeed)
             .then(gestures),
         horizontalAlignment = Alignment.CenterHorizontally,
