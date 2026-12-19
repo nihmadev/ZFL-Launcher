@@ -79,6 +79,39 @@ object Tokens {
     const val GlassStrokeBottomAlpha = 0.5f
 
     val MenuBackground = Color(0xF21C1C1E)
+    /** App card fallback when an app's splash colour is unknown (AppLaunchOverlay, SplashColors). */
+    val AppCardColor = Color(0xFFFFFFFF)
+    /** App card corner at full screen when the display reports no rounded corner. */
+    val AppCardScreenCorner = 24.dp
+    /** Size of an app icon on its own splash screen (dp), for the "Icon at splash size" option. */
+    const val AppCardSplashIconDp = 216f
+    /** App open/close motion defaults (AppLaunchOverlay, LaunchMotion, LaunchTuning); ms unless noted. */
+    const val AppLaunchPressMs = 225
+    /** Size the tapped icon presses down to before it grows. */
+    const val AppLaunchPressScale = 0.84f
+    const val AppLaunchGrowMs = 225
+    const val AppLaunchCloseMs = 512
+    /** Card growth where the icon starts changing into the splash colour, and where it is solid. */
+    const val AppCardFadeStart = 0.5f
+    const val AppCardFadeEnd = 0.85f
+    /** Close: the card keeps the app colour until this growth, and is fully the icon again by the second. */
+    const val AppCardCloseColorFull = 0.51f
+    const val AppCardCloseColorGone = 0.22f
+    /** The dock and page pill start dropping this long after the sibling icons. */
+    const val AppLaunchDockDelayMs = 300
+    /** Sibling icons: outward time, shortest scene, and the outer ring tail cut from the scene. */
+    const val AppLaunchSpreadMs = 450
+    const val AppLaunchSceneFloorMs = 650
+    const val AppLaunchSceneTrimMs = 500
+    /** Per-ring delay and duration of the sibling icons flying back (ring 0 = centre). */
+    val AppLaunchRingDelaysMs = intArrayOf(0, 30, 45, 45, 45, 45, 45)
+    val AppLaunchRingDurationsMs = intArrayOf(350, 750, 1070, 1310, 1470, 1550, 1550)
+    /** Return readiness: minimum wait, settle window between checks, longest wait for a target. */
+    const val AppLaunchReturnDelayMs = 35L
+    const val AppLaunchSettleMs = 48L
+    const val AppLaunchVisualWaitMs = 1500L
+    /** A dispatched launch that never pauses Home releases the full card after this long. */
+    const val AppLaunchDepartWaitMs = 3000L
     val MenuStroke = Color.White.copy(alpha = 0.16f)
     val MenuWidth = 230.dp
     val MenuItemHeight = 40.dp

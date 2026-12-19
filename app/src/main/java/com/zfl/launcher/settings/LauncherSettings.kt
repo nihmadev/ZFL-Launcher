@@ -94,6 +94,7 @@ class LauncherSettings private constructor(context: Context) {
             putStringSet(KEY_HIDDEN_MENU, next.hiddenMenuActions.map { it.name }.toSet())
             putBoolean(KEY_DYNAMIC_COLOR, next.dynamicColor)
             putIsland(next.island)
+            putLaunchTuning(next.launchTuning)
             putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
         }
     }
@@ -225,6 +226,7 @@ class LauncherSettings private constructor(context: Context) {
         customIcons = readJsonMap(KEY_ICONS) { obj, key -> obj.getLong(key) },
         dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, Defaults.dynamicColor),
         island = IslandPreferences.fromStored(prefs.all),
+        launchTuning = LaunchTuning.fromStored(prefs.all),
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, Defaults.onboardingDone),
     )
 

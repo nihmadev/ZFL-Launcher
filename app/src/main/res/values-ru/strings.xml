@@ -399,4 +399,54 @@
     <string name="settings_section_system">Система</string>
     <string name="settings_section_about">О приложении</string>
     <string name="gesture_section_navigation">Навигация</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Настройка анимации</string>
+    <string name="tune_section_open">Открытие</string>
+    <string name="tune_section_close">Закрытие</string>
+    <string name="tune_section_look">Цвет и углы</string>
+    <string name="tune_section_others">Другие иконки и док</string>
+    <string name="tune_press_time">Время нажатия</string>
+    <string name="tune_press_time_desc">Сколько времени нажатая иконка вдавливается, прежде чем расти.</string>
+    <string name="tune_press_size">Размер нажатия</string>
+    <string name="tune_press_size_desc" formatted="false">Насколько иконка уменьшается при нажатии. 100% — без вдавливания.</string>
+    <string name="tune_grow_time">Время роста</string>
+    <string name="tune_grow_time_desc">Сколько времени иконка растёт от нажатия до полного экрана.</string>
+    <string name="tune_easing_x1">Кривая x1</string>
+    <string name="tune_easing_y1">Кривая y1</string>
+    <string name="tune_easing_x2">Кривая x2</string>
+    <string name="tune_easing_y2">Кривая y2</string>
+    <string name="tune_open_x1_desc">Кривая открытия, начало: как долго остаётся медленной. Больше — мягче старт.</string>
+    <string name="tune_open_y1_desc">Кривая открытия, начало: насколько резко трогается. 0 — с места; больше — раньше вырывается вперёд.</string>
+    <string name="tune_open_x2_desc">Кривая открытия, конец: когда начинает тормозить. Меньше — более ранняя и мягкая остановка.</string>
+    <string name="tune_open_y2_desc">Кривая открытия, конец: 1 останавливается точно. Больше 1 — сначала проскакивает конец (нажатие уходит ниже размера).</string>
+    <string name="tune_per_ring">Закрытие по кольцам</string>
+    <string name="tune_per_ring_desc">Каждая карточка закрывается со своим кольцом иконок: центр быстро, края и док медленнее (прежний вид). Время закрытия задаёт центр; кривая закрытия не используется.</string>
+    <string name="tune_close_time">Время закрытия</string>
+    <string name="tune_close_time_desc">Сколько времени карточка сжимается обратно в иконку (при закрытии по кольцам: центральная иконка).</string>
+    <string name="tune_close_x1_desc">Кривая закрытия, начало: как долго остаётся медленной. Больше — мягче старт.</string>
+    <string name="tune_close_y1_desc">Кривая закрытия, начало: насколько резко трогается. 0 — с места; больше — раньше вырывается вперёд.</string>
+    <string name="tune_close_x2_desc">Кривая закрытия, конец: когда начинает тормозить. Меньше — более ранняя и мягкая остановка.</string>
+    <string name="tune_close_y2_desc">Кривая закрытия, конец: 1 останавливается точно. Больше 1 — карточка доходит до иконки раньше и ждёт там.</string>
+    <string name="tune_color_start">Цвет начинается с</string>
+    <string name="tune_color_start_desc">Насколько выросла карточка, прежде чем иконка начнёт принимать цвет приложения.</string>
+    <string name="tune_color_end">Полный цвет при</string>
+    <string name="tune_color_end_desc">Насколько выросла карточка, когда она полностью цвета приложения.</string>
+    <string name="tune_close_color_full">Закрытие: цвет до</string>
+    <string name="tune_close_color_full_desc" formatted="false">При закрытии карточка остаётся цвета приложения, пока не уменьшится до этого размера (100% = весь экран).</string>
+    <string name="tune_close_color_gone">Закрытие: иконка с</string>
+    <string name="tune_close_color_gone_desc">При закрытии карточка полностью становится иконкой на этом размере.</string>
+    <string name="tune_screen_corner">Угол на весь экран</string>
+    <string name="tune_screen_corner_desc">Размер углов, когда карточка заполняет экран. Экран — как углы вашего телефона.</string>
+    <string name="tune_corner_screen">Экран</string>
+    <string name="tune_icon_time">Время иконок</string>
+    <string name="tune_icon_time_desc">Сколько времени остальные иконки разлетаются и возвращаются. 2x — вдвое дольше.</string>
+    <string name="tune_icon_spread">Разлёт иконок</string>
+    <string name="tune_icon_spread_desc">Насколько далеко разлетаются остальные иконки. 0 оставляет их на месте.</string>
+    <string name="tune_dock_delay">Задержка дока</string>
+    <string name="tune_dock_delay_desc">Сколько док ждёт, прежде чем опуститься при открытии приложения.</string>
+    <string name="tune_splash_fit">Иконка размера заставки</string>
+    <string name="tune_splash_fit_desc">Иконка остаётся в размере заставки приложения (текст вроде 77 не раздувается), на своём цвете фона, который переходит в цвет приложения.</string>
+    <string name="tune_splash_icon">Размер иконки заставки</string>
+    <string name="tune_splash_icon_desc">Размер иконки на заставке приложения, для параметра Иконка размера заставки.</string>
+    <string name="tune_reset">Сбросить по умолчанию</string>
 </resources>

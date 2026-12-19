@@ -389,4 +389,54 @@
     <string name="settings_section_system">System</string>
     <string name="settings_section_about">O aplikacji</string>
     <string name="gesture_section_navigation">Nawigacja</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Strojenie animacji</string>
+    <string name="tune_section_open">Otwieranie</string>
+    <string name="tune_section_close">Zamykanie</string>
+    <string name="tune_section_look">Kolor i rogi</string>
+    <string name="tune_section_others">Inne ikony i dok</string>
+    <string name="tune_press_time">Czas wciśnięcia</string>
+    <string name="tune_press_time_desc">Jak długo dotknięta ikona się wciska, zanim zacznie rosnąć.</string>
+    <string name="tune_press_size">Rozmiar wciśnięcia</string>
+    <string name="tune_press_size_desc" formatted="false">Jak bardzo ikona maleje po wciśnięciu. 100% oznacza brak wciśnięcia.</string>
+    <string name="tune_grow_time">Czas rośnięcia</string>
+    <string name="tune_grow_time_desc">Jak długo ikona rośnie od wciśnięcia do pełnego ekranu.</string>
+    <string name="tune_easing_x1">Krzywa x1</string>
+    <string name="tune_easing_y1">Krzywa y1</string>
+    <string name="tune_easing_x2">Krzywa x2</string>
+    <string name="tune_easing_y2">Krzywa y2</string>
+    <string name="tune_open_x1_desc">Krzywa otwierania, początek: jak długo pozostaje wolna. Wyżej to łagodniejszy start.</string>
+    <string name="tune_open_y1_desc">Krzywa otwierania, początek: jak mocno rusza. 0 rusza z miejsca; wyżej szybciej wyrywa do przodu.</string>
+    <string name="tune_open_x2_desc">Krzywa otwierania, koniec: kiedy zaczyna hamować. Niżej to wcześniejsze, łagodniejsze lądowanie.</string>
+    <string name="tune_open_y2_desc">Krzywa otwierania, koniec: 1 zatrzymuje się dokładnie. Powyżej 1 najpierw przekracza koniec (wciśnięcie schodzi poniżej rozmiaru).</string>
+    <string name="tune_per_ring">Zamykanie pierścieniami</string>
+    <string name="tune_per_ring_desc">Każda karta zamyka się z własnym pierścieniem ikon: środek szybko, brzegi i dok wolniej (wcześniejszy wygląd). Czas zamykania ustawia środek; krzywa zamykania nie jest używana.</string>
+    <string name="tune_close_time">Czas zamykania</string>
+    <string name="tune_close_time_desc">Jak długo karta kurczy się z powrotem do ikony (przy zamykaniu pierścieniami: ikona środkowa).</string>
+    <string name="tune_close_x1_desc">Krzywa zamykania, początek: jak długo pozostaje wolna. Wyżej to łagodniejszy start.</string>
+    <string name="tune_close_y1_desc">Krzywa zamykania, początek: jak mocno rusza. 0 rusza z miejsca; wyżej szybciej wyrywa do przodu.</string>
+    <string name="tune_close_x2_desc">Krzywa zamykania, koniec: kiedy zaczyna hamować. Niżej to wcześniejsze, łagodniejsze lądowanie.</string>
+    <string name="tune_close_y2_desc">Krzywa zamykania, koniec: 1 zatrzymuje się dokładnie. Powyżej 1 karta dociera do ikony wcześniej i tam czeka.</string>
+    <string name="tune_color_start">Kolor zaczyna się od</string>
+    <string name="tune_color_start_desc">Jak bardzo karta urosła, zanim ikona zacznie przybierać kolor aplikacji.</string>
+    <string name="tune_color_end">Pełny kolor przy</string>
+    <string name="tune_color_end_desc">Jak bardzo karta urosła, gdy ma już całkowicie kolor aplikacji.</string>
+    <string name="tune_close_color_full">Zamykanie: kolor do</string>
+    <string name="tune_close_color_full_desc" formatted="false">Przy zamykaniu karta ma kolor aplikacji, dopóki nie zmniejszy się do tego rozmiaru (100% = cały ekran).</string>
+    <string name="tune_close_color_gone">Zamykanie: ikona od</string>
+    <string name="tune_close_color_gone_desc">Przy zamykaniu karta jest w pełni ikoną przy tym rozmiarze.</string>
+    <string name="tune_screen_corner">Róg na pełnym ekranie</string>
+    <string name="tune_screen_corner_desc">Rozmiar rogów, gdy karta wypełnia ekran. Ekran dopasowuje rogi telefonu.</string>
+    <string name="tune_corner_screen">Ekran</string>
+    <string name="tune_icon_time">Czas ikon</string>
+    <string name="tune_icon_time_desc">Jak długo pozostałe ikony odlatują i wracają. 2x to dwa razy dłużej.</string>
+    <string name="tune_icon_spread">Rozrzut ikon</string>
+    <string name="tune_icon_spread_desc">Jak daleko odlatują pozostałe ikony. 0 zostawia je w miejscu.</string>
+    <string name="tune_dock_delay">Opóźnienie doku</string>
+    <string name="tune_dock_delay_desc">Jak długo dok czeka, zanim zjedzie przy otwieraniu aplikacji.</string>
+    <string name="tune_splash_fit">Ikona w rozmiarze ekranu startowego</string>
+    <string name="tune_splash_fit_desc">Ikona zostaje w rozmiarze z ekranu startowego aplikacji (tekst jak 77 nie jest powiększany), na własnym kolorze tła, który przechodzi w kolor aplikacji.</string>
+    <string name="tune_splash_icon">Rozmiar ikony startowej</string>
+    <string name="tune_splash_icon_desc">Rozmiar ikony na ekranie startowym aplikacji, używany przez Ikona w rozmiarze ekranu startowego.</string>
+    <string name="tune_reset">Przywróć domyślne</string>
 </resources>

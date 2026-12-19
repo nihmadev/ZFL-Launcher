@@ -17,6 +17,7 @@ import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.ViewModule
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -131,6 +132,13 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                     stringResource(R.string.row_animations),
                     onClick = { navigate(SettingsRoute.Animations) },
                     tileColor = SettingsStyle.Tile.Yellow,
+                )
+                // Orange "Animation tuning" row: opens the slider page for the app open/close motion.
+                NavRow(
+                    Icons.Rounded.Tune,
+                    stringResource(R.string.tune_title),
+                    onClick = { navigate(SettingsRoute.LaunchTuning) },
+                    tileColor = SettingsStyle.Tile.Orange,
                 )
             }
         }

@@ -403,4 +403,54 @@
     <string name="settings_section_system">System</string>
     <string name="settings_section_about">About</string>
     <string name="gesture_section_navigation">Navigation</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Animation tuning</string>
+    <string name="tune_section_open">Open</string>
+    <string name="tune_section_close">Close</string>
+    <string name="tune_section_look">Colour and corners</string>
+    <string name="tune_section_others">Other icons and dock</string>
+    <string name="tune_press_time">Press time</string>
+    <string name="tune_press_time_desc">How long the tapped icon takes to press in before it grows.</string>
+    <string name="tune_press_size">Press size</string>
+    <string name="tune_press_size_desc" formatted="false">How small the icon gets when pressed. 100% means no press.</string>
+    <string name="tune_grow_time">Grow time</string>
+    <string name="tune_grow_time_desc">How long the icon takes to grow from pressed to full screen.</string>
+    <string name="tune_easing_x1">Easing x1</string>
+    <string name="tune_easing_y1">Easing y1</string>
+    <string name="tune_easing_x2">Easing x2</string>
+    <string name="tune_easing_y2">Easing y2</string>
+    <string name="tune_open_x1_desc">Start of the open curve: how long it stays slow. Higher means a gentler start.</string>
+    <string name="tune_open_y1_desc">Start of the open curve: how hard it pushes. 0 starts from rest; higher jumps ahead sooner.</string>
+    <string name="tune_open_x2_desc">End of the open curve: when it starts braking. Lower means an earlier, softer landing.</string>
+    <string name="tune_open_y2_desc">End of the open curve: 1 settles exactly. Above 1 it goes past the end first (the press dips below its size).</string>
+    <string name="tune_per_ring">Per-ring close</string>
+    <string name="tune_per_ring_desc">Each card closes with its own ring of icons: middle fast, edge and dock slower (the earlier look). Close time sets the middle; the close easing is not used.</string>
+    <string name="tune_close_time">Close time</string>
+    <string name="tune_close_time_desc">How long the card takes to shrink back into its icon (with Per-ring close: the middle icon).</string>
+    <string name="tune_close_x1_desc">Start of the close curve: how long it stays slow. Higher means a gentler start.</string>
+    <string name="tune_close_y1_desc">Start of the close curve: how hard it pushes. 0 starts from rest; higher jumps ahead sooner.</string>
+    <string name="tune_close_x2_desc">End of the close curve: when it starts braking. Lower means an earlier, softer landing.</string>
+    <string name="tune_close_y2_desc">End of the close curve: 1 settles exactly. Above 1 the card reaches its icon early and waits there.</string>
+    <string name="tune_color_start">Colour starts at</string>
+    <string name="tune_color_start_desc">How far the card has grown before the icon starts turning into the app colour.</string>
+    <string name="tune_color_end">Colour full at</string>
+    <string name="tune_color_end_desc">How far the card has grown when it is fully the app colour.</string>
+    <string name="tune_close_color_full">Close: colour until</string>
+    <string name="tune_close_color_full_desc" formatted="false">On close, the card keeps the app colour until it has shrunk to this size (100% = full screen).</string>
+    <string name="tune_close_color_gone">Close: icon by</string>
+    <string name="tune_close_color_gone_desc">On close, the card is fully back to the icon by this size.</string>
+    <string name="tune_screen_corner">Full-screen corner</string>
+    <string name="tune_screen_corner_desc">Corner size once the card fills the screen. Screen matches your phone corners.</string>
+    <string name="tune_corner_screen">Screen</string>
+    <string name="tune_icon_time">Icon timing</string>
+    <string name="tune_icon_time_desc">How long the other icons take to fly out and back. 2x is twice as long.</string>
+    <string name="tune_icon_spread">Icon spread</string>
+    <string name="tune_icon_spread_desc">How far the other icons fly out. 0 keeps them still.</string>
+    <string name="tune_dock_delay">Dock delay</string>
+    <string name="tune_dock_delay_desc">How long the dock waits before it drops away when an app opens.</string>
+    <string name="tune_splash_fit">Icon at splash size</string>
+    <string name="tune_splash_fit_desc">The icon stays at the size the app splash screen shows it (so text like 77 is not blown up), on its own background colour that turns into the app colour.</string>
+    <string name="tune_splash_icon">Splash icon size</string>
+    <string name="tune_splash_icon_desc">Size of the icon on the app splash screen, used by Icon at splash size.</string>
+    <string name="tune_reset">Reset to defaults</string>
 </resources>

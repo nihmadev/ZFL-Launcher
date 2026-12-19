@@ -379,4 +379,54 @@
     <string name="settings_section_system">システム</string>
     <string name="settings_section_about">アプリについて</string>
     <string name="gesture_section_navigation">ナビゲーション</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">アニメーションの調整</string>
+    <string name="tune_section_open">開く</string>
+    <string name="tune_section_close">閉じる</string>
+    <string name="tune_section_look">色と角</string>
+    <string name="tune_section_others">他のアイコンとドック</string>
+    <string name="tune_press_time">押し込み時間</string>
+    <string name="tune_press_time_desc">タップしたアイコンが拡大する前に押し込まれる時間です。</string>
+    <string name="tune_press_size">押し込みサイズ</string>
+    <string name="tune_press_size_desc" formatted="false">押したときにアイコンが縮む大きさです。100% は押し込みなしです。</string>
+    <string name="tune_grow_time">拡大時間</string>
+    <string name="tune_grow_time_desc">押し込まれた状態から全画面に広がるまでの時間です。</string>
+    <string name="tune_easing_x1">カーブ x1</string>
+    <string name="tune_easing_y1">カーブ y1</string>
+    <string name="tune_easing_x2">カーブ x2</string>
+    <string name="tune_easing_y2">カーブ y2</string>
+    <string name="tune_open_x1_desc">開くカーブの始まり：ゆっくりな時間の長さ。大きいほど穏やかに始まります。</string>
+    <string name="tune_open_y1_desc">開くカーブの始まり：動き出しの強さ。0 は静止から、大きいほど早く進みます。</string>
+    <string name="tune_open_x2_desc">開くカーブの終わり：減速を始める位置。小さいほど早く、柔らかく止まります。</string>
+    <string name="tune_open_y2_desc">開くカーブの終わり：1 でぴったり止まります。1 を超えると一度行き過ぎます（押し込みがサイズより小さくなります）。</string>
+    <string name="tune_per_ring">リングごとに閉じる</string>
+    <string name="tune_per_ring_desc">各カードが自分のアイコンのリングと一緒に閉じます：中央は速く、端とドックは遅く（以前の見た目）。閉じる時間は中央の値で、閉じるカーブは使いません。</string>
+    <string name="tune_close_time">閉じる時間</string>
+    <string name="tune_close_time_desc">カードがアイコンに縮んで戻るまでの時間です（リングごとに閉じる場合は中央のアイコン）。</string>
+    <string name="tune_close_x1_desc">閉じるカーブの始まり：ゆっくりな時間の長さ。大きいほど穏やかに始まります。</string>
+    <string name="tune_close_y1_desc">閉じるカーブの始まり：動き出しの強さ。0 は静止から、大きいほど早く進みます。</string>
+    <string name="tune_close_x2_desc">閉じるカーブの終わり：減速を始める位置。小さいほど早く、柔らかく止まります。</string>
+    <string name="tune_close_y2_desc">閉じるカーブの終わり：1 でぴったり止まります。1 を超えるとカードが早めにアイコンに着いて待ちます。</string>
+    <string name="tune_color_start">色の開始</string>
+    <string name="tune_color_start_desc">アイコンがアプリの色に変わり始めるまでにカードが広がる割合です。</string>
+    <string name="tune_color_end">色の完了</string>
+    <string name="tune_color_end_desc">カードが完全にアプリの色になるときに広がっている割合です。</string>
+    <string name="tune_close_color_full">閉じる：色の維持</string>
+    <string name="tune_close_color_full_desc" formatted="false">閉じるとき、カードはこの大きさに縮むまでアプリの色のままです（100% = 全画面）。</string>
+    <string name="tune_close_color_gone">閉じる：アイコンに戻る大きさ</string>
+    <string name="tune_close_color_gone_desc">閉じるとき、カードはこの大きさで完全にアイコンに戻ります。</string>
+    <string name="tune_screen_corner">全画面時の角</string>
+    <string name="tune_screen_corner_desc">カードが画面いっぱいのときの角の大きさです。画面はスマホの角に合わせます。</string>
+    <string name="tune_corner_screen">画面</string>
+    <string name="tune_icon_time">アイコンの時間</string>
+    <string name="tune_icon_time_desc">他のアイコンが離れて戻るまでの時間です。2x で2倍の長さです。</string>
+    <string name="tune_icon_spread">アイコンの広がり</string>
+    <string name="tune_icon_spread_desc">他のアイコンが離れる距離です。0 で動きません。</string>
+    <string name="tune_dock_delay">ドックの遅延</string>
+    <string name="tune_dock_delay_desc">アプリを開くとき、ドックが下がり始めるまで待つ時間です。</string>
+    <string name="tune_splash_fit">スプラッシュサイズのアイコン</string>
+    <string name="tune_splash_fit_desc">アイコンはアプリのスプラッシュ画面と同じサイズのまま（77 のような文字が拡大されません）、背景はアイコン自身の色からアプリの色に変わります。</string>
+    <string name="tune_splash_icon">スプラッシュアイコンのサイズ</string>
+    <string name="tune_splash_icon_desc">アプリのスプラッシュ画面でのアイコンサイズです。スプラッシュサイズのアイコンで使います。</string>
+    <string name="tune_reset">デフォルトに戻す</string>
 </resources>

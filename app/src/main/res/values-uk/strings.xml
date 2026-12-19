@@ -389,4 +389,54 @@
     <string name="settings_section_system">Система</string>
     <string name="settings_section_about">Про додаток</string>
     <string name="gesture_section_navigation">Навігація</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Налаштування анімації</string>
+    <string name="tune_section_open">Відкриття</string>
+    <string name="tune_section_close">Закриття</string>
+    <string name="tune_section_look">Колір і кути</string>
+    <string name="tune_section_others">Інші піктограми й док</string>
+    <string name="tune_press_time">Час натискання</string>
+    <string name="tune_press_time_desc">Скільки часу натиснута піктограма втискається, перш ніж рости.</string>
+    <string name="tune_press_size">Розмір натискання</string>
+    <string name="tune_press_size_desc" formatted="false">Наскільки піктограма зменшується при натисканні. 100% означає без натискання.</string>
+    <string name="tune_grow_time">Час збільшення</string>
+    <string name="tune_grow_time_desc">Скільки часу піктограма росте від натискання до повного екрана.</string>
+    <string name="tune_easing_x1">Крива x1</string>
+    <string name="tune_easing_y1">Крива y1</string>
+    <string name="tune_easing_x2">Крива x2</string>
+    <string name="tune_easing_y2">Крива y2</string>
+    <string name="tune_open_x1_desc">Крива відкриття, початок: як довго лишається повільною. Більше — м’якший старт.</string>
+    <string name="tune_open_y1_desc">Крива відкриття, початок: як сильно рушає. 0 — з місця; більше — раніше вирветься вперед.</string>
+    <string name="tune_open_x2_desc">Крива відкриття, кінець: коли починає гальмувати. Менше — раніша й м’якша зупинка.</string>
+    <string name="tune_open_y2_desc">Крива відкриття, кінець: 1 зупиняється точно. Понад 1 спершу проскакує кінець (натискання опускається нижче розміру).</string>
+    <string name="tune_per_ring">Закриття за кільцями</string>
+    <string name="tune_per_ring_desc">Кожна картка закривається зі своїм кільцем піктограм: центр швидко, краї й док повільніше (попередній вигляд). Час закриття задає центр; крива закриття не використовується.</string>
+    <string name="tune_close_time">Час закриття</string>
+    <string name="tune_close_time_desc">Скільки часу картка стискається назад у піктограму (із закриттям за кільцями: центральна піктограма).</string>
+    <string name="tune_close_x1_desc">Крива закриття, початок: як довго лишається повільною. Більше — м’якший старт.</string>
+    <string name="tune_close_y1_desc">Крива закриття, початок: як сильно рушає. 0 — з місця; більше — раніше вирветься вперед.</string>
+    <string name="tune_close_x2_desc">Крива закриття, кінець: коли починає гальмувати. Менше — раніша й м’якша зупинка.</string>
+    <string name="tune_close_y2_desc">Крива закриття, кінець: 1 зупиняється точно. Понад 1 картка досягає піктограми раніше й чекає там.</string>
+    <string name="tune_color_start">Колір починається з</string>
+    <string name="tune_color_start_desc">Наскільки картка виросла, перш ніж піктограма почне набувати кольору застосунку.</string>
+    <string name="tune_color_end">Повний колір при</string>
+    <string name="tune_color_end_desc">Наскільки картка виросла, коли вона повністю кольору застосунку.</string>
+    <string name="tune_close_color_full">Закриття: колір до</string>
+    <string name="tune_close_color_full_desc" formatted="false">Під час закриття картка лишається кольору застосунку, доки не зменшиться до цього розміру (100% = весь екран).</string>
+    <string name="tune_close_color_gone">Закриття: піктограма з</string>
+    <string name="tune_close_color_gone_desc">Під час закриття картка повністю стає піктограмою на цьому розмірі.</string>
+    <string name="tune_screen_corner">Кут на весь екран</string>
+    <string name="tune_screen_corner_desc">Розмір кутів, коли картка заповнює екран. Екран — як кути вашого телефона.</string>
+    <string name="tune_corner_screen">Екран</string>
+    <string name="tune_icon_time">Час піктограм</string>
+    <string name="tune_icon_time_desc">Скільки часу інші піктограми відлітають і повертаються. 2x — удвічі довше.</string>
+    <string name="tune_icon_spread">Розліт піктограм</string>
+    <string name="tune_icon_spread_desc">Наскільки далеко відлітають інші піктограми. 0 лишає їх на місці.</string>
+    <string name="tune_dock_delay">Затримка дока</string>
+    <string name="tune_dock_delay_desc">Скільки док чекає, перш ніж опуститися під час відкриття застосунку.</string>
+    <string name="tune_splash_fit">Піктограма розміру заставки</string>
+    <string name="tune_splash_fit_desc">Піктограма лишається в розмірі заставки застосунку (текст як 77 не роздувається), на власному кольорі тла, що переходить у колір застосунку.</string>
+    <string name="tune_splash_icon">Розмір піктограми заставки</string>
+    <string name="tune_splash_icon_desc">Розмір піктограми на заставці застосунку, для параметра Піктограма розміру заставки.</string>
+    <string name="tune_reset">Скинути до типових</string>
 </resources>

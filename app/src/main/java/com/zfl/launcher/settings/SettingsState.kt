@@ -124,6 +124,9 @@ data class SettingsState(
     /** Optional music/charging window; access is checked separately at runtime. */
     val island: IslandPreferences = IslandPreferences(),
 
+    /** Timing, easing and look of the app open/close card (Settings → Animation tuning). */
+    val launchTuning: LaunchTuning = LaunchTuning(),
+
     /** The first-run setup was finished with "Get Started" (or the install predates it, see [isOnboardingNeeded]). */
     val onboardingDone: Boolean = false,
 ) {

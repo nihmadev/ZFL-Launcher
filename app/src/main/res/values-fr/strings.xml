@@ -386,4 +386,54 @@
     <string name="settings_section_system">Système</string>
     <string name="settings_section_about">À propos</string>
     <string name="gesture_section_navigation">Navigation</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Réglage des animations</string>
+    <string name="tune_section_open">Ouverture</string>
+    <string name="tune_section_close">Fermeture</string>
+    <string name="tune_section_look">Couleur et coins</string>
+    <string name="tune_section_others">Autres icônes et dock</string>
+    <string name="tune_press_time">Durée d’appui</string>
+    <string name="tune_press_time_desc">Temps que met l’icône touchée à s’enfoncer avant de grandir.</string>
+    <string name="tune_press_size">Taille à l’appui</string>
+    <string name="tune_press_size_desc" formatted="false">Taille de l’icône une fois enfoncée. 100 % signifie aucun enfoncement.</string>
+    <string name="tune_grow_time">Durée d’agrandissement</string>
+    <string name="tune_grow_time_desc">Temps que met l’icône à passer de enfoncée à plein écran.</string>
+    <string name="tune_easing_x1">Courbe x1</string>
+    <string name="tune_easing_y1">Courbe y1</string>
+    <string name="tune_easing_x2">Courbe x2</string>
+    <string name="tune_easing_y2">Courbe y2</string>
+    <string name="tune_open_x1_desc">Courbe d’ouverture, début : combien de temps elle reste lente. Plus haut = départ plus doux.</string>
+    <string name="tune_open_y1_desc">Courbe d’ouverture, début : avec quelle force elle démarre. 0 part de l’arrêt ; plus haut démarre plus tôt.</string>
+    <string name="tune_open_x2_desc">Courbe d’ouverture, fin : quand elle commence à freiner. Plus bas = arrivée plus tôt et plus douce.</string>
+    <string name="tune_open_y2_desc">Courbe d’ouverture, fin : 1 s’arrête pile. Au-dessus de 1 elle dépasse d’abord (l’appui descend sous sa taille).</string>
+    <string name="tune_per_ring">Fermeture par anneau</string>
+    <string name="tune_per_ring_desc">Chaque carte se ferme avec son propre anneau d’icônes : centre rapide, bords et dock plus lents (l’ancien rendu). La durée de fermeture règle le centre ; la courbe de fermeture n’est pas utilisée.</string>
+    <string name="tune_close_time">Durée de fermeture</string>
+    <string name="tune_close_time_desc">Temps que met la carte à se réduire dans son icône (avec la fermeture par anneau : l’icône du centre).</string>
+    <string name="tune_close_x1_desc">Courbe de fermeture, début : combien de temps elle reste lente. Plus haut = départ plus doux.</string>
+    <string name="tune_close_y1_desc">Courbe de fermeture, début : avec quelle force elle démarre. 0 part de l’arrêt ; plus haut démarre plus tôt.</string>
+    <string name="tune_close_x2_desc">Courbe de fermeture, fin : quand elle commence à freiner. Plus bas = arrivée plus tôt et plus douce.</string>
+    <string name="tune_close_y2_desc">Courbe de fermeture, fin : 1 s’arrête pile. Au-dessus de 1 la carte atteint son icône plus tôt et y attend.</string>
+    <string name="tune_color_start">La couleur commence à</string>
+    <string name="tune_color_start_desc">Taille atteinte par la carte avant que l’icône prenne la couleur de l’app.</string>
+    <string name="tune_color_end">Couleur complète à</string>
+    <string name="tune_color_end_desc">Taille atteinte par la carte quand elle a entièrement la couleur de l’app.</string>
+    <string name="tune_close_color_full">Fermeture : couleur jusqu’à</string>
+    <string name="tune_close_color_full_desc" formatted="false">À la fermeture, la carte garde la couleur de l’app jusqu’à cette taille (100% = plein écran).</string>
+    <string name="tune_close_color_gone">Fermeture : icône dès</string>
+    <string name="tune_close_color_gone_desc">À la fermeture, la carte redevient entièrement l’icône à cette taille.</string>
+    <string name="tune_screen_corner">Coin en plein écran</string>
+    <string name="tune_screen_corner_desc">Taille des coins quand la carte remplit l’écran. Écran reprend les coins de votre téléphone.</string>
+    <string name="tune_corner_screen">Écran</string>
+    <string name="tune_icon_time">Durée des icônes</string>
+    <string name="tune_icon_time_desc">Temps que mettent les autres icônes à s’écarter et revenir. 2x = deux fois plus long.</string>
+    <string name="tune_icon_spread">Écart des icônes</string>
+    <string name="tune_icon_spread_desc">Distance à laquelle les autres icônes s’écartent. 0 les laisse en place.</string>
+    <string name="tune_dock_delay">Délai du dock</string>
+    <string name="tune_dock_delay_desc">Temps d’attente du dock avant de descendre à l’ouverture d’une app.</string>
+    <string name="tune_splash_fit">Icône à la taille du splash</string>
+    <string name="tune_splash_fit_desc">L’icône garde la taille affichée par l’écran de démarrage de l’app (un texte comme 77 n’est pas agrandi), sur sa propre couleur de fond qui devient la couleur de l’app.</string>
+    <string name="tune_splash_icon">Taille de l’icône du splash</string>
+    <string name="tune_splash_icon_desc">Taille de l’icône sur l’écran de démarrage de l’app, utilisée par Icône à la taille du splash.</string>
+    <string name="tune_reset">Rétablir les valeurs par défaut</string>
 </resources>

@@ -383,4 +383,54 @@
     <string name="settings_section_system">Жүйе</string>
     <string name="settings_section_about">Қолданба туралы</string>
     <string name="gesture_section_navigation">Навигация</string>
+    <!-- Settings: Animation tuning -->
+    <string name="tune_title">Анимацияны баптау</string>
+    <string name="tune_section_open">Ашу</string>
+    <string name="tune_section_close">Жабу</string>
+    <string name="tune_section_look">Түс және бұрыштар</string>
+    <string name="tune_section_others">Басқа белгішелер мен док</string>
+    <string name="tune_press_time">Басу уақыты</string>
+    <string name="tune_press_time_desc">Түртілген белгіше үлкеймес бұрын қанша уақыт басылады.</string>
+    <string name="tune_press_size">Басу өлшемі</string>
+    <string name="tune_press_size_desc" formatted="false">Басқанда белгіше қаншалықты кішірейеді. 100% — басылмайды.</string>
+    <string name="tune_grow_time">Үлкею уақыты</string>
+    <string name="tune_grow_time_desc">Белгіше басылған күйден толық экранға дейін қанша уақыт үлкейеді.</string>
+    <string name="tune_easing_x1">Қисық x1</string>
+    <string name="tune_easing_y1">Қисық y1</string>
+    <string name="tune_easing_x2">Қисық x2</string>
+    <string name="tune_easing_y2">Қисық y2</string>
+    <string name="tune_open_x1_desc">Ашу қисығы, басы: қанша уақыт баяу қалады. Жоғары болса — бастау жұмсағырақ.</string>
+    <string name="tune_open_y1_desc">Ашу қисығы, басы: қаншалықты күшті қозғалады. 0 — орнынан; жоғары болса — ертерек алға шығады.</string>
+    <string name="tune_open_x2_desc">Ашу қисығы, соңы: қашан тежей бастайды. Төмен болса — ертерек әрі жұмсақ тоқтау.</string>
+    <string name="tune_open_y2_desc">Ашу қисығы, соңы: 1 дәл тоқтайды. 1-ден жоғары болса — алдымен соңынан асып кетеді (басу өлшемінен төмен түседі).</string>
+    <string name="tune_per_ring">Сақина бойынша жабу</string>
+    <string name="tune_per_ring_desc">Әр карта өз белгішелер сақинасымен жабылады: ортасы жылдам, шеттері мен док баяуырақ (бұрынғы көрініс). Жабу уақыты ортаны белгілейді; жабу қисығы қолданылмайды.</string>
+    <string name="tune_close_time">Жабу уақыты</string>
+    <string name="tune_close_time_desc">Карта белгішесіне қайта кішірейгенге дейін қанша уақыт кетеді (сақина бойынша жабуда: ортаңғы белгіше).</string>
+    <string name="tune_close_x1_desc">Жабу қисығы, басы: қанша уақыт баяу қалады. Жоғары болса — бастау жұмсағырақ.</string>
+    <string name="tune_close_y1_desc">Жабу қисығы, басы: қаншалықты күшті қозғалады. 0 — орнынан; жоғары болса — ертерек алға шығады.</string>
+    <string name="tune_close_x2_desc">Жабу қисығы, соңы: қашан тежей бастайды. Төмен болса — ертерек әрі жұмсақ тоқтау.</string>
+    <string name="tune_close_y2_desc">Жабу қисығы, соңы: 1 дәл тоқтайды. 1-ден жоғары болса — карта белгішеге ертерек жетіп, сонда күтеді.</string>
+    <string name="tune_color_start">Түс басталатын жер</string>
+    <string name="tune_color_start_desc">Белгіше қолданба түсіне ауыса бастағанға дейін карта қаншалықты үлкейеді.</string>
+    <string name="tune_color_end">Толық түс</string>
+    <string name="tune_color_end_desc">Карта толығымен қолданба түсіне ауысқанда қаншалықты үлкейген.</string>
+    <string name="tune_close_color_full">Жабу: түс дейін</string>
+    <string name="tune_close_color_full_desc" formatted="false">Жабу кезінде карта осы өлшемге дейін кішірейгенше қолданба түсінде қалады (100% = толық экран).</string>
+    <string name="tune_close_color_gone">Жабу: белгіше</string>
+    <string name="tune_close_color_gone_desc">Жабу кезінде карта осы өлшемде толықтай белгішеге оралады.</string>
+    <string name="tune_screen_corner">Толық экрандағы бұрыш</string>
+    <string name="tune_screen_corner_desc">Карта экранды толтырғандағы бұрыш өлшемі. Экран — телефоныңыздың бұрыштары.</string>
+    <string name="tune_corner_screen">Экран</string>
+    <string name="tune_icon_time">Белгішелер уақыты</string>
+    <string name="tune_icon_time_desc">Басқа белгішелер ұшып кетіп, қайтып оралуына қанша уақыт кетеді. 2x — екі есе ұзақ.</string>
+    <string name="tune_icon_spread">Белгішелердің шашырауы</string>
+    <string name="tune_icon_spread_desc">Басқа белгішелер қаншалықты алысқа ұшады. 0 — орнында қалады.</string>
+    <string name="tune_dock_delay">Док кідірісі</string>
+    <string name="tune_dock_delay_desc">Қолданба ашылғанда док төмен түспес бұрын қанша күтеді.</string>
+    <string name="tune_splash_fit">Бастапқы экран өлшеміндегі белгіше</string>
+    <string name="tune_splash_fit_desc">Белгіше қолданбаның бастапқы экранындағы өлшемде қалады (77 сияқты мәтін үлкеймейді), өз фон түсінде, ол қолданба түсіне ауысады.</string>
+    <string name="tune_splash_icon">Бастапқы экран белгішесінің өлшемі</string>
+    <string name="tune_splash_icon_desc">Қолданбаның бастапқы экранындағы белгіше өлшемі, Бастапқы экран өлшеміндегі белгіше үшін.</string>
+    <string name="tune_reset">Әдепкі мәндерге қайтару</string>
 </resources>
