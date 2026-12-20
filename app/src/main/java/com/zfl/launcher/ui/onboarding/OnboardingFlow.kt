@@ -43,8 +43,10 @@ fun SettingsActions.setupState(hasImportSources: Boolean?, choice: String?): Set
  * The steps come from [onboardingSteps] over the live system state, so a step whose job got done
  * outside (home role granted, access given) disappears and the flow moves on. The current step
  * and the steps seen so far are saved, so recreation (language change) and process death return
- * to the same step without replaying Hello. Each step applies its action immediately; [onFinish]
- * runs after the last one (Get Started on Appearance in the full setup).
+ * to the same step without replaying Hello. Each step applies its choice when the user moves on
+ * (or right away, where the preview needs it); "Skip" leaves that step's settings as they were.
+ * The full setup ends on Done, which finishes it itself; [onFinish] runs after the last step of
+ * "Finish Setting Up".
  */
 @Composable
 fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: OnboardingMode, onFinish: () -> Unit) {
@@ -55,7 +57,7 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
     fun steps(): List<OnboardingStep> = onboardingSteps(actions.setupState(sources?.isNotEmpty(), choice), mode)
 
     val steps = steps()
-    var current by rememberSaveable { mutableStateOf(steps.firstOrNull() ?: OnboardingStep.Appearance) }
+    var current by rememberSaveable { mutableStateOf(steps.firstOrNull() ?: OnboardingStep.Done) }
     var shown by rememberSaveable { mutableStateOf(setOf(current)) }
     var finished by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -106,7 +108,15 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
             OnboardingStep.WallpaperAccess ->
                 WallpaperAccessStep(progress, vm, actions)
             OnboardingStep.Import -> ImportStep(vm, sources.orEmpty(), progress, onNext = { next(step) })
-            OnboardingStep.Appearance -> AppearanceStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Grid -> GridStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Icons -> IconsStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.HomeScreen -> HomeScreenStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Widgets -> WidgetsStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Style -> StyleStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Motion -> MotionStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Gestures -> GesturesStep(vm, actions, progress, onNext = { next(step) })
+            OnboardingStep.Menu -> MenuStep(vm, progress, onNext = { next(step) })
+            OnboardingStep.Done -> DoneStep(actions, onOpenSettings = vm.settings::completeOnboarding)
         }
     }
 }

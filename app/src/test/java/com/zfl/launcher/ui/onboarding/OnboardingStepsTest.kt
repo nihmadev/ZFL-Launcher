@@ -2,11 +2,13 @@ package com.zfl.launcher.ui.onboarding
 
 import com.zfl.launcher.ui.onboarding.OnboardingMode.FinishSetup
 import com.zfl.launcher.ui.onboarding.OnboardingMode.Full
-import com.zfl.launcher.ui.onboarding.OnboardingStep.Appearance
 import com.zfl.launcher.ui.onboarding.OnboardingStep.DefaultHome
+import com.zfl.launcher.ui.onboarding.OnboardingStep.Done
+import com.zfl.launcher.ui.onboarding.OnboardingStep.Grid
 import com.zfl.launcher.ui.onboarding.OnboardingStep.Hello
 import com.zfl.launcher.ui.onboarding.OnboardingStep.Import
 import com.zfl.launcher.ui.onboarding.OnboardingStep.Language
+import com.zfl.launcher.ui.onboarding.OnboardingStep.Menu
 import com.zfl.launcher.ui.onboarding.OnboardingStep.WallpaperAccess
 import com.zfl.launcher.ui.onboarding.OnboardingStep.Welcome
 import org.junit.Assert.assertEquals
@@ -36,11 +38,13 @@ class OnboardingStepsTest {
     fun forwardAndBackSkipMissingSteps() {
         val steps = onboardingSteps(fresh.copy(isDefaultHome = true, hasImportSources = false), Full)
         assertEquals(WallpaperAccess, nextStep(Language, steps))
-        assertEquals(Appearance, nextStep(WallpaperAccess, steps))
-        assertEquals(WallpaperAccess, previousStep(Appearance, steps))
+        assertEquals(Grid, nextStep(WallpaperAccess, steps))
+        assertEquals(WallpaperAccess, previousStep(Grid, steps))
         assertEquals(Language, previousStep(WallpaperAccess, steps))
         assertEquals(Welcome, previousStep(Language, steps))
-        assertNull(nextStep(Appearance, steps))
+        assertEquals(Done, nextStep(Menu, steps))
+        assertEquals(Menu, previousStep(Done, steps))
+        assertNull(nextStep(Done, steps))
     }
 
     @Test
@@ -80,7 +84,7 @@ class OnboardingStepsTest {
     fun importLookupBlocksOnlyStepsBeforeImport() {
         assertTrue(needsImportLookup(Language, Full, null))
         assertFalse(needsImportLookup(Language, Full, false))
-        assertFalse(needsImportLookup(Appearance, Full, null))
+        assertFalse(needsImportLookup(Grid, Full, null))
         assertFalse(needsImportLookup(DefaultHome, FinishSetup, null))
     }
 
@@ -88,11 +92,14 @@ class OnboardingStepsTest {
     fun progressCountsShownStepsAndStaysStable() {
         val all = onboardingSteps(fresh, Full)
         assertNull(stepProgress(Welcome, all, emptySet()))
-        assertEquals(StepProgress(1, 5), stepProgress(Language, all, setOf(Language)))
+        // Language through Menu have a bar; the closing screen doesn't.
+        assertNull(stepProgress(Done, all, all.toSet()))
+        assertEquals(StepProgress(1, 12), stepProgress(Language, all, setOf(Language)))
+        assertEquals(StepProgress(12, 12), stepProgress(Menu, all, all.toSet()))
         // Home role granted: the step left the list but was shown, so the total stays.
         val after = onboardingSteps(fresh.copy(isDefaultHome = true), Full)
-        assertEquals(StepProgress(3, 5), stepProgress(WallpaperAccess, after, setOf(Language, DefaultHome, WallpaperAccess)))
+        assertEquals(StepProgress(3, 12), stepProgress(WallpaperAccess, after, setOf(Language, DefaultHome, WallpaperAccess)))
         // Never shown (already default home): not counted.
-        assertEquals(StepProgress(2, 4), stepProgress(WallpaperAccess, after, setOf(Language, WallpaperAccess)))
+        assertEquals(StepProgress(2, 11), stepProgress(WallpaperAccess, after, setOf(Language, WallpaperAccess)))
     }
 }

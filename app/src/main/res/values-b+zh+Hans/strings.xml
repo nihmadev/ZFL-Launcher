@@ -218,7 +218,26 @@
     <string name="onboarding_import_body">从之前的启动器导入页面、文件夹和程序坞。</string>
     <string name="onboarding_appearance_title">选择图标外观</string>
     <string name="onboarding_appearance_body">这会更改主屏幕上所有图标的外观。</string>
-    <string name="onboarding_get_started">开始使用</string>
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_grid_title">选择网格</string>
+    <string name="onboarding_grid_body">每页可放多少个应用。</string>
+    <string name="onboarding_home_screen_title">设置主屏幕</string>
+    <string name="onboarding_home_screen_body">程序坞、搜索胶囊和应用资源库。</string>
+    <string name="onboarding_widgets_title">添加小组件</string>
+    <string name="onboarding_widgets_body">它会放在第一页顶部。长按主屏幕可添加更多。</string>
+    <string name="onboarding_widget_none">不添加小组件</string>
+    <string name="onboarding_style_title">选择风格</string>
+    <string name="onboarding_style_body">玻璃面板和强调色。</string>
+    <string name="onboarding_motion_title">选择动画</string>
+    <string name="onboarding_motion_body">页面如何滑动、应用如何打开。</string>
+    <string name="onboarding_gestures_title">设置手势</string>
+    <string name="onboarding_gestures_body">主屏幕上的轻扫和轻点会做什么。</string>
+    <string name="onboarding_menu_title">自定义菜单</string>
+    <string name="onboarding_menu_body">长按应用时显示的内容。</string>
+    <string name="onboarding_done_title">一切就绪</string>
+    <string name="onboarding_done_body">以后可以在设置中更改这些内容。</string>
+    <string name="onboarding_go_home">前往主屏幕</string>
+    <string name="onboarding_open_settings">打开设置</string>
     <string name="finish_setup_title">完成设置</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

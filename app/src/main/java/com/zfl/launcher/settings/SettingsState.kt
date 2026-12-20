@@ -131,7 +131,7 @@ data class SettingsState(
     /** Timing, easing and look of the app open/close card (Settings → Animation tuning). */
     val launchTuning: LaunchTuning = LaunchTuning(),
 
-    /** The first-run setup was finished with "Get Started" (or the install predates it, see [isOnboardingNeeded]). */
+    /** The first-run setup was finished on its Done step (or the install predates it). */
     val onboardingDone: Boolean = false,
 ) {
     /** The label multiplier that should actually be used. */

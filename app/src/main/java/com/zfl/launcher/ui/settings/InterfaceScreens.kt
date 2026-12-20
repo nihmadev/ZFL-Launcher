@@ -192,7 +192,7 @@ fun GlassSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack:
     }
 }
 
-private val GlassMode.labelRes: Int
+internal val GlassMode.labelRes: Int
     get() = when (this) {
         GlassMode.Frosted -> R.string.glass_style_frosted
         GlassMode.Liquid -> R.string.glass_style_liquid
@@ -210,7 +210,7 @@ private val GraphicsQuality.labelRes: Int
  * the real wallpaper (sharp, as on the Home Screen), so both modes look as they will at home.
  */
 @Composable
-private fun GlassPreview(apps: List<AppInfo>, style: GlassStyle, blur: Boolean, wallpaper: ImageBitmap?) {
+internal fun GlassPreview(apps: List<AppInfo>, style: GlassStyle, blur: Boolean, wallpaper: ImageBitmap?) {
     val source = LocalGlassSource.current
     var origin by remember { mutableStateOf(Offset.Zero) }
     CompositionLocalProvider(
@@ -409,7 +409,7 @@ fun MenuSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 }
 
 /** Name of a menu item in settings. */
-private val MenuAction.labelRes: Int
+internal val MenuAction.labelRes: Int
     get() = when (this) {
         MenuAction.Shortcuts -> R.string.menu_shortcuts
         MenuAction.RenameFolder -> R.string.menu_rename_folder_setting

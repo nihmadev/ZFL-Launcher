@@ -222,7 +222,26 @@
     <string name="onboarding_import_body">Перанясіце старонкі, папкі і док з папярэдняга лаўнчара.</string>
     <string name="onboarding_appearance_title">Выберыце выгляд значкоў</string>
     <string name="onboarding_appearance_body">Гэта зменіць кожны значок на галоўным экране.</string>
-    <string name="onboarding_get_started">Пачаць</string>
+    <string name="onboarding_skip">Прапусціць</string>
+    <string name="onboarding_grid_title">Выберыце сетку</string>
+    <string name="onboarding_grid_body">Колькі праграм змяшчаецца на старонцы.</string>
+    <string name="onboarding_home_screen_title">Наладзьце галоўны экран</string>
+    <string name="onboarding_home_screen_body">Док, капсула пошуку і бібліятэка праграм.</string>
+    <string name="onboarding_widgets_title">Дадайце віджэт</string>
+    <string name="onboarding_widgets_body">Ён з’явіцца ўверсе першай старонкі. Утрымлівайце галоўны экран, каб дадаць яшчэ.</string>
+    <string name="onboarding_widget_none">Без віджэта</string>
+    <string name="onboarding_style_title">Выберыце стыль</string>
+    <string name="onboarding_style_body">Шкляныя панэлі і колер акцэнту.</string>
+    <string name="onboarding_motion_title">Выберыце анімацыі</string>
+    <string name="onboarding_motion_body">Як гартаюцца старонкі і адкрываюцца праграмы.</string>
+    <string name="onboarding_gestures_title">Наладзьце жэсты</string>
+    <string name="onboarding_gestures_body">Што робяць свайпы і дотыкі на галоўным экране.</string>
+    <string name="onboarding_menu_title">Наладзьце меню</string>
+    <string name="onboarding_menu_body">Што з’яўляецца, калі вы ўтрымліваеце праграму.</string>
+    <string name="onboarding_done_title">Усё гатова</string>
+    <string name="onboarding_done_body">Усё гэта можна змяніць пазней у наладах.</string>
+    <string name="onboarding_go_home">Перайсці на галоўны экран</string>
+    <string name="onboarding_open_settings">Адкрыць налады</string>
     <string name="finish_setup_title">Завяршыць наладжванне</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

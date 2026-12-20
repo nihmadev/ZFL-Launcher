@@ -36,6 +36,9 @@ import com.zfl.launcher.data.GridChange
 import com.zfl.launcher.data.GridSpec
 import com.zfl.launcher.data.LayoutData
 import com.zfl.launcher.data.withGrid
+import com.zfl.launcher.data.StarterWidget
+import com.zfl.launcher.data.starterWidgetOf
+import com.zfl.launcher.data.withStarterWidget
 import com.zfl.launcher.settings.GridAlignment
 import com.zfl.launcher.settings.GridMargins
 import com.zfl.launcher.settings.LauncherSettings
@@ -140,6 +143,24 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             settings.update { it.copy(gridMargins = margins, gridAlignment = alignment) }
         }
         return true
+    }
+
+    /** The home screen with the setup's widget set to [choice], for the Widgets step preview; nothing is saved. */
+    fun starterWidgetPreview(apps: List<AppInfo>, prefs: SettingsState, choice: StarterWidget): HomeState =
+        buildHomeLayout(currentLayout(apps, prefs).withStarterWidget(choice, prefs.dockSlots), apps, prefs)
+
+    /** The setup's widget currently on the first page. */
+    fun currentStarterWidget(): StarterWidget = starterWidgetOf(layout.value)
+
+    /**
+     * "Continue" on the Widgets step: one layout change and one save. Nothing is written when the
+     * choice is already in place (no layout is created on a fresh install for "No Widget").
+     */
+    suspend fun placeStarterWidget(choice: StarterWidget) {
+        val saved = layoutRepository.load()
+        if (starterWidgetOf(saved) == choice) return
+        val prefs = settings.state.value
+        layoutRepository.update(currentLayout(repository.apps.value, prefs).withStarterWidget(choice, prefs.dockSlots))
     }
 
     // region App Library
@@ -266,6 +287,6 @@ interface SettingsActions {
     fun reconnectIsland(): Unit
     /** Switches ZFL's UI language (`null` = follow the system); recreates the activity. */
     fun setAppLanguage(tag: String?)
-    /** "Get Started": marks the onboarding as done and goes home. */
+    /** "Go to Home Screen" on the last setup step: marks the onboarding as done and goes home. */
     fun completeOnboarding()
 }

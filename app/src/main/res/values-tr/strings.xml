@@ -220,7 +220,26 @@
     <string name="onboarding_import_body">Önceki başlatıcınızdan sayfalarınızı, klasörlerinizi ve dock’unuzu aktarın.</string>
     <string name="onboarding_appearance_title">Simge görünümünü seçin</string>
     <string name="onboarding_appearance_body">Ana ekranınızdaki tüm simgeler değişir.</string>
-    <string name="onboarding_get_started">Başla</string>
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_grid_title">Izgaranı seç</string>
+    <string name="onboarding_grid_body">Her sayfaya kaç uygulama sığacağı.</string>
+    <string name="onboarding_home_screen_title">Ana ekranı ayarla</string>
+    <string name="onboarding_home_screen_body">Dock, arama kapsülü ve Uygulama arşivi.</string>
+    <string name="onboarding_widgets_title">Widget ekle</string>
+    <string name="onboarding_widgets_body">İlk sayfanın en üstüne yerleşir. Daha fazlası için ana ekrana basılı tut.</string>
+    <string name="onboarding_widget_none">Widget yok</string>
+    <string name="onboarding_style_title">Stilini seç</string>
+    <string name="onboarding_style_body">Cam paneller ve vurgu rengi.</string>
+    <string name="onboarding_motion_title">Animasyonları seç</string>
+    <string name="onboarding_motion_body">Sayfaların nasıl kaydığı ve uygulamaların nasıl açıldığı.</string>
+    <string name="onboarding_gestures_title">Hareketleri ayarla</string>
+    <string name="onboarding_gestures_body">Ana ekrandaki kaydırma ve dokunmaların ne yaptığı.</string>
+    <string name="onboarding_menu_title">Menüyü özelleştir</string>
+    <string name="onboarding_menu_body">Bir uygulamaya basılı tuttuğunda görünenler.</string>
+    <string name="onboarding_done_title">Her şey hazır</string>
+    <string name="onboarding_done_body">Bunların hepsini daha sonra Ayarlar’dan değiştirebilirsin.</string>
+    <string name="onboarding_go_home">Ana ekrana git</string>
+    <string name="onboarding_open_settings">Ayarları aç</string>
     <string name="finish_setup_title">Kurulumu tamamla</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

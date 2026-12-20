@@ -176,7 +176,9 @@ fun SectionHeader(text: String) {
         color = SettingsStyle.SectionLabel,
         fontSize = 15.sp,
         fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(start = SettingsStyle.RowPadding, end = SettingsStyle.RowPadding, top = 28.dp, bottom = 8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = SettingsStyle.RowPadding, end = SettingsStyle.RowPadding, top = 28.dp, bottom = 8.dp),
     )
 }
 
@@ -188,7 +190,9 @@ fun SectionFooter(text: String) {
         color = SettingsStyle.SecondaryText,
         fontSize = 13.sp,
         lineHeight = 17.sp,
-        modifier = Modifier.padding(start = SettingsStyle.RowPadding, end = SettingsStyle.RowPadding, top = 8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = SettingsStyle.RowPadding, end = SettingsStyle.RowPadding, top = 8.dp),
     )
 }
 

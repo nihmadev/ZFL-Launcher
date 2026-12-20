@@ -221,7 +221,26 @@
     <string name="onboarding_import_body">Transférez vos pages, dossiers et dock depuis votre ancien lanceur.</string>
     <string name="onboarding_appearance_title">Choisissez le style des icônes</string>
     <string name="onboarding_appearance_body">Cela modifie toutes les icônes de votre écran d’accueil.</string>
-    <string name="onboarding_get_started">Commencer</string>
+    <string name="onboarding_skip">Ignorer</string>
+    <string name="onboarding_grid_title">Choisissez votre grille</string>
+    <string name="onboarding_grid_body">Combien d’apps tiennent sur chaque page.</string>
+    <string name="onboarding_home_screen_title">Configurez l’écran d’accueil</string>
+    <string name="onboarding_home_screen_body">Le dock, la pastille de recherche et la bibliothèque d’applications.</string>
+    <string name="onboarding_widgets_title">Ajoutez un widget</string>
+    <string name="onboarding_widgets_body">Il se place en haut de votre première page. Maintenez l’écran d’accueil pour en ajouter d’autres.</string>
+    <string name="onboarding_widget_none">Aucun widget</string>
+    <string name="onboarding_style_title">Choisissez votre style</string>
+    <string name="onboarding_style_body">Panneaux de verre et couleur d’accent.</string>
+    <string name="onboarding_motion_title">Choisissez les animations</string>
+    <string name="onboarding_motion_body">Comment les pages défilent et les apps s’ouvrent.</string>
+    <string name="onboarding_gestures_title">Configurez les gestes</string>
+    <string name="onboarding_gestures_body">Ce que font les balayages et les touchers sur l’écran d’accueil.</string>
+    <string name="onboarding_menu_title">Personnalisez le menu</string>
+    <string name="onboarding_menu_body">Ce qui s’affiche quand vous maintenez une app.</string>
+    <string name="onboarding_done_title">Tout est prêt</string>
+    <string name="onboarding_done_body">Vous pourrez tout modifier plus tard dans Réglages.</string>
+    <string name="onboarding_go_home">Aller à l’écran d’accueil</string>
+    <string name="onboarding_open_settings">Ouvrir Réglages</string>
     <string name="finish_setup_title">Terminer la configuration</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

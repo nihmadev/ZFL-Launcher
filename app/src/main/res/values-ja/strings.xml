@@ -218,7 +218,26 @@
     <string name="onboarding_import_body">以前のランチャーからページ、フォルダ、ドックを引き継ぎます。</string>
     <string name="onboarding_appearance_title">アイコンの外観を選択</string>
     <string name="onboarding_appearance_body">ホーム画面のすべてのアイコンに適用されます。</string>
-    <string name="onboarding_get_started">始める</string>
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_grid_title">グリッドを選択</string>
+    <string name="onboarding_grid_body">各ページに並べるアプリの数です。</string>
+    <string name="onboarding_home_screen_title">ホーム画面を設定</string>
+    <string name="onboarding_home_screen_body">ドック、検索ピル、アプリライブラリ。</string>
+    <string name="onboarding_widgets_title">ウィジェットを追加</string>
+    <string name="onboarding_widgets_body">最初のページの一番上に置かれます。ホーム画面を長押しすると追加できます。</string>
+    <string name="onboarding_widget_none">ウィジェットなし</string>
+    <string name="onboarding_style_title">スタイルを選択</string>
+    <string name="onboarding_style_body">ガラスのパネルとアクセントカラー。</string>
+    <string name="onboarding_motion_title">アニメーションを選択</string>
+    <string name="onboarding_motion_body">ページのスワイプとアプリの開き方。</string>
+    <string name="onboarding_gestures_title">ジェスチャを設定</string>
+    <string name="onboarding_gestures_body">ホーム画面でのスワイプとタップの動作。</string>
+    <string name="onboarding_menu_title">メニューをカスタマイズ</string>
+    <string name="onboarding_menu_body">アプリを長押ししたときに表示される項目。</string>
+    <string name="onboarding_done_title">設定完了</string>
+    <string name="onboarding_done_body">これらはあとで設定から変更できます。</string>
+    <string name="onboarding_go_home">ホーム画面へ</string>
+    <string name="onboarding_open_settings">設定を開く</string>
     <string name="finish_setup_title">設定を完了する</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

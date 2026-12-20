@@ -220,7 +220,26 @@
     <string name="onboarding_import_body">Transfira as páginas, pastas e dock do iniciador anterior.</string>
     <string name="onboarding_appearance_title">Escolha o aspeto dos ícones</string>
     <string name="onboarding_appearance_body">Altera todos os ícones do ecrã inicial.</string>
-    <string name="onboarding_get_started">Começar</string>
+    <string name="onboarding_skip">Ignorar</string>
+    <string name="onboarding_grid_title">Escolha a grelha</string>
+    <string name="onboarding_grid_body">Quantas apps cabem em cada página.</string>
+    <string name="onboarding_home_screen_title">Configure o ecrã inicial</string>
+    <string name="onboarding_home_screen_body">A dock, a cápsula de pesquisa e a biblioteca de aplicações.</string>
+    <string name="onboarding_widgets_title">Adicione um widget</string>
+    <string name="onboarding_widgets_body">Fica no topo da primeira página. Mantenha premido o ecrã inicial para adicionar mais.</string>
+    <string name="onboarding_widget_none">Sem widget</string>
+    <string name="onboarding_style_title">Escolha o estilo</string>
+    <string name="onboarding_style_body">Painéis de vidro e cor de destaque.</string>
+    <string name="onboarding_motion_title">Escolha as animações</string>
+    <string name="onboarding_motion_body">Como as páginas deslizam e as apps abrem.</string>
+    <string name="onboarding_gestures_title">Configure os gestos</string>
+    <string name="onboarding_gestures_body">O que fazem os deslizes e toques no ecrã inicial.</string>
+    <string name="onboarding_menu_title">Personalize o menu</string>
+    <string name="onboarding_menu_body">O que vê ao manter premida uma app.</string>
+    <string name="onboarding_done_title">Está tudo pronto</string>
+    <string name="onboarding_done_body">Pode alterar tudo isto mais tarde nas Definições.</string>
+    <string name="onboarding_go_home">Ir para o ecrã inicial</string>
+    <string name="onboarding_open_settings">Abrir Definições</string>
     <string name="finish_setup_title">Concluir configuração</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

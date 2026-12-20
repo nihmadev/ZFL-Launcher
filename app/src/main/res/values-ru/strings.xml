@@ -232,7 +232,26 @@
     <string name="onboarding_import_body">Страницы, папки и док из прежнего лаунчера.</string>
     <string name="onboarding_appearance_title">Вид иконок</string>
     <string name="onboarding_appearance_body">Меняет все иконки на рабочем столе.</string>
-    <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_grid_title">Выберите сетку</string>
+    <string name="onboarding_grid_body">Сколько приложений помещается на странице.</string>
+    <string name="onboarding_home_screen_title">Настройте рабочий стол</string>
+    <string name="onboarding_home_screen_body">Dock, пилюля поиска и библиотека приложений.</string>
+    <string name="onboarding_widgets_title">Добавьте виджет</string>
+    <string name="onboarding_widgets_body">Он появится вверху первой страницы. Удерживайте рабочий стол, чтобы добавить ещё.</string>
+    <string name="onboarding_widget_none">Без виджета</string>
+    <string name="onboarding_style_title">Выберите стиль</string>
+    <string name="onboarding_style_body">Стеклянные панели и цвет акцента.</string>
+    <string name="onboarding_motion_title">Выберите анимации</string>
+    <string name="onboarding_motion_body">Как листаются страницы и открываются приложения.</string>
+    <string name="onboarding_gestures_title">Настройте жесты</string>
+    <string name="onboarding_gestures_body">Что делают свайпы и касания на рабочем столе.</string>
+    <string name="onboarding_menu_title">Настройте меню</string>
+    <string name="onboarding_menu_body">Что появляется, когда вы удерживаете приложение.</string>
+    <string name="onboarding_done_title">Всё готово</string>
+    <string name="onboarding_done_body">Всё это можно изменить позже в настройках.</string>
+    <string name="onboarding_go_home">Перейти на рабочий стол</string>
+    <string name="onboarding_open_settings">Открыть настройки</string>
     <string name="finish_setup_title">Завершите настройку</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

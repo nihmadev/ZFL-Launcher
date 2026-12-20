@@ -222,7 +222,26 @@
     <string name="onboarding_import_body">Перенесіть сторінки, папки й док із попереднього лаунчера.</string>
     <string name="onboarding_appearance_title">Виберіть вигляд піктограм</string>
     <string name="onboarding_appearance_body">Це змінить кожну піктограму на головному екрані.</string>
-    <string name="onboarding_get_started">Почати</string>
+    <string name="onboarding_skip">Пропустити</string>
+    <string name="onboarding_grid_title">Виберіть сітку</string>
+    <string name="onboarding_grid_body">Скільки застосунків вміщується на сторінці.</string>
+    <string name="onboarding_home_screen_title">Налаштуйте головний екран</string>
+    <string name="onboarding_home_screen_body">Док, капсула пошуку й бібліотека застосунків.</string>
+    <string name="onboarding_widgets_title">Додайте віджет</string>
+    <string name="onboarding_widgets_body">Він з’явиться вгорі першої сторінки. Утримуйте головний екран, щоб додати ще.</string>
+    <string name="onboarding_widget_none">Без віджета</string>
+    <string name="onboarding_style_title">Виберіть стиль</string>
+    <string name="onboarding_style_body">Скляні панелі та колір акценту.</string>
+    <string name="onboarding_motion_title">Виберіть анімації</string>
+    <string name="onboarding_motion_body">Як гортаються сторінки й відкриваються застосунки.</string>
+    <string name="onboarding_gestures_title">Налаштуйте жести</string>
+    <string name="onboarding_gestures_body">Що роблять свайпи й дотики на головному екрані.</string>
+    <string name="onboarding_menu_title">Налаштуйте меню</string>
+    <string name="onboarding_menu_body">Що з’являється, коли ви утримуєте застосунок.</string>
+    <string name="onboarding_done_title">Усе готово</string>
+    <string name="onboarding_done_body">Усе це можна змінити пізніше в налаштуваннях.</string>
+    <string name="onboarding_go_home">Перейти на головний екран</string>
+    <string name="onboarding_open_settings">Відкрити налаштування</string>
     <string name="finish_setup_title">Завершити налаштування</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

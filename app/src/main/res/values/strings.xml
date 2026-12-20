@@ -240,7 +240,26 @@
     <string name="onboarding_import_body">Bring your pages, folders and dock from your previous launcher.</string>
     <string name="onboarding_appearance_title">Choose Icon Look</string>
     <string name="onboarding_appearance_body">It changes every icon on your Home Screen.</string>
-    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_grid_title">Choose Your Grid</string>
+    <string name="onboarding_grid_body">How many apps fit on each page.</string>
+    <string name="onboarding_home_screen_title">Set Up the Home Screen</string>
+    <string name="onboarding_home_screen_body">The dock, the search pill and the App Library.</string>
+    <string name="onboarding_widgets_title">Add a Widget</string>
+    <string name="onboarding_widgets_body">It goes to the top of your first page. Hold the Home Screen to add more.</string>
+    <string name="onboarding_widget_none">No Widget</string>
+    <string name="onboarding_style_title">Choose Your Style</string>
+    <string name="onboarding_style_body">Glass panels and the accent color.</string>
+    <string name="onboarding_motion_title">Choose Animations</string>
+    <string name="onboarding_motion_body">How pages swipe and apps open.</string>
+    <string name="onboarding_gestures_title">Set Up Gestures</string>
+    <string name="onboarding_gestures_body">What swipes and taps on the Home Screen do.</string>
+    <string name="onboarding_menu_title">Customize the Menu</string>
+    <string name="onboarding_menu_body">What you see when you hold an app.</string>
+    <string name="onboarding_done_title">You\'re All Set</string>
+    <string name="onboarding_done_body">You can change all of this later in Settings.</string>
+    <string name="onboarding_go_home">Go to Home Screen</string>
+    <string name="onboarding_open_settings">Open Settings</string>
     <string name="finish_setup_title">Finish Setting Up</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

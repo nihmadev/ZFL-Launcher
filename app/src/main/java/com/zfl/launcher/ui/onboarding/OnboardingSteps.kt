@@ -1,7 +1,15 @@
 package com.zfl.launcher.ui.onboarding
 
-/** Screens of the first-run setup, in the order they are shown. */
-enum class OnboardingStep { Hello, Welcome, Language, DefaultHome, WallpaperAccess, Import, Appearance }
+/**
+ * Screens of the first-run setup, in the order they are shown: the essentials (language, home
+ * role, wallpaper access, import), then the look and behavior of the launcher, each of those
+ * skippable, and a closing screen.
+ */
+enum class OnboardingStep {
+    Hello, Welcome, Language, DefaultHome, WallpaperAccess, Import,
+    Grid, Icons, HomeScreen, Widgets, Style, Motion, Gestures, Menu,
+    Done,
+}
 
 /**
  * [Full] is the first-run setup. [FinishSetup] is opened from Settings and only repeats the
@@ -69,12 +77,15 @@ fun resolveStep(current: OnboardingStep, steps: List<OnboardingStep>): Onboardin
 fun needsImportLookup(current: OnboardingStep, mode: OnboardingMode, hasImportSources: Boolean?): Boolean =
     mode == OnboardingMode.Full && hasImportSources == null && current < OnboardingStep.Import
 
+/** Steps with a progress bar: everything between Welcome and the closing screen. */
+private fun OnboardingStep.hasProgress(): Boolean = this > OnboardingStep.Welcome && this != OnboardingStep.Done
+
 /**
  * Progress of [current] over the steps that are or were shown ([shown]), so finishing a step
- * (which then leaves [steps]) doesn't make the bar jump back. Hello and Welcome have no bar.
+ * (which then leaves [steps]) doesn't make the bar jump back. Hello, Welcome and Done have no bar.
  */
 fun stepProgress(current: OnboardingStep, steps: List<OnboardingStep>, shown: Set<OnboardingStep>): StepProgress? {
-    if (current <= OnboardingStep.Welcome) return null
-    val counted = (steps + shown + current).filter { it > OnboardingStep.Welcome }.distinct().sorted()
+    if (!current.hasProgress()) return null
+    val counted = (steps + shown + current).filter { it.hasProgress() }.distinct().sorted()
     return StepProgress(counted.indexOf(current) + 1, counted.size)
 }

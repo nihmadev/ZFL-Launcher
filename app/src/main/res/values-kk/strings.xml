@@ -220,7 +220,26 @@
     <string name="onboarding_import_body">Алдыңғы лаунчерден беттерді, қалталарды және докты көшіріңіз.</string>
     <string name="onboarding_appearance_title">Белгіше көрінісін таңдаңыз</string>
     <string name="onboarding_appearance_body">Басты экрандағы барлық белгішелер өзгереді.</string>
-    <string name="onboarding_get_started">Бастау</string>
+    <string name="onboarding_skip">Өткізіп жіберу</string>
+    <string name="onboarding_grid_title">Торды таңдаңыз</string>
+    <string name="onboarding_grid_body">Әр бетке қанша қолданба сыяды.</string>
+    <string name="onboarding_home_screen_title">Басты экранды баптаңыз</string>
+    <string name="onboarding_home_screen_body">Док, іздеу капсуласы және қолданбалар кітапханасы.</string>
+    <string name="onboarding_widgets_title">Виджет қосыңыз</string>
+    <string name="onboarding_widgets_body">Ол бірінші беттің жоғарғы жағына қойылады. Көбірек қосу үшін басты экранды басып тұрыңыз.</string>
+    <string name="onboarding_widget_none">Виджетсіз</string>
+    <string name="onboarding_style_title">Стильді таңдаңыз</string>
+    <string name="onboarding_style_body">Шыны панельдер және акцент түсі.</string>
+    <string name="onboarding_motion_title">Анимацияларды таңдаңыз</string>
+    <string name="onboarding_motion_body">Беттер қалай ауысады, қолданбалар қалай ашылады.</string>
+    <string name="onboarding_gestures_title">Қимылдарды баптаңыз</string>
+    <string name="onboarding_gestures_body">Басты экрандағы сырғыту мен түрту не істейді.</string>
+    <string name="onboarding_menu_title">Мәзірді баптаңыз</string>
+    <string name="onboarding_menu_body">Қолданбаны басып тұрғанда не көрінеді.</string>
+    <string name="onboarding_done_title">Бәрі дайын</string>
+    <string name="onboarding_done_body">Мұның бәрін кейін баптауларда өзгертуге болады.</string>
+    <string name="onboarding_go_home">Басты экранға өту</string>
+    <string name="onboarding_open_settings">Баптауларды ашу</string>
     <string name="finish_setup_title">Баптауды аяқтау</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

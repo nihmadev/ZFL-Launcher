@@ -164,7 +164,7 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: 
 }
 
 @Composable
-private fun AccessibilityAccessCard(actions: SettingsActions) {
+internal fun AccessibilityAccessCard(actions: SettingsActions) {
     Spacer(Modifier.height(12.dp))
     SettingsCard {
         NavRow(
@@ -198,11 +198,11 @@ private fun HomeAppChooser(apps: List<AppInfo>, onBack: () -> Unit, onSelect: (A
     }
 }
 
-private fun HomeAction.needsAccessibility(): Boolean =
+internal fun HomeAction.needsAccessibility(): Boolean =
     this == HomeAction.Notifications || this == HomeAction.QuickSettings || this == HomeAction.LockScreen
 
 @Composable
-private fun actionTitle(action: HomeAction, apps: List<AppInfo>, unavailable: Set<String>, library: Boolean): String = when (action) {
+internal fun actionTitle(action: HomeAction, apps: List<AppInfo>, unavailable: Set<String>, library: Boolean): String = when (action) {
     HomeAction.None -> stringResource(R.string.gesture_none)
     HomeAction.Search -> stringResource(R.string.search)
     HomeAction.AppLibrary -> if (library) stringResource(R.string.library_title) else stringResource(R.string.gesture_library_unavailable)
@@ -219,7 +219,7 @@ private fun actionTitle(action: HomeAction, apps: List<AppInfo>, unavailable: Se
     }
 }
 
-private val HomeBinding.title: Int get() = when (this) {
+internal val HomeBinding.title: Int get() = when (this) {
     HomeBinding.SwipeUp -> R.string.gesture_swipe_up
     HomeBinding.SwipeDown -> R.string.gesture_swipe_down
     HomeBinding.EmptyDoubleTap -> R.string.gesture_double_tap

@@ -219,7 +219,26 @@
     <string name="onboarding_import_body">Übernimm Seiten, Ordner und Dock aus deinem bisherigen Launcher.</string>
     <string name="onboarding_appearance_title">Symboldarstellung auswählen</string>
     <string name="onboarding_appearance_body">Ändert alle Symbole auf deinem Startbildschirm.</string>
-    <string name="onboarding_get_started">Loslegen</string>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_grid_title">Raster wählen</string>
+    <string name="onboarding_grid_body">Wie viele Apps auf jede Seite passen.</string>
+    <string name="onboarding_home_screen_title">Startbildschirm einrichten</string>
+    <string name="onboarding_home_screen_body">Das Dock, die Suchleiste und die App-Mediathek.</string>
+    <string name="onboarding_widgets_title">Widget hinzufügen</string>
+    <string name="onboarding_widgets_body">Es kommt oben auf deine erste Seite. Halte den Startbildschirm gedrückt, um weitere hinzuzufügen.</string>
+    <string name="onboarding_widget_none">Kein Widget</string>
+    <string name="onboarding_style_title">Stil wählen</string>
+    <string name="onboarding_style_body">Glasflächen und die Akzentfarbe.</string>
+    <string name="onboarding_motion_title">Animationen wählen</string>
+    <string name="onboarding_motion_body">Wie Seiten wischen und Apps sich öffnen.</string>
+    <string name="onboarding_gestures_title">Gesten einrichten</string>
+    <string name="onboarding_gestures_body">Was Wischen und Tippen auf dem Startbildschirm bewirken.</string>
+    <string name="onboarding_menu_title">Menü anpassen</string>
+    <string name="onboarding_menu_body">Was du siehst, wenn du eine App gedrückt hältst.</string>
+    <string name="onboarding_done_title">Alles bereit</string>
+    <string name="onboarding_done_body">Du kannst all das später in den Einstellungen ändern.</string>
+    <string name="onboarding_go_home">Zum Startbildschirm</string>
+    <string name="onboarding_open_settings">Einstellungen öffnen</string>
     <string name="finish_setup_title">Einrichtung abschließen</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

@@ -62,7 +62,7 @@ fun TransitionSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 
 /** Three mini home screen pages that swipe to the next page and back using [effect]. */
 @Composable
-private fun TransitionPreview(effect: PageTransition, apps: List<AppInfo>) {
+internal fun TransitionPreview(effect: PageTransition, apps: List<AppInfo>) {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(effect) {
         progress.snapTo(0f)

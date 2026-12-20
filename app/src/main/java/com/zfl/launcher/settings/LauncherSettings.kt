@@ -116,7 +116,7 @@ class LauncherSettings private constructor(context: Context) {
         putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
     }
 
-    /** "Get Started" on the last onboarding step: the setup is never shown again. */
+    /** The setup was finished (on its last step, Done): it is never shown again. */
     fun completeOnboarding(): Unit = update { it.copy(onboardingDone = true) }
 
     /**

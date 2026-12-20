@@ -140,9 +140,9 @@ fun GridSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     }
 }
 
-/** A titled segmented choice between [options]. */
+/** A titled segmented choice between [options]; also used by the setup. */
 @Composable
-private fun Choice(title: String, options: List<Int>, selected: Int, onSelect: (Int) -> Unit) {
+internal fun Choice(title: String, options: List<Int>, selected: Int, onSelect: (Int) -> Unit) {
     Column(Modifier.padding(horizontal = SettingsStyle.RowPadding, vertical = 12.dp)) {
         RowTitle(title)
         Spacer(Modifier.height(10.dp))

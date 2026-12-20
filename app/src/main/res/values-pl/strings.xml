@@ -222,7 +222,26 @@
     <string name="onboarding_import_body">Przenieś strony, foldery i dok z poprzedniego launchera.</string>
     <string name="onboarding_appearance_title">Wybierz wygląd ikon</string>
     <string name="onboarding_appearance_body">Zmienia każdą ikonę na ekranie głównym.</string>
-    <string name="onboarding_get_started">Rozpocznij</string>
+    <string name="onboarding_skip">Pomiń</string>
+    <string name="onboarding_grid_title">Wybierz siatkę</string>
+    <string name="onboarding_grid_body">Ile aplikacji mieści się na stronie.</string>
+    <string name="onboarding_home_screen_title">Skonfiguruj ekran główny</string>
+    <string name="onboarding_home_screen_body">Dok, pigułka wyszukiwania i biblioteka aplikacji.</string>
+    <string name="onboarding_widgets_title">Dodaj widżet</string>
+    <string name="onboarding_widgets_body">Pojawi się na górze pierwszej strony. Przytrzymaj ekran główny, aby dodać więcej.</string>
+    <string name="onboarding_widget_none">Bez widżetu</string>
+    <string name="onboarding_style_title">Wybierz styl</string>
+    <string name="onboarding_style_body">Szklane panele i kolor akcentu.</string>
+    <string name="onboarding_motion_title">Wybierz animacje</string>
+    <string name="onboarding_motion_body">Jak przewijają się strony i otwierają aplikacje.</string>
+    <string name="onboarding_gestures_title">Skonfiguruj gesty</string>
+    <string name="onboarding_gestures_body">Co robią przesunięcia i stuknięcia na ekranie głównym.</string>
+    <string name="onboarding_menu_title">Dostosuj menu</string>
+    <string name="onboarding_menu_body">Co widzisz, gdy przytrzymasz aplikację.</string>
+    <string name="onboarding_done_title">Wszystko gotowe</string>
+    <string name="onboarding_done_body">Wszystko to możesz później zmienić w Ustawieniach.</string>
+    <string name="onboarding_go_home">Przejdź do ekranu głównego</string>
+    <string name="onboarding_open_settings">Otwórz Ustawienia</string>
     <string name="finish_setup_title">Dokończ konfigurację</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->
