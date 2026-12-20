@@ -26,7 +26,6 @@ import com.zfl.launcher.data.WidgetStack
 import com.zfl.launcher.data.resizedTo
 import com.zfl.launcher.data.smartStack
 import com.zfl.launcher.ui.widgets.WidgetEnvironment
-import android.content.pm.ShortcutInfo
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.AndroidViewModel
@@ -65,34 +64,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-/** Long-press menu that is currently open: for which item, and where its icon is on screen. */
-data class MenuTarget(
-    val entry: HomeEntry,
-    val iconBounds: Rect,
-    val inDock: Boolean,
-    val shortcuts: List<ShortcutInfo>,
-    /** False for apps opened from the App Library that aren't on the Home Screen. */
-    val onHome: Boolean = true,
-    /** Opened from the App Library: offers pinning and the category there. */
-    val inLibrary: Boolean = false,
-)
-
-/** Which search UI is open. */
-enum class SearchMode {
-    /** Home Screen search: suggestions and a search field above the keyboard. */
-    Spotlight,
-    /** The App Library search: every app in alphabetical order with a letter index. */
-    Library,
-}
-
-/** A folder opened on top of the home screen; it grows out of [iconBounds]. */
-data class OpenFolder(
-    val id: String,
-    val iconBounds: Rect,
-    /** Opened via "Rename": focus the title field right away. */
-    val renaming: Boolean = false,
-)
 
 /** Holds the home screen state and survives configuration changes. */
 class LauncherViewModel(app: Application) : AndroidViewModel(app) {
