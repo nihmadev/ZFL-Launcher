@@ -43,6 +43,12 @@ import com.zfl.launcher.settings.GridAlignment
 import com.zfl.launcher.settings.GridMargins
 import com.zfl.launcher.settings.LauncherSettings
 import com.zfl.launcher.settings.SettingsState
+import com.zfl.launcher.settings.UpdatePreferences
+import com.zfl.launcher.update.PreUpdateBackup
+import com.zfl.launcher.update.PreUpdateBackups
+import com.zfl.launcher.update.UpdateCheckJob
+import com.zfl.launcher.update.UpdateManager
+import java.io.File
 import com.zfl.launcher.ui.glass.GlassSource
 import com.zfl.launcher.ui.glass.WallpaperBlur
 import kotlinx.coroutines.Dispatchers
@@ -260,6 +266,25 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearBackupPreview() = backupStorage.clearPreviews()
 
+    /** The automatic backups written before updates, newest first. */
+    suspend fun preUpdateBackups(): List<PreUpdateBackup> =
+        withContext(Dispatchers.IO) { PreUpdateBackups.list(updates.backupDirectory) }
+
+    suspend fun previewBackupFile(file: File): Result<StagedBackup> = backupStorage.previewFromFile(file)
+
+    // endregion
+
+    // region Software Update
+
+    val updates: UpdateManager = UpdateManager.get(app)
+
+    /** Changes an update option and reschedules (or cancels) the daily check to match it. */
+    fun setUpdatePreferences(transform: (UpdatePreferences) -> UpdatePreferences) {
+        settings.updateUpdates(transform)
+        val prefs = settings.state.value.updates
+        viewModelScope.launch(Dispatchers.IO) { UpdateCheckJob.ensureScheduled(getApplication(), prefs) }
+    }
+
     // endregion
 
     override fun onCleared() {
@@ -289,4 +314,12 @@ interface SettingsActions {
     fun setAppLanguage(tag: String?)
     /** "Go to Home Screen" on the last setup step: marks the onboarding as done and goes home. */
     fun completeOnboarding()
+    /** Asks for the notification permission (Android 13+) when it is not granted yet. */
+    fun requestUpdateNotifications(): Unit
+    /** "Download and Install": asks for "Install unknown apps" first when needed, then downloads. */
+    fun downloadUpdate(): Unit
+    /** "Install": asks for "Install unknown apps" first when needed. */
+    fun installUpdate(): Unit
+    /** Opens a release page in the browser. */
+    fun openReleasePage(url: String): Unit
 }

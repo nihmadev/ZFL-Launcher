@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Dock
@@ -173,6 +174,13 @@ private val Specs: List<SettingsIndexSpec> = listOf(
         keywordsRes = R.string.search_kw_language,
         icon = Icons.Rounded.Translate,
         tileColor = SettingsStyle.Tile.Blue,
+    ),
+    SettingsIndexSpec(
+        route = SettingsRoute.Update,
+        titleRes = R.string.row_software_update,
+        keywordsRes = R.string.search_kw_update,
+        icon = Icons.Rounded.Update,
+        tileColor = SettingsStyle.Tile.Gray,
     ),
     SettingsIndexSpec(
         route = SettingsRoute.License,

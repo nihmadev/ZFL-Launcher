@@ -1,9 +1,12 @@
 package com.zfl.launcher
 
+import android.Manifest
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -64,6 +67,17 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         if (!isDefaultHome) runCatching { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }
     }
 
+    /** An update step waiting for "Install unknown apps" to be allowed in system settings. */
+    private var pendingUpdateStep: (() -> Unit)? = null
+
+    private val requestUnknownSources = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        val step = pendingUpdateStep
+        pendingUpdateStep = null
+        if (vm.updates.canInstall()) step?.invoke()
+    }
+
+    private val requestNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
     }
@@ -106,6 +120,8 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         val hadAccess = hasWallpaperAccess
         refreshSystemState()
         if (hadAccess != hasWallpaperAccess) vm.refreshGlass()
+        // A quiet check when the last one is older than 12 hours; nothing on the home screen does this.
+        vm.updates.checkIfDue()
     }
 
     private fun refreshSystemState() {
@@ -162,6 +178,34 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
             .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }
     }
 
+    override fun requestUpdateNotifications() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    override fun downloadUpdate(): Unit = withInstallPermission(vm.updates::download)
+
+    override fun installUpdate(): Unit = withInstallPermission(vm.updates::install)
+
+    /** Runs [step] now, or after the user allows "Install unknown apps" for ZFL and comes back. */
+    private fun withInstallPermission(step: () -> Unit) {
+        if (vm.updates.canInstall()) return step()
+        pendingUpdateStep = step
+        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:$packageName".toUri())
+        runCatching { requestUnknownSources.launch(intent) }.onFailure {
+            pendingUpdateStep = null
+            android.widget.Toast.makeText(this, R.string.update_install_permission_unavailable, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun openReleasePage(url: String) {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE)) }
+            .onFailure { android.widget.Toast.makeText(this, R.string.update_no_browser, android.widget.Toast.LENGTH_SHORT).show() }
+    }
+
     /**
      * Saves that the setup is done and shows the home screen when ZFL is the home app. Otherwise
      * Home would open another launcher, so the settings stay open (with "Finish Setting Up").
@@ -177,6 +221,8 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         /** Opens settings on a given screen, e.g. from a widget or Spotlight search. */
         const val EXTRA_ROUTE: String = "com.zfl.launcher.extra.ROUTE"
         const val ROUTE_WEATHER: String = "weather"
+        /** Software Update, opened from the update notification. */
+        const val ROUTE_UPDATE: String = "update"
     }
 }
 

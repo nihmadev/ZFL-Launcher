@@ -53,6 +53,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import androidx.activity.compose.setContent
 import com.zfl.launcher.data.AppInfo
+import com.zfl.launcher.update.UpdateCheckJob
 import com.zfl.launcher.island.IslandAccess
 import com.zfl.launcher.island.NotificationBadgeFeed
 import com.zfl.launcher.settings.AppLanguage
@@ -148,6 +149,9 @@ class MainActivity : ComponentActivity(), LauncherActions {
         )
         pendingPhotoWidget = savedInstanceState?.getString(KEY_PENDING_PHOTO)
         pendingWidget = savedInstanceState?.let(PendingAppWidget::restore)
+        // Not an update check: only (re)schedules the daily job, which the system drops at reboot.
+        val updatePrefs = vm.settings.state.value.updates
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { UpdateCheckJob.ensureScheduled(applicationContext, updatePrefs) }
 
         val iconSizePx = (Tokens.IconSize.value * resources.displayMetrics.density).roundToInt()
         val iconLoader = IconLoader(this, iconSizePx, vm.settings)

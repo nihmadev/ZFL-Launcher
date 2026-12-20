@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +41,7 @@ import com.zfl.launcher.R
 import com.zfl.launcher.data.BackupStats
 import com.zfl.launcher.data.StagedBackup
 import com.zfl.launcher.data.UnsupportedBackupVersionException
+import com.zfl.launcher.update.PreUpdateBackup
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.shape.shapeBorder
 import com.zfl.launcher.ui.theme.LocalAccent
@@ -84,13 +87,16 @@ fun BackupScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: () -> 
         }
     }
 
-    val openLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    // The automatic backups written before installing updates (Software Update).
+    var preUpdateBackups by remember { mutableStateOf(emptyList<PreUpdateBackup>()) }
+    LaunchedEffect(Unit) { preUpdateBackups = vm.preUpdateBackups() }
+
+    val preview: (suspend () -> Result<StagedBackup>) -> Unit = { read ->
         busy = true
         errorRes = null
         staged = null
         scope.launch {
-            vm.previewBackup(uri)
+            read()
                 .onSuccess { staged = it }
                 .onFailure { error ->
                     errorRes = if (error is UnsupportedBackupVersionException) {
@@ -101,6 +107,10 @@ fun BackupScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: () -> 
                 }
             busy = false
         }
+    }
+
+    val openLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) preview { vm.previewBackup(uri) }
     }
 
     SettingsPage(title = stringResource(R.string.backup_title), onBack = onBack) {
@@ -135,6 +145,26 @@ fun BackupScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: () -> 
                     onClick = if (busy) null else ({ openLauncher.launch(arrayOf("*/*")) }),
                     tileColor = SettingsStyle.Tile.Blue,
                 )
+            }
+        }
+
+        if (preUpdateBackups.isNotEmpty()) {
+            item { SectionHeader(stringResource(R.string.backup_pre_update_section)) }
+            item {
+                SettingsCard {
+                    preUpdateBackups.forEach { backup ->
+                        val date = remember(backup.createdAt) {
+                            DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(backup.createdAt))
+                        }
+                        NavRow(
+                            icon = Icons.Rounded.History,
+                            title = stringResource(R.string.backup_pre_update_row, backup.fromVersion, backup.toVersion),
+                            onClick = if (busy) null else ({ preview { vm.previewBackupFile(backup.file) } }),
+                            value = date,
+                            showChevron = !busy,
+                        )
+                    }
+                }
             }
         }
 

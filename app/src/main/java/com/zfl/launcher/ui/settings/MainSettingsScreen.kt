@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.ViewModule
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zfl.launcher.R
 import com.zfl.launcher.settings.PageTransition
+import com.zfl.launcher.update.UpdatePolicy
 import com.zfl.launcher.ui.onboarding.AppLogo
 import com.zfl.launcher.ui.onboarding.finishSetupItems
 import com.zfl.launcher.ui.onboarding.setupState
@@ -58,6 +60,7 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
     val settings by vm.settings.state.collectAsStateWithLifecycle()
     val layout by vm.layout.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
+    val updateState by vm.updates.state.collectAsStateWithLifecycle()
 
     val choice by vm.settings.wallpaper.choice.collectAsStateWithLifecycle()
     val unfinished = finishSetupItems(actions.setupState(hasImportSources = null, choice = choice)).size
@@ -219,6 +222,14 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                     onClick = { navigate(SettingsRoute.Language) },
                     value = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) },
                     tileColor = SettingsStyle.Tile.Blue,
+                )
+                NavRow(
+                    Icons.Rounded.Update,
+                    stringResource(R.string.row_software_update),
+                    onClick = { navigate(SettingsRoute.Update) },
+                    tileColor = SettingsStyle.Tile.Gray,
+                    badgeDescription = stringResource(R.string.update_badge_description)
+                        .takeIf { UpdatePolicy.showsBadge(updateState, settings.updates.skippedVersion) },
                 )
             }
         }

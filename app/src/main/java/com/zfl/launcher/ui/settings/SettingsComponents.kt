@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -84,6 +87,8 @@ object SettingsStyle {
     val TitleSize = 17.sp
     val ValueSize = 17.sp
     val SubtitleSize = 13.sp
+    /** Red dot on a row that needs attention (a new version in "Software Update"). */
+    val BadgeDotSize = 10.dp
 
     /** iOS system colors (dark appearance) for the icon tiles in front of rows. */
     object Tile {
@@ -282,7 +287,8 @@ private fun TileRow(
 
 /**
  * Row that opens another screen: icon tile, title, optional value and a chevron. Without
- * [onClick] it is a plain information row (no highlight, no chevron).
+ * [onClick] it is a plain information row (no highlight, no chevron). A non-null
+ * [badgeDescription] adds a small red dot before the chevron, read by TalkBack as that text.
  */
 @Composable
 fun NavRow(
@@ -293,6 +299,7 @@ fun NavRow(
     tileColor: Color = SettingsStyle.Tile.Gray,
     titleColor: Color = Color.White,
     showChevron: Boolean = onClick != null,
+    badgeDescription: String? = null,
 ) {
     TileRow(
         icon = icon,
@@ -303,6 +310,15 @@ fun NavRow(
             if (value != null) {
                 Spacer(Modifier.width(8.dp))
                 RowValue(value)
+            }
+            if (badgeDescription != null) {
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    Modifier
+                        .size(SettingsStyle.BadgeDotSize)
+                        .background(SettingsStyle.Destructive, CircleShape)
+                        .semantics { contentDescription = badgeDescription },
+                )
             }
             if (showChevron) {
                 Spacer(Modifier.width(4.dp))
