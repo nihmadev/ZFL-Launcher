@@ -72,6 +72,11 @@ fun SettingsState.toJson(): String {
         .put("dynamicColor", s.dynamicColor)
         .put("island", s.island.toJsonObject())
         .put("launchTuning", JSONObject(s.launchTuning.storedValues()))
+        .put("updates", JSONObject()
+            .put("autoCheck", s.updates.autoCheck)
+            .put("notify", s.updates.notify)
+            .put("wifiOnly", s.updates.wifiOnly)
+            .put("skippedVersion", s.updates.skippedVersion ?: JSONObject.NULL))
         .put("onboardingDone", s.onboardingDone)
         .toString()
 }
@@ -145,6 +150,7 @@ fun settingsFromJson(json: String?): SettingsState? {
                 if (value is Number) value.toFloat() else value
             })
         } ?: LaunchTuning(),
+        updates = updatePrefsFromJson(root.optJSONObject("updates")),
         onboardingDone = root.boolOr("onboardingDone", d.onboardingDone),
     ).sanitized()
 }
@@ -241,6 +247,17 @@ private fun islandPrefsFromJson(obj: JSONObject?): IslandPreferences {
         sideMargin = obj.floatOr("sideMargin", d.sideMargin),
         topOffset = obj.floatOr("topOffset", d.topOffset),
         collapseSeconds = obj.floatOr("collapseSeconds", d.collapseSeconds),
+    ).sanitized()
+}
+
+private fun updatePrefsFromJson(obj: JSONObject?): UpdatePreferences {
+    val d = UpdatePreferences()
+    if (obj == null) return d
+    return UpdatePreferences(
+        autoCheck = obj.boolOr("autoCheck", d.autoCheck),
+        notify = obj.boolOr("notify", d.notify),
+        wifiOnly = obj.boolOr("wifiOnly", d.wifiOnly),
+        skippedVersion = obj.opt("skippedVersion") as? String,
     ).sanitized()
 }
 

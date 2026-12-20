@@ -131,6 +131,9 @@ data class SettingsState(
     /** Timing, easing and look of the app open/close card (Settings → Animation tuning). */
     val launchTuning: LaunchTuning = LaunchTuning(),
 
+    /** Software Update: automatic checks, notifications, Wi-Fi only and a skipped version. */
+    val updates: UpdatePreferences = UpdatePreferences(),
+
     /** The first-run setup was finished on its Done step (or the install predates it). */
     val onboardingDone: Boolean = false,
 ) {
@@ -201,6 +204,7 @@ data class SettingsState(
         dockSlots = dockSlots.coerceIn(DOCK_CAPACITY_OPTIONS.first(), DOCK_CAPACITY_OPTIONS.last()),
         homeBehavior = homeBehavior.sanitized(),
         island = island.sanitized(),
+        updates = updates.sanitized(),
     )
 
     companion object {

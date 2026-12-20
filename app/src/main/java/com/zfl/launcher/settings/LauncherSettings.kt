@@ -113,6 +113,7 @@ class LauncherSettings private constructor(context: Context) {
         putBoolean(KEY_DYNAMIC_COLOR, next.dynamicColor)
         putIsland(next.island)
         putLaunchTuning(next.launchTuning)
+        putUpdates(next.updates)
         putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
     }
 
@@ -142,6 +143,12 @@ class LauncherSettings private constructor(context: Context) {
     fun setTextScale(value: Float): Unit = update { it.copy(textScale = value) }
     fun setLayoutLocked(value: Boolean): Unit = update { it.copy(layoutLocked = value) }
     fun setDynamicColor(value: Boolean): Unit = update { it.copy(dynamicColor = value) }
+    fun updateUpdates(transform: (UpdatePreferences) -> UpdatePreferences): Unit = update { it.copy(updates = transform(it.updates)) }
+
+    /** Writes pending changes to disk now (before the process is replaced by an update). */
+    fun flush() {
+        prefs.edit(commit = true) {}
+    }
 
     fun setMenuActionEnabled(action: MenuAction, enabled: Boolean): Unit = update {
         it.copy(hiddenMenuActions = if (enabled) it.hiddenMenuActions - action else it.hiddenMenuActions + action)
@@ -248,6 +255,7 @@ class LauncherSettings private constructor(context: Context) {
         dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, Defaults.dynamicColor),
         island = IslandPreferences.fromStored(prefs.all),
         launchTuning = LaunchTuning.fromStored(prefs.all),
+        updates = UpdatePreferences.fromStored(prefs.all),
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, Defaults.onboardingDone),
     )
 
