@@ -11,8 +11,8 @@ android {
         applicationId = "com.zfl.launcher"
         minSdk = 31
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "4.0.0"
     }
 
     // CI signs releases with the project keystore passed through the environment; local
