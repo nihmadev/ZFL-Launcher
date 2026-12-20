@@ -1,5 +1,7 @@
 package com.zfl.launcher.ui.home
 
+import com.zfl.launcher.ui.icon.InstallIconImage
+import com.zfl.launcher.data.InstallEntry
 import com.zfl.launcher.ui.widgets.PageWidgetBody
 import com.zfl.launcher.data.PageWidgetEntry
 import androidx.compose.foundation.Image
@@ -155,6 +157,7 @@ internal fun StaticIcon(entry: HomeEntry, slot: IconSlot) {
         when (entry) {
             is AppEntry -> AppIconImage(entry.app, size = slot.iconSize)
             is FolderEntry -> FolderIcon(entry, size = slot.iconSize)
+            is InstallEntry -> InstallIconImage(entry, size = slot.iconSize)
             is PlaceholderEntry, is PageWidgetEntry -> Unit
         }
         if (slot.showLabel) {
@@ -163,6 +166,7 @@ internal fun StaticIcon(entry: HomeEntry, slot: IconSlot) {
                 when (entry) {
                     is AppEntry -> entry.app.label
                     is FolderEntry -> entry.name
+                    is InstallEntry -> stringResource(R.string.install_loading)
                     is PlaceholderEntry, is PageWidgetEntry -> ""
                 },
                 scale = slot.labelScale,

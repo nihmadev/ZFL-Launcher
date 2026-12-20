@@ -12,6 +12,7 @@ import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.DropPosition
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.data.HomeEntry
+import com.zfl.launcher.data.InstallEntry
 import com.zfl.launcher.data.WidgetEntry
 import com.zfl.launcher.data.AppWidgetEntry
 import com.zfl.launcher.data.Span
@@ -41,12 +42,17 @@ internal fun iconCallbacks(
                 actions.launch(entry.app, iconBounds)
             }
             is FolderEntry -> vm.openFolder(entry.id, iconBounds)
+            // Like Launcher3: the store that installs it shows the download.
+            is InstallEntry -> if (!vm.editMode.value) {
+                actions.openAppStore(entry.packageName, vm.installs.installs.value[entry.installKey]?.installer)
+            }
             is PlaceholderEntry, is PageWidgetEntry -> Unit
         }
     }
 
     override fun onLongPress(entry: HomeEntry, iconBounds: Rect, pointer: Offset) {
-        vm.openMenu(entry, iconBounds, inDock = source == DragSource.Dock)
+        // An app being installed has nothing to offer in a menu yet, but it can be moved.
+        if (entry !is InstallEntry) vm.openMenu(entry, iconBounds, inDock = source == DragSource.Dock)
         // A locked layout shows the menu, but the icon can't be dragged out of it.
         if (vm.canArrange) drag.prepare(entry, source, iconBounds, pointer)
     }

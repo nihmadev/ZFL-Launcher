@@ -18,6 +18,7 @@ import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.os.Build
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
@@ -69,6 +70,8 @@ import com.zfl.launcher.ui.home.LauncherActions
 import com.zfl.launcher.ui.icon.BadgeSource
 import com.zfl.launcher.ui.icon.IconLoader
 import com.zfl.launcher.ui.icon.LocalBadges
+import com.zfl.launcher.ui.icon.InstallSource
+import com.zfl.launcher.ui.icon.LocalInstalls
 import com.zfl.launcher.ui.icon.LocalIconLoader
 import com.zfl.launcher.ui.theme.AccentColors
 import com.zfl.launcher.ui.theme.LocalAccent
@@ -142,6 +145,9 @@ class MainActivity : ComponentActivity(), LauncherActions {
             val badges = remember(badgeCounts, settings.badges) {
                 settings.badges.takeIf { it != BadgeStyle.Off }?.let { BadgeSource(badgeCounts, it) }
             }
+            // Likewise read per icon (see InstallSource).
+            val installSessions = vm.installs.installs.collectAsStateWithLifecycle()
+            val installs = remember(installSessions) { InstallSource(installSessions) }
             LaunchedEffect(settings.hideNavigation) { applyNavigationBarVisibility(settings.hideNavigation) }
             // Like iOS27L, the status bar makes room for the Edit/Done bar in edit mode.
             LaunchedEffect(editMode) { applyStatusBarVisibility(hidden = editMode) }
@@ -150,6 +156,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassSource provides glass.takeIf { settings.blurEffect },
                 LocalIconLoader provides iconLoader,
                 LocalBadges provides badges,
+                LocalInstalls provides installs,
                 LocalGlassStyle provides settings.glassStyle(tier = tier),
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
@@ -303,6 +310,11 @@ class MainActivity : ComponentActivity(), LauncherActions {
         startActivity(Intent(Intent.ACTION_DELETE, "package:${app.packageName}".toUri()))
     }
 
+    override fun openAppStore(packageName: String, installer: String?) {
+        val details = Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri())
+        // The installing store first; any store when it can't show the page.
+        val opened = installer?.let { runCatching { startActivity(Intent(details).setPackage(it)) }.isSuccess } == true
+        if (!opened) runCatching { startActivity(details) }.onFailure { Log.w(TAG, "No store for $packageName", it) }
     }
 
     override fun openSettings() {
@@ -424,6 +436,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
     private companion object {
         const val REQUEST_CONFIGURE_WIDGET = 41
         const val KEY_PENDING_PHOTO = "pending_photo_widget"
+        const val TAG = "ZflHome"
     }
 
     private fun Rect.toAndroidRect(): android.graphics.Rect =

@@ -32,6 +32,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.AppInfo
+import com.zfl.launcher.data.AppInstall
 import com.zfl.launcher.data.AppItem
 import com.zfl.launcher.data.AppRepository
 import com.zfl.launcher.data.ShortcutIndex
@@ -42,6 +43,7 @@ import com.zfl.launcher.data.HomeState
 import com.zfl.launcher.data.LayoutData
 import com.zfl.launcher.data.LaunchStats
 import com.zfl.launcher.data.LayoutRepository
+import com.zfl.launcher.data.InstallSessions
 import com.zfl.launcher.data.addToHome
 import com.zfl.launcher.data.syncedWith
 import com.zfl.launcher.data.visibleApps
@@ -69,6 +71,8 @@ import kotlinx.coroutines.launch
 /** Holds the home screen state and survives configuration changes. */
 class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     val repository: AppRepository = AppRepository(app)
+    /** Installs and updates in progress, drawn on their icons. */
+    val installs: InstallSessions = InstallSessions(app)
     val settings: LauncherSettings = LauncherSettings.get(app)
     private val layoutRepository = LayoutRepository.get(app)
     private val store: LayoutStore = layoutRepository.store
@@ -168,10 +172,12 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
             // Keep the layout in sync with installed apps, hidden apps and the dock size. Not a
             // user arrangement, so it goes on while the layout is locked. The grid is the
             // layout's own and changes only through LayoutRepository.changeGrid.
-            combine(repository.snapshot, settings.state) { apps, prefs -> apps to prefs }.collect { (snapshot, prefs) ->
+            // Placeholders of apps being installed take part too; progress alone changes nothing here.
+            val installing = installs.installs.map { it.values.map(AppInstall::pendingKey) }.distinctUntilChanged()
+            combine(repository.snapshot, settings.state, installing, ::Triple).collect { (snapshot, prefs, pending) ->
                 if (snapshot.apps.isEmpty()) return@collect
                 val base = layout.value ?: store.initialLayout(visibleApps(snapshot.apps, prefs))
-                val next = base.syncedWith(snapshot, prefs)
+                val next = base.syncedWith(snapshot, prefs, pending)
                     // A widget's app was uninstalled: its widget goes too.
                     .withoutDeadAppWidgets(appWidgets::isAlive, prefs.dockSlots)
                 if (next != layout.value) layoutRepository.update(next)
@@ -419,6 +425,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         repository.close()
+        installs.close()
     }
 
     private companion object {

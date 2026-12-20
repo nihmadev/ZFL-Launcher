@@ -11,6 +11,15 @@ data class AppEntry(val app: AppInfo) : HomeEntry {
     override val id: String get() = app.key
 }
 
+/**
+ * The slot of an app that is still being installed ([pendingAppKey]). Its icon, name and
+ * progress come from the session ([AppInstall], by [installKey]), read by the icon itself.
+ */
+data class InstallEntry(override val id: String) : HomeEntry {
+    val installKey: String get() = installKeyOf(id)
+    val packageName: String get() = id.substringBefore('/')
+}
+
 data class FolderEntry(
     override val id: String,
     val name: String,
@@ -84,11 +93,16 @@ data class HomeState(
  * [reconcile] with what the launcher knows now: the installed apps and paused profiles of
  * [apps], the hidden apps, the dock size and where new installs go. The launcher and the
  * settings previews both use it, so they agree.
+ *
+ * [installing] are the placeholder keys of installs in progress ([AppInstall.pendingKey]):
+ * an app that is not installed yet is placed like a new install, and takes over its
+ * placeholder's slot once it is ([promotePendingApps]).
  */
-fun LayoutData.syncedWith(apps: AppSnapshot, prefs: SettingsState): LayoutData {
+fun LayoutData.syncedWith(apps: AppSnapshot, prefs: SettingsState, installing: List<String> = emptyList()): LayoutData {
     val (hidden, visible) = apps.apps.partition { it.key in prefs.hiddenApps }
-    return reconcile(
-        installed = visible.map { it.key },
+    val visibleKeys = visible.map { it.key }
+    return promotePendingApps(visibleKeys).reconcile(
+        installed = visibleKeys + pendingAppKeys(installing, apps.apps.map { it.key }),
         dockCapacity = prefs.dockSlots,
         hidden = hidden.mapTo(HashSet()) { it.key },
         unavailableUsers = apps.unavailableUsers,
@@ -107,7 +121,7 @@ fun buildHomeLayout(layout: LayoutData, apps: List<AppInfo>, prefs: SettingsStat
         prefs.customLabels[key]?.let(app::withLabel) ?: app
     }
     fun resolve(item: HomeItem): HomeEntry? = when (item) {
-        is AppItem -> app(item.appKey)?.let(::AppEntry)
+        is AppItem -> app(item.appKey)?.let(::AppEntry) ?: item.appKey.takeIf(::isPendingAppKey)?.let(::InstallEntry)
         is FolderItem -> FolderEntry(item.id, item.name, item.apps.mapNotNull(::app)).takeIf { it.apps.isNotEmpty() }
         is PageWidget -> item.toEntry()
     }

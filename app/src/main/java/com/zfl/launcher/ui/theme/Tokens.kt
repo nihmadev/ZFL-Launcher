@@ -114,6 +114,19 @@ object Tokens {
     val BadgeStroke = Color.Black.copy(alpha = 0.15f)
     val BadgeText = Color.White
 
+    /**
+     * An app being installed, like iOS: the icon darkened, a clear ring around its middle and a
+     * clear pie filling clockwise inside it. Shares of the icon size.
+     */
+    val InstallDim = Color.Black.copy(alpha = 0.6f)
+    const val InstallPieRatio = 0.28f
+    const val InstallRingGapRatio = 0.025f
+    const val InstallRingWidthRatio = 0.022f
+    /** How far the clear circle grows when the app is ready: past the corners of the icon. */
+    const val InstallRevealRatio = 0.75f
+    /** Plain plate of an app whose store gave no icon (iOS shows a blank placeholder). */
+    val InstallPlaceholder = Color(0xFFB8B8BD)
+
     val Destructive = Color(0xFFFF453A)
     /** Default accent (iOS system blue); Dynamic Color replaces it, see [AccentColors]. */
     val Accent = Color(0xFF0A84FF)

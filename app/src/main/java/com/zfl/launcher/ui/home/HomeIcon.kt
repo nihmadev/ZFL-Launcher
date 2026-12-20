@@ -26,10 +26,16 @@ import androidx.compose.ui.unit.dp
 import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.data.HomeEntry
+import com.zfl.launcher.data.InstallEntry
 import com.zfl.launcher.data.PlaceholderEntry
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.icon.IconBadge
 import com.zfl.launcher.ui.icon.IconLabel
+import com.zfl.launcher.ui.icon.InstallIconImage
+import com.zfl.launcher.ui.icon.installLabel
+import com.zfl.launcher.ui.icon.rememberInstallPhase
+import androidx.compose.ui.res.stringResource
+import com.zfl.launcher.R
 import com.zfl.launcher.ui.theme.Haptics
 
 /** What a [HomeIcon] reports back. Bounds and pointers are in window coordinates. */
@@ -130,6 +136,7 @@ fun HomeIcon(
             when (entry) {
                 is AppEntry -> AppIconImage(entry.app, iconModifier, size = slot.iconSize, dimmed = pressed, badge = badge)
                 is FolderEntry -> FolderIcon(entry, iconModifier, size = slot.iconSize, highlighted = mergeTarget, badge = badge)
+                is InstallEntry -> InstallIconImage(entry, iconModifier, size = slot.iconSize)
                 is PlaceholderEntry, is PageWidgetEntry -> Unit
             }
             if (editMode && entry is AppEntry) {
@@ -146,8 +153,10 @@ fun HomeIcon(
             Box(labelModifier) {
                 IconLabel(
                     when (entry) {
-                        is AppEntry -> entry.app.label
+                        is AppEntry -> installLabel(rememberInstallPhase(entry.app.badgeKey)) ?: entry.app.label
                         is FolderEntry -> entry.name
+                        // Before the session is known (just restored), it is still loading.
+                        is InstallEntry -> installLabel(rememberInstallPhase(entry.installKey)) ?: stringResource(R.string.install_loading)
                         is PlaceholderEntry, is PageWidgetEntry -> ""
                     },
                     scale = slot.labelScale,

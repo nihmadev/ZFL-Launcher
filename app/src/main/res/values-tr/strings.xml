@@ -440,4 +440,8 @@
     <string name="search_kw_import">düzeni içe aktar</string>
     <string name="search_kw_language">dil çeviri</string>
     <string name="search_kw_license">lisans gpl</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Bekleniyor…</string>
+    <string name="install_loading">İndiriliyor…</string>
+    <string name="install_installing">Yükleniyor…</string>
 </resources>

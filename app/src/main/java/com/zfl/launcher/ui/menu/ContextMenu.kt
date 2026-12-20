@@ -1,5 +1,6 @@
 package com.zfl.launcher.ui.menu
 
+import com.zfl.launcher.data.InstallEntry
 import android.content.pm.ShortcutInfo
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -178,7 +179,8 @@ fun ContextMenuOverlay(
             is AppEntry -> AppIconImage(app = entry.app, size = liftedSize, modifier = liftedModifier)
             is FolderEntry -> FolderIcon(entry, liftedModifier, size = liftedSize)
             is PageWidgetEntry -> PageWidgetBody(entry, liftedModifier.size(liftedSize, with(density) { bounds.height.toDp() }), live = false)
-            is PlaceholderEntry -> Unit
+            // Never opened for an app being installed.
+            is PlaceholderEntry, is InstallEntry -> Unit
         }
 
         Layout(

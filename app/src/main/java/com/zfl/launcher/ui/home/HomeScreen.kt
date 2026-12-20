@@ -69,6 +69,8 @@ interface LauncherActions {
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
     fun uninstall(app: AppInfo)
+    /** The store page of an app being installed, in the store that installs it when known. */
+    fun openAppStore(packageName: String, installer: String?)
     fun openSettings()
     fun openSettingsRoute(route: SettingsRoute)
     fun openWallpaperPicker()

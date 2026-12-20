@@ -40,6 +40,8 @@ object Motion {
     const val MARKER_FADE_MS: Int = 180
     /** How much an item grows when a drag lifts it off the grid, like iOS. */
     const val LIFT_SCALE: Float = 1.15f
+    /** A freshly installed icon clearing from its progress circle outwards. */
+    const val INSTALL_REVEAL_MS: Int = 450
     /** Push/pop between settings screens. */
     const val PUSH_MS: Int = 420
     /** Island shape: a soft spring with a little overshoot, like the Dynamic Island. */

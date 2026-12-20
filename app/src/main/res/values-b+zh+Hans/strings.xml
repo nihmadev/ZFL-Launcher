@@ -436,4 +436,8 @@
     <string name="search_kw_import">导入布局</string>
     <string name="search_kw_language">语言 翻译</string>
     <string name="search_kw_license">许可证 gpl</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">等待中…</string>
+    <string name="install_loading">正在载入…</string>
+    <string name="install_installing">正在安装…</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.zfl.launcher.ui.home
 
+import com.zfl.launcher.ui.icon.InstallIconImage
+import com.zfl.launcher.data.InstallEntry
 import com.zfl.launcher.ui.shape.shapeBorder
 import com.zfl.launcher.ui.widgets.PageWidgetBody
 import com.zfl.launcher.data.PageWidgetEntry
@@ -268,6 +270,7 @@ internal fun DraggedIcon(drag: DragController) {
         when (val entry = session.entry) {
             is AppEntry -> AppIconImage(entry.app, size = size.width)
             is FolderEntry -> FolderIcon(entry, size = size.width)
+            is InstallEntry -> InstallIconImage(entry, size = size.width)
             is PageWidgetEntry -> PageWidgetBody(entry, Modifier.size(size), live = false)
             is PlaceholderEntry -> Unit
         }

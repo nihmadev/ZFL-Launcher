@@ -78,6 +78,8 @@ fun AppIconImage(
     val badges = LocalBadges.current.takeIf { badge != IconBadge.None }
     val count = if (badges != null && badge == IconBadge.Shown) badgeCount(badges, app.badgeKey) else 0
     val label = if (count > 0) pluralStringResource(R.plurals.icon_badge_description, count, app.label, count) else app.label
+    // An update in progress: the app's own icon shows it, as on iOS.
+    val install = rememberInstallOverlay(app.badgeKey)
     Spacer(
         modifier
             .size(size)
@@ -89,12 +91,10 @@ fun AppIconImage(
             // The bitmap is read in the draw phase: loading it only redraws, never recomposes.
             .drawBehind {
                 val image = slot.bitmap ?: return@drawBehind
-                drawImage(
-                    image = image,
-                    dstSize = IntSize(this.size.width.roundToInt(), this.size.height.roundToInt()),
-                    // SrcAtop keeps the squircle's transparent corners untouched.
-                    colorFilter = if (dimmed) PressedDim else null,
-                )
+                val dst = IntSize(this.size.width.roundToInt(), this.size.height.roundToInt())
+                if (install != null) return@drawBehind drawInstalling(image, dst, install)
+                // SrcAtop keeps the squircle's transparent corners untouched.
+                drawImage(image = image, dstSize = dst, colorFilter = if (dimmed) PressedDim else null)
             },
     )
 }

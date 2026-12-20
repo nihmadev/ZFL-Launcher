@@ -440,4 +440,8 @@
     <string name="search_kw_import">орналасуды импорттау</string>
     <string name="search_kw_language">тіл аударма</string>
     <string name="search_kw_license">лицензия gpl</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Күту…</string>
+    <string name="install_loading">Жүктелуде…</string>
+    <string name="install_installing">Орнатылуда…</string>
 </resources>

@@ -446,4 +446,8 @@
     <string name="search_kw_import">importuj układ launcher</string>
     <string name="search_kw_language">język tłumaczenie</string>
     <string name="search_kw_license">licencja gpl</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Oczekiwanie…</string>
+    <string name="install_loading">Ładowanie…</string>
+    <string name="install_installing">Instalowanie…</string>
 </resources>

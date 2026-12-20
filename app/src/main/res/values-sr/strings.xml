@@ -443,4 +443,8 @@
     <string name="search_kw_import">увези распоред</string>
     <string name="search_kw_language">језик превод</string>
     <string name="search_kw_license">лиценца gpl</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Чекање…</string>
+    <string name="install_loading">Учитавање…</string>
+    <string name="install_installing">Инсталирање…</string>
 </resources>

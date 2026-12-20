@@ -446,4 +446,8 @@
     <string name="search_kw_import">імпорт перенесення макет лаунчер import</string>
     <string name="search_kw_language">мова локаль переклад language</string>
     <string name="search_kw_license">ліцензія gpl відкритий код license</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Очікування…</string>
+    <string name="install_loading">Завантаження…</string>
+    <string name="install_installing">Встановлення…</string>
 </resources>

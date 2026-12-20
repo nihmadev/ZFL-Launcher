@@ -456,4 +456,8 @@
     <string name="search_kw_import">импорт перенос раскладка лаунчер import</string>
     <string name="search_kw_language">язык локаль перевод русский английский language</string>
     <string name="search_kw_license">лицензия gpl открытый код license</string>
+    <!-- Under the icon of an app being installed, instead of its name (iOS wording). -->
+    <string name="install_waiting">Ожидание…</string>
+    <string name="install_loading">Загрузка…</string>
+    <string name="install_installing">Установка…</string>
 </resources>
