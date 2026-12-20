@@ -1,0 +1,6 @@
+<resources>
+    <string name="swipe_sensitivity">Sensibilidad al deslizar</string>
+    <string name="swipe_low">Baja</string>
+    <string name="swipe_standard">Estándar</string>
+    <string name="swipe_high">Alta</string>
+</resources>

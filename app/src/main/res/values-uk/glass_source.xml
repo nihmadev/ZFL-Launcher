@@ -1,0 +1,6 @@
+<resources>
+    <string name="swipe_sensitivity">Чутливість свайпу</string>
+    <string name="swipe_low">Низька</string>
+    <string name="swipe_standard">Стандартна</string>
+    <string name="swipe_high">Висока</string>
+</resources>

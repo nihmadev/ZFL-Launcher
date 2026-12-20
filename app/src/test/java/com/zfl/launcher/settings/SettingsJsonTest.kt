@@ -16,6 +16,7 @@ class SettingsJsonTest {
     fun roundTripsFullSettingsState() {
         val original = SettingsState(
             hideNavigation = true,
+            swipeSensitivity = SwipeSensitivity.High,
             blurEffect = false,
             customTextSize = true,
             textScale = 1.15f,

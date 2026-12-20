@@ -29,6 +29,7 @@ import com.zfl.launcher.settings.HomeAction
 import com.zfl.launcher.settings.HomeBehavior
 import com.zfl.launcher.settings.HomeBinding
 import com.zfl.launcher.settings.HomeReturn
+import com.zfl.launcher.settings.SwipeSensitivity
 import com.zfl.launcher.ui.icon.AppIconImage
 import com.zfl.launcher.ui.search.search
 
@@ -97,6 +98,7 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: 
                 val defaults = HomeBehavior()
                 vm.settings.update {
                     it.copy(
+                        swipeSensitivity = SwipeSensitivity.Standard,
                         hideNavigation = false,
                         homeBehavior = defaults.copy(
                             mainPage = it.homeBehavior.mainPage,
@@ -107,6 +109,21 @@ fun HomeBehaviorScreen(vm: SettingsViewModel, actions: SettingsActions, onBack: 
             }
         },
     ) {
+        item { SectionHeader(stringResource(R.string.swipe_sensitivity)) }
+        item {
+            SettingsCard {
+                SwipeSensitivity.entries.forEach { level ->
+                    val label = when (level) {
+                        SwipeSensitivity.Low -> R.string.swipe_low
+                        SwipeSensitivity.Standard -> R.string.swipe_standard
+                        SwipeSensitivity.High -> R.string.swipe_high
+                    }
+                    CheckRow(stringResource(label), settings.swipeSensitivity == level) {
+                        vm.settings.update { it.copy(swipeSensitivity = level) }
+                    }
+                }
+            }
+        }
         item { SectionHeader(stringResource(R.string.gesture_assignments)) }
         item {
             SettingsCard {

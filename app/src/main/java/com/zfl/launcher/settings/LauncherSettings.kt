@@ -67,6 +67,7 @@ class LauncherSettings private constructor(context: Context) {
 
     private fun SharedPreferences.Editor.putState(next: SettingsState) {
         putBoolean(KEY_HIDE_NAV, next.hideNavigation)
+        putString("swipe_sensitivity", next.swipeSensitivity.name)
         putBoolean(KEY_BLUR, next.blurEffect)
         putBoolean(KEY_CUSTOM_TEXT, next.customTextSize)
         putFloat(KEY_TEXT_SCALE, next.textScale)
@@ -187,6 +188,7 @@ class LauncherSettings private constructor(context: Context) {
 
     private fun readRaw(): SettingsState = SettingsState(
         hideNavigation = prefs.getBoolean(KEY_HIDE_NAV, false),
+        swipeSensitivity = SwipeSensitivity.fromStored(prefs.getString("swipe_sensitivity", null)),
         blurEffect = prefs.getBoolean(KEY_BLUR, true),
         customTextSize = prefs.getBoolean(KEY_CUSTOM_TEXT, false),
         textScale = prefs.getFloat(KEY_TEXT_SCALE, 1f),

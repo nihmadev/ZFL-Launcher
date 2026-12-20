@@ -132,8 +132,10 @@ them. Disabling a page while viewing it selects the main home page.
 | Double tap outside all occupied grid spans | Empty-space assignment |
 
 The swipe region remains the home page, including icons where the child does not
-consume the drag. An axis locks after system touch slop. After crossing the existing
-swipe threshold, an action runs once on release; consumed sequences, extra fingers,
+consume the drag. Near-diagonal starts get a short window to settle. In **Gestures
+and Home → Swipe sensitivity**, Low, Standard and High require 56, 40 and 28 dp
+respectively. A quick flick (900 dp/s) can trigger at half distance after twice
+the system touch slop. Actions run once on release. Consumed sequences, extra fingers,
 cancellation, focus loss and removal of the handler invalidate it. An ordinary app
 tap does not wait for a double-tap timeout.
 

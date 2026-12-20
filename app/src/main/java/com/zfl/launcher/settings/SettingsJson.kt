@@ -21,6 +21,7 @@ fun SettingsState.toJson(): String {
     return JSONObject()
         .put("version", SETTINGS_JSON_VERSION)
         .put("hideNavigation", s.hideNavigation)
+        .put("swipeSensitivity", s.swipeSensitivity.name)
         .put("blurEffect", s.blurEffect)
         .put("customTextSize", s.customTextSize)
         .put("textScale", s.textScale.toDouble())
@@ -88,6 +89,7 @@ fun settingsFromJson(json: String?): SettingsState? {
     )
     return SettingsState(
         hideNavigation = root.boolOr("hideNavigation", d.hideNavigation),
+        swipeSensitivity = SwipeSensitivity.fromStored(root.optString("swipeSensitivity")),
         blurEffect = root.boolOr("blurEffect", d.blurEffect),
         customTextSize = root.boolOr("customTextSize", d.customTextSize),
         textScale = root.floatOr("textScale", d.textScale),

@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import com.zfl.launcher.data.GridSpec
 import androidx.compose.ui.unit.Dp
+import com.zfl.launcher.settings.SwipeSensitivity
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.settings.HomeBehavior
 import com.zfl.launcher.settings.HomeAction
@@ -149,7 +150,14 @@ internal fun PageContent(
             }
             .homeSwipe(
                 enabled = enabled,
-                threshold = with(density) { Tokens.SearchSwipeThreshold.toPx() },
+                threshold = with(density) {
+                    when (settings.swipeSensitivity) {
+                        SwipeSensitivity.Low -> Tokens.SwipeLow
+                        SwipeSensitivity.Standard -> Tokens.SwipeStandard
+                        SwipeSensitivity.High -> Tokens.SwipeHigh
+                    }.toPx()
+                },
+                flingSpeed = with(density) { Tokens.SwipeFlingSpeed.toPx() },
                 canHandle = { currentBehavior[it] != HomeAction.None },
                 stillEnabled = { currentEnabled && !drag.isDragging },
                 onAction = {

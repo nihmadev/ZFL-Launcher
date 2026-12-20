@@ -17,3 +17,11 @@ enum class SearchSwipe {
             entries.firstOrNull { it.name == name } ?: if (legacyEnabled) Down else Disabled
     }
 }
+
+enum class SwipeSensitivity {
+    Low, Standard, High;
+
+    companion object {
+        fun fromStored(name: String?): SwipeSensitivity = entries.firstOrNull { it.name == name } ?: Standard
+    }
+}

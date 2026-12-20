@@ -1,0 +1,6 @@
+<resources>
+    <string name="swipe_sensitivity">Czułość przesunięcia</string>
+    <string name="swipe_low">Niska</string>
+    <string name="swipe_standard">Standardowa</string>
+    <string name="swipe_high">Wysoka</string>
+</resources>

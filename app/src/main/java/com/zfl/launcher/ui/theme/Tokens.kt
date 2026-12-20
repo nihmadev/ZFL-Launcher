@@ -67,7 +67,10 @@ object Tokens {
     val StackIndicatorMargin = 5.dp
 
     val PillHeight = 26.dp
-    val SearchSwipeThreshold = 56.dp
+    val SwipeLow = 56.dp
+    val SwipeStandard = 40.dp
+    val SwipeHigh = 28.dp
+    val SwipeFlingSpeed = 900.dp
     val DragPageSwipeThreshold = 48.dp
 
     val GlassTint = Color.White.copy(alpha = 0.12f)
