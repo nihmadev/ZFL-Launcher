@@ -58,7 +58,8 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
     val layout by vm.layout.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
 
-    val unfinished = finishSetupItems(actions.setupState(hasImportSources = null)).size
+    val choice by vm.settings.wallpaper.choice.collectAsStateWithLifecycle()
+    val unfinished = finishSetupItems(actions.setupState(hasImportSources = null, choice = choice)).size
 
     SettingsPage(title = stringResource(R.string.settings_title), onBack = null) {
         item { LauncherHeader(actions.isDefaultHome, onClick = actions::requestDefaultHome) }

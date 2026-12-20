@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Cam arka planı</string>
+    <string name="photo_private">Özel · Önerilen</string>
+    <string name="photo_auto">Otomatik · Tüm dosyalara erişim</string>
+    <string name="photo_off">Yalnızca renk</string>
+    <string name="photo_replace">Resmi değiştir</string>
+    <string name="photo_delete">Yerel kopyayı sil</string>
+    <string name="photo_error">Resim kaydedilemedi</string>
+    <string name="photo_info">Özel mod tek bir fotoğrafın yerel kopyasını saklar. Duvar kâğıdını değiştirdiğinizde tekrar seçin.</string>
+    <string name="source_dismiss">Bir daha gösterme</string>
     <string name="swipe_sensitivity">Kaydırma hassasiyeti</string>
     <string name="swipe_low">Düşük</string>
     <string name="swipe_standard">Standart</string>

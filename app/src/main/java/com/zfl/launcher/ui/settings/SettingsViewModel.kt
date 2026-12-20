@@ -76,19 +76,36 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     /** The saved Home Screen layout; null until loaded or on a fresh install that never showed it. */
     val layout: StateFlow<LayoutData?> = layoutRepository.layout
 
+    private var glassJob: kotlinx.coroutines.Job? = null
+
     init {
-        refreshGlass()
+        viewModelScope.launch { settings.wallpaper.revision.collect { refreshGlass() } }
         viewModelScope.launch { layoutRepository.load() }
     }
 
     /** Reloads wallpaper-based images (e.g. after the user granted access). */
     fun refreshGlass() {
-        viewModelScope.launch {
-            // The sharp preview doubles as the rim of Liquid glass in the glass preview.
-            val sharp = WallpaperBlur.loadPreview(getApplication())
-            _wallpaper.value = sharp
-            _glass.value = WallpaperBlur.load(getApplication(), sharp)
+        glassJob?.cancel()
+        _wallpaper.value = null
+        _glass.value = null
+        glassJob = viewModelScope.launch {
+            val source = WallpaperBlur.load(getApplication(), settings.wallpaper)
+            _wallpaper.value = source?.sharp
+            _glass.value = source
         }
+    }
+
+    fun importWallpaper(uri: Uri) {
+        viewModelScope.launch {
+            if (!settings.wallpaper.importImage(uri)) {
+                android.widget.Toast.makeText(getApplication<Application>(), com.zfl.launcher.R.string.photo_error,
+                    android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    fun deleteWallpaper() {
+        viewModelScope.launch { settings.wallpaper.deleteImage() }
     }
 
     /** The layout to show and change: the saved one, or what a fresh install would start with. */

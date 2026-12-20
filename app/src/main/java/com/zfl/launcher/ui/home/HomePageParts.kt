@@ -98,6 +98,7 @@ internal fun PageContent(
     widgetCallbacks: WidgetCallbacks,
     showGlassPrompt: Boolean,
     onGlassPrompt: () -> Unit,
+    dismissGlassPrompt: () -> Unit,
     /** Enters edit mode; false when the layout is locked. */
     onEnterEdit: () -> Boolean,
     onExitEdit: () -> Unit,
@@ -174,7 +175,7 @@ internal fun PageContent(
             alignment = settings.gridAlignment,
             cells = cells,
             activeDrag = activeDrag,
-            header = if (showGlassPrompt) ({ GlassPrompt(onGlassPrompt) }) else null,
+            header = if (showGlassPrompt) ({ GlassPrompt(onGlassPrompt, dismissGlassPrompt) }) else null,
             onGeometry = { provider ->
                 geometryRef[0] = provider
                 if (activeDrag && isCurrent()) drag.updatePageGrid(provider())
@@ -273,9 +274,9 @@ internal fun DraggedIcon(drag: DragController) {
     }
 }
 
-/** Card asking to enable the glass effect. Shown on page 1 until wallpaper access is granted. */
+/** Offer source selection once to users who have not yet made a choice. */
 @Composable
-internal fun GlassPrompt(onClick: () -> Unit) {
+internal fun GlassPrompt(onClick: () -> Unit, dismiss: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -285,13 +286,16 @@ internal fun GlassPrompt(onClick: () -> Unit) {
             .padding(16.dp),
     ) {
         Column {
-            Text(stringResource(R.string.glass_prompt_title), color = Tokens.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.source_title), color = Tokens.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(4.dp))
             Text(
-                stringResource(R.string.glass_prompt_body),
+                stringResource(R.string.photo_info),
                 color = Tokens.TextSecondary,
                 fontSize = 13.sp,
             )
+            androidx.compose.material3.TextButton(onClick = dismiss) {
+                Text(stringResource(R.string.source_dismiss), color = Tokens.TextPrimary)
+            }
         }
     }
 }

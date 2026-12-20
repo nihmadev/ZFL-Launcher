@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Tło szkła</string>
+    <string name="photo_private">Prywatne · Zalecane</string>
+    <string name="photo_auto">Auto · Dostęp do wszystkich plików</string>
+    <string name="photo_off">Tylko odcień</string>
+    <string name="photo_replace">Zmień obraz</string>
+    <string name="photo_delete">Usuń lokalną kopię</string>
+    <string name="photo_error">Nie udało się zapisać obrazu</string>
+    <string name="photo_info">Tryb prywatny zapisuje lokalną kopię jednego zdjęcia. Po zmianie tapety wybierz zdjęcie ponownie.</string>
+    <string name="source_dismiss">Nie pokazuj ponownie</string>
     <string name="swipe_sensitivity">Czułość przesunięcia</string>
     <string name="swipe_low">Niska</string>
     <string name="swipe_standard">Standardowa</string>

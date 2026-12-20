@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Glashintergrund</string>
+    <string name="photo_private">Privat · Empfohlen</string>
+    <string name="photo_auto">Auto · Zugriff auf alle Dateien</string>
+    <string name="photo_off">Nur Tönung</string>
+    <string name="photo_replace">Bild ersetzen</string>
+    <string name="photo_delete">Lokale Kopie löschen</string>
+    <string name="photo_error">Bild konnte nicht gespeichert werden</string>
+    <string name="photo_info">Im privaten Modus wird ein Foto lokal kopiert. Wähle nach einem Hintergrundwechsel ein neues Foto aus.</string>
+    <string name="source_dismiss">Dauerhaft ausblenden</string>
     <string name="swipe_sensitivity">Wischempfindlichkeit</string>
     <string name="swipe_low">Niedrig</string>
     <string name="swipe_standard">Standard</string>

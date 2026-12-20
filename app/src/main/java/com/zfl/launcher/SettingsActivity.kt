@@ -105,7 +105,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         super.onResume()
         val hadAccess = hasWallpaperAccess
         refreshSystemState()
-        if (!hadAccess && hasWallpaperAccess) vm.refreshGlass()
+        if (hadAccess != hasWallpaperAccess) vm.refreshGlass()
     }
 
     private fun refreshSystemState() {

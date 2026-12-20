@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Фон стекла</string>
+    <string name="photo_private">Приватный · Рекомендуется</string>
+    <string name="photo_auto">Авто · Доступ ко всем файлам</string>
+    <string name="photo_off">Только оттенок</string>
+    <string name="photo_replace">Заменить изображение</string>
+    <string name="photo_delete">Удалить локальную копию</string>
+    <string name="photo_error">Не удалось сохранить изображение</string>
+    <string name="photo_info">В приватном режиме сохраняется локальная копия одного фото. При смене обоев выберите новое фото вручную.</string>
+    <string name="source_dismiss">Больше не показывать</string>
     <string name="swipe_sensitivity">Чувствительность свайпа</string>
     <string name="swipe_low">Низкая</string>
     <string name="swipe_standard">Стандартная</string>

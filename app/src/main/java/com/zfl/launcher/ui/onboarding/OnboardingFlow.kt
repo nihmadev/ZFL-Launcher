@@ -10,6 +10,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -29,10 +30,10 @@ private const val HELLO_FADE_IN_MS = 600
 private const val HELLO_FADE_OUT_MS = 300
 
 /** What the setup knows about the device, from the activity (refreshed in onResume). */
-fun SettingsActions.setupState(hasImportSources: Boolean?): SetupSystemState = SetupSystemState(
+fun SettingsActions.setupState(hasImportSources: Boolean?, choice: String?): SetupSystemState = SetupSystemState(
     isDefaultHome = isDefaultHome,
     homeRoleAvailable = isHomeRoleAvailable,
-    hasWallpaperAccess = hasWallpaperAccess,
+    hasWallpaperAccess = hasWallpaperAccess || (choice != null && choice != com.zfl.launcher.settings.WallpaperSource.Automatic.name),
     hasImportSources = hasImportSources,
 )
 
@@ -50,7 +51,8 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
     val sources by produceState<List<ImportSource>?>(if (mode == OnboardingMode.Full) null else emptyList()) {
         if (mode == OnboardingMode.Full) value = vm.importSources()
     }
-    fun steps(): List<OnboardingStep> = onboardingSteps(actions.setupState(sources?.isNotEmpty()), mode)
+    val choice by vm.settings.wallpaper.choice.collectAsStateWithLifecycle()
+    fun steps(): List<OnboardingStep> = onboardingSteps(actions.setupState(sources?.isNotEmpty(), choice), mode)
 
     val steps = steps()
     var current by rememberSaveable { mutableStateOf(steps.firstOrNull() ?: OnboardingStep.Appearance) }
@@ -102,7 +104,7 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
             OnboardingStep.Language -> LanguageStep(progress, onSelect = actions::setAppLanguage, onContinue = { next(step) })
             OnboardingStep.DefaultHome -> DefaultHomeStep(progress, onRequest = actions::requestDefaultHome, onSkip = { next(step) })
             OnboardingStep.WallpaperAccess ->
-                WallpaperAccessStep(progress, onRequest = actions::requestWallpaperAccess, onSkip = { next(step) })
+                WallpaperAccessStep(progress, vm, actions)
             OnboardingStep.Import -> ImportStep(vm, sources.orEmpty(), progress, onNext = { next(step) })
             OnboardingStep.Appearance -> AppearanceStep(vm, progress, onNext = { next(step) })
         }

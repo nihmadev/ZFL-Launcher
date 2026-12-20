@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Glass background</string>
+    <string name="photo_private">Private · Recommended</string>
+    <string name="photo_auto">Automatic · All files access</string>
+    <string name="photo_off">Tint only</string>
+    <string name="photo_replace">Replace image</string>
+    <string name="photo_delete">Delete local copy</string>
+    <string name="photo_error">Could not save image</string>
+    <string name="photo_info">Private uses a local copy of one photo. Choose it again when your wallpaper changes.</string>
+    <string name="source_dismiss">Hide permanently</string>
     <string name="swipe_sensitivity">Swipe sensitivity</string>
     <string name="swipe_low">Low</string>
     <string name="swipe_standard">Standard</string>

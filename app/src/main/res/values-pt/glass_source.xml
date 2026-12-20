@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Fundo do vidro</string>
+    <string name="photo_private">Privado · Recomendado</string>
+    <string name="photo_auto">Auto · Acesso a todos os arquivos</string>
+    <string name="photo_off">Apenas cor</string>
+    <string name="photo_replace">Substituir imagem</string>
+    <string name="photo_delete">Excluir cópia local</string>
+    <string name="photo_error">Não foi possível salvar a imagem</string>
+    <string name="photo_info">O modo privado salva uma cópia local de uma foto. Escolha outra ao mudar o papel de parede.</string>
+    <string name="source_dismiss">Não mostrar novamente</string>
     <string name="swipe_sensitivity">Sensibilidade do gesto</string>
     <string name="swipe_low">Baixa</string>
     <string name="swipe_standard">Padrão</string>

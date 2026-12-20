@@ -245,9 +245,19 @@ sending the city query or forecast coordinates needed for those requests. It nee
 no account or API key. Choosing **Current Location** requires approximate location
 access; you can choose a city manually instead. Web searches open in an external app.
 
-On Android 13+, wallpaper blur needs **All files access** to read the wallpaper
-bitmap. ZFL uses that permission only for the wallpaper; it does not scan, read,
-or write your personal files. Without it, glass surfaces use a translucent tint.
+Choose **Settings → Glass and blur → Glass background** or pick a source during setup.
+
+- **Private** (recommended) uses the system picker. ZFL stores one resized copy
+  locally, outside backups. It does not set the system wallpaper. Choose a matching
+  photo again after changing wallpapers. You can replace or delete the copy in settings.
+- **Automatic** follows the system wallpaper using **All files access**. ZFL uses
+  this grant only for the wallpaper bitmap. Existing grants keep working. Live
+  wallpapers and unavailable images fall back to a translucent tint.
+- **Tint only** skips image loading. Switching modes retains your private copy
+  until you delete it. Revoke an existing Android grant in system settings if desired.
+
+The Home suggestion can be hidden permanently. The source remains available in settings.
+
 Backup & Restore uses the system file picker (Storage Access Framework) and does not
 request extra storage permissions. Calendar access is requested when you choose
 to show upcoming events in a widget.

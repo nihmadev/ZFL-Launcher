@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Fondo del cristal</string>
+    <string name="photo_private">Privado · Recomendado</string>
+    <string name="photo_auto">Auto · Acceso a todos los archivos</string>
+    <string name="photo_off">Solo tinte</string>
+    <string name="photo_replace">Cambiar imagen</string>
+    <string name="photo_delete">Eliminar copia local</string>
+    <string name="photo_error">No se pudo guardar la imagen</string>
+    <string name="photo_info">El modo privado guarda una copia local de una foto. Vuelve a elegirla al cambiar el fondo.</string>
+    <string name="source_dismiss">No volver a mostrar</string>
     <string name="swipe_sensitivity">Sensibilidad al deslizar</string>
     <string name="swipe_low">Baja</string>
     <string name="swipe_standard">Estándar</string>

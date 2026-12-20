@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Same as the platform default: the layout and settings are included in the user's own device
-     backup and device-to-device transfer. Nothing is sent anywhere by the launcher itself. -->
+<!-- The selected photo lives in noBackupFilesDir. Its source choice belongs to this device too. -->
 <data-extraction-rules>
-    <cloud-backup />
-    <device-transfer />
+    <cloud-backup>
+        <exclude domain="sharedpref" path="glass_source.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="glass_source.xml" />
+    </device-transfer>
 </data-extraction-rules>

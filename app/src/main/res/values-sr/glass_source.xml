@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Позадина стакла</string>
+    <string name="photo_private">Приватно · Препоручено</string>
+    <string name="photo_auto">Ауто · Приступ свим датотекама</string>
+    <string name="photo_off">Само нијанса</string>
+    <string name="photo_replace">Замени слику</string>
+    <string name="photo_delete">Избриши локалну копију</string>
+    <string name="photo_error">Слика није сачувана</string>
+    <string name="photo_info">Приватни режим чува локалну копију једне фотографије. Када промените позадину, поново изаберите слику.</string>
+    <string name="source_dismiss">Не приказуј поново</string>
     <string name="swipe_sensitivity">Осетљивост превлачења</string>
     <string name="swipe_low">Ниска</string>
     <string name="swipe_standard">Стандардна</string>

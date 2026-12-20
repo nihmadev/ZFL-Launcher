@@ -47,18 +47,19 @@ internal fun DefaultHomeStep(progress: StepProgress?, onRequest: () -> Unit, onS
     )
 }
 
-/** Opens the system "All files access" screen; without it the glass keeps its flat fallback. */
 @Composable
-internal fun WallpaperAccessStep(progress: StepProgress?, onRequest: () -> Unit, onSkip: () -> Unit) {
+internal fun WallpaperAccessStep(
+    progress: StepProgress?,
+    vm: SettingsViewModel,
+    actions: com.zfl.launcher.ui.settings.SettingsActions,
+) {
     StepScaffold(
         progress = progress,
-        title = stringResource(R.string.onboarding_wallpaper_title),
-        subtitle = stringResource(R.string.onboarding_wallpaper_body),
-        primaryText = stringResource(R.string.onboarding_wallpaper_action),
-        onPrimary = onRequest,
-        secondaryText = stringResource(R.string.onboarding_not_now),
-        onSecondary = onSkip,
+        title = stringResource(R.string.source_title),
+        primaryText = stringResource(R.string.onboarding_continue),
+        onPrimary = { vm.settings.wallpaper.select(com.zfl.launcher.settings.WallpaperSource.Restricted) },
         header = { StepGlyph(Icons.Rounded.BlurOn) },
+        body = { com.zfl.launcher.ui.settings.WallpaperChoices(vm, actions) },
     )
 }
 

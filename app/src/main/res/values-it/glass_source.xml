@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Sfondo del vetro</string>
+    <string name="photo_private">Privato · Consigliato</string>
+    <string name="photo_auto">Auto · Accesso a tutti i file</string>
+    <string name="photo_off">Solo tinta</string>
+    <string name="photo_replace">Cambia immagine</string>
+    <string name="photo_delete">Elimina copia locale</string>
+    <string name="photo_error">Salvataggio non riuscito</string>
+    <string name="photo_info">La modalità privata salva una copia locale di una foto. Sceglila di nuovo quando cambi sfondo.</string>
+    <string name="source_dismiss">Non mostrare più</string>
     <string name="swipe_sensitivity">Sensibilità scorrimento</string>
     <string name="swipe_low">Bassa</string>
     <string name="swipe_standard">Standard</string>

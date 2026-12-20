@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Шыны фоны</string>
+    <string name="photo_private">Жеке · Ұсынылады</string>
+    <string name="photo_auto">Авто · Барлық файлға рұқсат</string>
+    <string name="photo_off">Тек реңк</string>
+    <string name="photo_replace">Суретті ауыстыру</string>
+    <string name="photo_delete">Жергілікті көшірмені жою</string>
+    <string name="photo_error">Сурет сақталмады</string>
+    <string name="photo_info">Жеке режим бір фотосуреттің жергілікті көшірмесін сақтайды. Тұсқағаз өзгергенде суретті қайта таңдаңыз.</string>
+    <string name="source_dismiss">Қайта көрсетпеу</string>
     <string name="swipe_sensitivity">Сырғыту сезімталдығы</string>
     <string name="swipe_low">Төмен</string>
     <string name="swipe_standard">Қалыпты</string>

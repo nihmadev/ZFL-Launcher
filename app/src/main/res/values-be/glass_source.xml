@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Фон шкла</string>
+    <string name="photo_private">Прыватны · Рэкамендуецца</string>
+    <string name="photo_auto">Аўта · Доступ да ўсіх файлаў</string>
+    <string name="photo_off">Толькі адценне</string>
+    <string name="photo_replace">Замяніць выяву</string>
+    <string name="photo_delete">Выдаліць лакальную копію</string>
+    <string name="photo_error">Не ўдалося захаваць выяву</string>
+    <string name="photo_info">Прыватны рэжым захоўвае лакальную копію аднаго фота. Пасля змены шпалер выберыце фота зноў.</string>
+    <string name="source_dismiss">Больш не паказваць</string>
     <string name="swipe_sensitivity">Адчувальнасць жэсту</string>
     <string name="swipe_low">Нізкая</string>
     <string name="swipe_standard">Стандартная</string>

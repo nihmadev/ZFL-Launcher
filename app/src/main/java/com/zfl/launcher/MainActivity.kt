@@ -303,10 +303,6 @@ class MainActivity : ComponentActivity(), LauncherActions {
         startActivity(Intent(Intent.ACTION_DELETE, "package:${app.packageName}".toUri()))
     }
 
-    override fun requestGlassAccess() {
-        val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, "package:$packageName".toUri())
-        runCatching { startActivity(intent) }
-            .onFailure { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
     }
 
     override fun openSettings() {

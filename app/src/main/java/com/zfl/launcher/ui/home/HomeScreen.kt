@@ -69,7 +69,6 @@ interface LauncherActions {
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
     fun uninstall(app: AppInfo)
-    fun requestGlassAccess()
     fun openSettings()
     fun openSettingsRoute(route: SettingsRoute)
     fun openWallpaperPicker()
@@ -99,6 +98,7 @@ interface LauncherActions {
 fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     val state by vm.state.collectAsStateWithLifecycle()
     val homeWallpaper by vm.homeWallpaper.collectAsStateWithLifecycle()
+    val sourceChoice by vm.settings.wallpaper.choice.collectAsStateWithLifecycle()
     val hasWallpaperAccess by vm.hasWallpaperAccess.collectAsStateWithLifecycle()
     val menu by vm.menu.collectAsStateWithLifecycle()
     val editMode by vm.editMode.collectAsStateWithLifecycle()
@@ -336,8 +336,9 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         callbacks = pageIcons,
                         widgetCallbacks = pageWidgets,
                         // Permission state, not image readiness: a null image must not shrink the grid.
-                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && !hasWallpaperAccess,
-                        onGlassPrompt = actions::requestGlassAccess,
+                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && !hasWallpaperAccess && sourceChoice == null,
+                        onGlassPrompt = { actions.openSettingsRoute(SettingsRoute.Glass) },
+                        dismissGlassPrompt = { vm.settings.wallpaper.select(com.zfl.launcher.settings.WallpaperSource.Restricted) },
                         onEnterEdit = vm::enterEditMode,
                         onExitEdit = vm::exitEditMode,
                         behavior = settings.homeBehavior,

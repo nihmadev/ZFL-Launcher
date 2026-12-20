@@ -3,6 +3,10 @@ package com.zfl.launcher.ui.glass
 import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
+import com.zfl.launcher.settings.WallpaperSource
+import com.zfl.launcher.settings.WallpaperStore
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -67,30 +71,24 @@ object WallpaperBlur {
         WallpaperManager.getInstance(context).getWallpaperId(WallpaperManager.FLAG_SYSTEM)
     }.getOrDefault(-1)
 
-    /**
-     * Blurs the wallpaper for glass surfaces; [sharp] is the [loadPreview] image of the same
-     * wallpaper, if any. Returns `null` when the wallpaper is not readable (no permission or
-     * live wallpaper).
-     */
-    suspend fun load(context: Context, sharp: ImageBitmap? = null): GlassSource? = withContext(Dispatchers.Default) {
-        val small = render(context, DOWNSCALE, SATURATION) ?: return@withContext null
+    /** Decode one source per refresh so all layers use the same frame. */
+    suspend fun load(context: Context, store: WallpaperStore): GlassSource? = withContext(Dispatchers.IO) {
+        val drawable = when (WallpaperSource.resolve(store.choice.value, hasAccess())) {
+            WallpaperSource.Restricted -> null
+            WallpaperSource.Private -> store.read()?.let { BitmapDrawable(context.resources, it) }
+            WallpaperSource.Automatic -> systemDrawable(context)
+        } ?: return@withContext null
+        val sharp = render(context, drawable, PREVIEW_DOWNSCALE, 1f).asImageBitmap()
+        val small = render(context, drawable, DOWNSCALE, SATURATION)
         val pixels = boxBlur(small, RADIUS, passes = 3)
         val luminance = LuminanceMap.fromArgb(pixels, small.width, small.height)
-        val body = if (sharp != null && isLiquidGlassSupported(Build.VERSION.SDK_INT)) renderBody(context) else null
+        val body = if (isLiquidGlassSupported(Build.VERSION.SDK_INT)) renderBody(context, drawable) else null
         GlassSource(small.asImageBitmap(), DOWNSCALE, sharp, PREVIEW_DOWNSCALE, luminance, body)
     }
 
-    /**
-     * Sharp wallpaper as it looks on the home screen, [downscale] times smaller.
-     * Used by home backdrop blur and the live preview in settings. `null` when not readable.
-     */
-    suspend fun loadPreview(context: Context, downscale: Int = PREVIEW_DOWNSCALE): ImageBitmap? = withContext(Dispatchers.Default) {
-        render(context, downscale, saturation = 1f)?.asImageBitmap()
-    }
-
     /** The body of Liquid glass: the saturated wallpaper with [LiquidGlassTokens.Frost] of a light blur mixed in. */
-    private fun renderBody(context: Context): ImageBitmap? {
-        val bitmap = render(context, PREVIEW_DOWNSCALE, SATURATION) ?: return null
+    private fun renderBody(context: Context, drawable: Drawable): ImageBitmap? {
+        val bitmap = render(context, drawable, PREVIEW_DOWNSCALE, SATURATION)
         val w = bitmap.width
         val h = bitmap.height
         val sharp = IntArray(w * h)
@@ -113,14 +111,16 @@ object WallpaperBlur {
         return out
     }
 
-    /** Draws the wallpaper center-cropped to the screen, like the system does, [downscale] times smaller. */
-    private fun render(context: Context, downscale: Int, saturation: Float): Bitmap? {
+    private fun systemDrawable(context: Context): Drawable? {
         if (!hasAccess()) return null
         val manager = WallpaperManager.getInstance(context)
         // A live wallpaper is drawn by its own service; the static image Android still keeps
         // would not match the screen, so glass falls back to its flat tint instead.
         if (manager.wallpaperInfo != null) return null
-        val drawable = runCatching { manager.drawable }.getOrNull() ?: return null
+        return runCatching { manager.drawable?.mutate() }.getOrNull()
+    }
+
+    private fun render(context: Context, drawable: Drawable, downscale: Int, saturation: Float): Bitmap {
 
         val screen = context.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
         val sw = screen.width()

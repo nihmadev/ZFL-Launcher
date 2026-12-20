@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">玻璃背景</string>
+    <string name="photo_private">私密 · 推荐</string>
+    <string name="photo_auto">自动 · 访问所有文件</string>
+    <string name="photo_off">仅着色</string>
+    <string name="photo_replace">更换图片</string>
+    <string name="photo_delete">删除本地副本</string>
+    <string name="photo_error">无法保存图片</string>
+    <string name="photo_info">私密模式仅在本地保存一张照片的副本。更换壁纸后，请重新选择照片。</string>
+    <string name="source_dismiss">不再显示</string>
     <string name="swipe_sensitivity">滑动灵敏度</string>
     <string name="swipe_low">低</string>
     <string name="swipe_standard">标准</string>

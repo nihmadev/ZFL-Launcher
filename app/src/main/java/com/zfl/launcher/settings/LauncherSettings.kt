@@ -28,6 +28,7 @@ private val Defaults: SettingsState = SettingsState()
  */
 class LauncherSettings private constructor(context: Context) {
     private val appContext: Context = context.applicationContext
+    val wallpaper: WallpaperStore = WallpaperStore(appContext)
     private val prefs: SharedPreferences = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     init {

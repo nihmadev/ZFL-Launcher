@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">ガラスの背景</string>
+    <string name="photo_private">プライベート（推奨）</string>
+    <string name="photo_auto">自動 · すべてのファイルへのアクセス</string>
+    <string name="photo_off">色のみ</string>
+    <string name="photo_replace">画像を変更</string>
+    <string name="photo_delete">端末内のコピーを削除</string>
+    <string name="photo_error">画像を保存できませんでした</string>
+    <string name="photo_info">プライベートモードでは写真を1枚だけ端末にコピーします。壁紙を変更したら写真を選び直してください。</string>
+    <string name="source_dismiss">今後表示しない</string>
     <string name="swipe_sensitivity">スワイプ感度</string>
     <string name="swipe_low">低</string>
     <string name="swipe_standard">標準</string>

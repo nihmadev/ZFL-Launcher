@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -119,6 +118,8 @@ fun GlassSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack:
         item {
             GlassPreview(sampleApps(vm, 4), settings.glassStyle(tint, refraction), settings.blurEffect, wallpaper)
         }
+        item { SectionHeader(stringResource(R.string.source_title)) }
+        item { WallpaperChoices(vm, actions) }
         item { SectionHeader(stringResource(R.string.glass_section_panels)) }
         item {
             SettingsCard {
@@ -187,15 +188,7 @@ fun GlassSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack:
                 )
             }
         }
-        if (settings.blurEffect && !actions.hasWallpaperAccess) {
-            item { SectionFooter(stringResource(R.string.general_wallpaper_access_body)) }
-            item {
-                Spacer(Modifier.height(12.dp))
-                SettingsCard {
-                    NavRow(Icons.Rounded.Wallpaper, stringResource(R.string.general_wallpaper_access), onClick = actions::requestWallpaperAccess)
-                }
-            }
-        }
+
     }
 }
 

@@ -51,6 +51,7 @@ import com.zfl.launcher.data.buildHomeLayout
 import com.zfl.launcher.data.move
 import com.zfl.launcher.data.renameFolder
 import com.zfl.launcher.settings.LauncherSettings
+import com.zfl.launcher.settings.WallpaperSource
 import com.zfl.launcher.ui.glass.GlassSource
 import com.zfl.launcher.ui.glass.WallpaperBlur
 import kotlinx.coroutines.Job
@@ -157,6 +158,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     val canArrange: Boolean get() = writer.canArrange
 
     init {
+        viewModelScope.launch { settings.wallpaper.revision.collect { refreshWallpaper(force = true) } }
         viewModelScope.launch {
             layoutRepository.load()?.let { saved ->
                 // Widget ids left over from an add that never finished (e.g. the app was killed).
@@ -398,14 +400,19 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     /** Re-blurs the wallpaper if it changed since the last call (or always when [force]). */
     fun refreshWallpaper(force: Boolean = false) {
         _hasWallpaperAccess.value = WallpaperBlur.hasAccess()
-        val id = WallpaperBlur.wallpaperId(getApplication())
-        if (!force && id == wallpaperId && glass.value != null && _homeWallpaper.value != null) return
+        val source = WallpaperSource.resolve(settings.wallpaper.choice.value, _hasWallpaperAccess.value)
+        val id = if (source == WallpaperSource.Automatic && _hasWallpaperAccess.value) {
+            WallpaperBlur.wallpaperId(getApplication())
+        } else Int.MIN_VALUE
+        if (!force && id == wallpaperId && (wallpaperJob?.isActive == true || glass.value != null)) return
         wallpaperId = id
         wallpaperJob?.cancel()
+        glass.value = null
+        _homeWallpaper.value = null
+        if (source == WallpaperSource.Restricted || (source == WallpaperSource.Automatic && !_hasWallpaperAccess.value)) return
         wallpaperJob = viewModelScope.launch {
-            val background = WallpaperBlur.loadPreview(getApplication())
-            val surfaces = WallpaperBlur.load(getApplication(), sharp = background)
-            _homeWallpaper.value = background
+            val surfaces = WallpaperBlur.load(getApplication(), settings.wallpaper)
+            _homeWallpaper.value = surfaces?.sharp
             glass.value = surfaces
         }
     }

@@ -1,4 +1,13 @@
 <resources>
+    <string name="source_title">Фон скла</string>
+    <string name="photo_private">Приватний · Рекомендовано</string>
+    <string name="photo_auto">Авто · Доступ до всіх файлів</string>
+    <string name="photo_off">Лише відтінок</string>
+    <string name="photo_replace">Замінити зображення</string>
+    <string name="photo_delete">Видалити локальну копію</string>
+    <string name="photo_error">Не вдалося зберегти зображення</string>
+    <string name="photo_info">Приватний режим зберігає локальну копію одного фото. Після зміни шпалер виберіть фото знову.</string>
+    <string name="source_dismiss">Більше не показувати</string>
     <string name="swipe_sensitivity">Чутливість свайпу</string>
     <string name="swipe_low">Низька</string>
     <string name="swipe_standard">Стандартна</string>
