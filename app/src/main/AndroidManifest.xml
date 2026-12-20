@@ -12,8 +12,20 @@
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
-    <!-- Weather widget only: forecasts and city search from Open-Meteo (no account, no API key) -->
+    <!-- Weather widget (forecasts and city search from Open-Meteo, no account or API key) and
+         Software Update (latest release of this repository from api.github.com, its APK and
+         checksum from github.com). Nothing else uses the network. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Software Update: the network constraint of the daily check job and "Download on Wi-Fi
+         Only" (is the current network metered) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Software Update: installs a downloaded, verified release of ZFL itself (PackageInstaller) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Software Update, Android 14+: ZFL asks to stay the update owner of itself -->
+    <uses-permission android:name="android.permission.ENFORCE_UPDATE_OWNERSHIP" />
+    <!-- Software Update: one quiet notification per new version, asked when the user turns
+         update notifications on or first checks for updates (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Weather widget, "Current Location" option only: approximate position for the forecast -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Calendar "Up Next" widget: shows your upcoming events, asked when you tap the widget -->
@@ -21,6 +33,7 @@
 
     <!-- localeConfig (per-app language list) only exists on Android 13+; older versions ignore it. -->
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
@@ -63,6 +76,18 @@
                  listener's page in system settings. -->
             <meta-data android:name="android.service.notification.default_filter_types" android:value="conversations|alerting|silent|ongoing" />
         </service>
+
+        <!-- Software Update: the daily release check (JobScheduler, network required). -->
+        <service
+            android:name=".update.UpdateCheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Software Update: install session status (confirmation, success, errors). Only the
+             system installer reaches it, through ZFL's own PendingIntent. -->
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            android:exported="false" />
 
         <!-- The home screen is a fixed portrait grid, like iOS: it never rotates and is never shown
              in split screen. Android 16 ignores this only on large screens (600dp+). -->

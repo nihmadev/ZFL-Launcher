@@ -37,8 +37,8 @@ data class WeatherState(
 /**
  * Weather for the widgets, from Open-Meteo (free, no account or API key).
  *
- * This is the only code in the app that uses the network, and it only runs while a
- * weather widget is on a page (see [refreshIfStale]) or when the user searches a city.
+ * Besides Software Update (see `update/`), this is the only code that uses the network, and it
+ * only runs while a weather widget is on a page (see [refreshIfStale]) or when the user searches a city.
  * The last forecast is cached, so widgets show something right away and offline.
  */
 class WeatherRepository private constructor(context: Context) {

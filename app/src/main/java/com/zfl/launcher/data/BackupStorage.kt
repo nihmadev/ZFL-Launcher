@@ -47,6 +47,40 @@ class BackupStorage(
             }
         }
 
+    /**
+     * Writes a backup to an app-private [target] file: into a temporary file first, renamed only
+     * when complete, so a crash never leaves a half-written `.zfl` under the final name.
+     */
+    suspend fun exportToFile(target: File, layout: LayoutData, appVersionName: String): Result<BackupManifest> =
+        withContext(Dispatchers.IO) {
+            val temp = File(target.parentFile, target.name + ".tmp")
+            runCatching {
+                target.parentFile?.mkdirs()
+                val manifest = temp.outputStream().use { output ->
+                    BackupArchive.writeBackup(
+                        output = output,
+                        appVersionName = appVersionName,
+                        layout = layout,
+                        settings = settings.state.value,
+                        iconFileForKey = settings::customIconFile,
+                        widgetFileForId = { widgetId -> WidgetPhotos.file(appContext, widgetId) },
+                    )
+                }
+                if (!temp.renameTo(target)) error("Couldn't move the backup into place")
+                manifest
+            }.onFailure { temp.delete() }
+        }
+
+    /** Like [previewFromUri], for a backup file in app storage (the pre-update backups). */
+    suspend fun previewFromFile(file: File): Result<StagedBackup> = withContext(Dispatchers.IO) {
+        clearPreviews()
+        val stagingDir = File(previewRoot, UUID.randomUUID().toString())
+        runCatching { file.inputStream() }.fold(
+            onSuccess = { input -> input.use { BackupArchive.readBackup(it, stagingDir, appWidgets::isAlive) } },
+            onFailure = { Result.failure(it) },
+        )
+    }
+
     suspend fun previewFromUri(uri: Uri): Result<StagedBackup> = withContext(Dispatchers.IO) {
         clearPreviews()
         val stagingDir = File(previewRoot, UUID.randomUUID().toString())
