@@ -33,7 +33,6 @@
 
     <!-- localeConfig (per-app language list) only exists on Android 13+; older versions ignore it. -->
     <application
-        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"

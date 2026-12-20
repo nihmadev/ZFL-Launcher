@@ -41,8 +41,8 @@ sealed interface ReleaseParseResult {
 object ReleaseJson {
     const val REPOSITORY: String = "nihmadev/ZFL-Launcher"
     const val RELEASES_PAGE: String = "https://github.com/$REPOSITORY/releases"
-    const val LATEST_URL: String = "http://127.0.0.1:8765/latest"
-    private const val DOWNLOAD_PREFIX = "http://127.0.0.1:8765/releases/download/"
+    const val LATEST_URL: String = "https://api.github.com/repos/$REPOSITORY/releases/latest"
+    private const val DOWNLOAD_PREFIX = "https://github.com/$REPOSITORY/releases/download/"
     private const val PAGE_PREFIX = "$RELEASES_PAGE/"
 
     /** Responses larger than this are rejected before parsing. */
