@@ -241,6 +241,38 @@ Smart Stacks are preserved; third-party app widgets (`AppWidgetItem`) whose
 host IDs are unavailable on another device or after reinstallation are cleanly
 skipped with a preview warning.
 
+Before installing an update, ZFL also writes a backup on its own to app-private
+storage (`pre-update-<old>-to-<new>.zfl`, the two newest are kept). They are listed
+under **Before Updates** on the same screen and restore like any other backup.
+
+## Software Update
+
+ZFL updates itself from this repository's
+[GitHub Releases](https://github.com/nihmadev/ZFL-Launcher/releases). Open
+**Settings → System → Software Update** to see the current version, the new one
+with its size and changes, and a single **Download and Install** button.
+
+- **Finding updates.** About once a day (Android `JobScheduler`, only with a network,
+  and only on Wi-Fi with **Download on Wi-Fi Only**), when you open the settings and
+  the last check is older than 12 hours, and when you tap **Check for Updates**. The
+  home screen itself never checks. Drafts and pre-releases are never offered.
+- **Notifications.** One quiet notification per new version on the low-importance
+  "Software updates" channel; tapping it opens Software Update. **Skip This Version**
+  silences a version. Android 13+ asks for the notification permission only when you
+  turn on **Update Notifications** or first tap **Check for Updates**.
+- **Verification.** Only the asset named `ZFL-Launcher-<version>.apk` in this
+  repository's release downloads is used. Before installing, ZFL checks its size
+  and SHA-256 against the published `.sha256` file, and that the APK is
+  `com.zfl.launcher` with a higher `versionCode`, signed with the same certificate
+  as the installed app. A file failing any check is deleted and nothing is installed.
+- **Installing.** Your settings and layout are saved and backed up first, then the
+  system installer (`PackageInstaller`) takes over; Android asks you to allow
+  **Install unknown apps** for ZFL once and usually to confirm the first update.
+  The launcher restarts on the new version with your setup.
+- **Manual updates.** Debuggable builds, and releases signed with another key than
+  the installed app, can't be installed in place: Software Update says so and opens
+  the release page instead.
+
 ## Privacy comes with it
 
 No advertising SDKs, trackers, analytics, crash reporters, Firebase, or Google Play
@@ -250,6 +282,13 @@ The optional weather feature uses Open-Meteo for city searches and forecasts,
 sending the city query or forecast coordinates needed for those requests. It needs
 no account or API key. Choosing **Current Location** requires approximate location
 access; you can choose a city manually instead. Web searches open in an external app.
+
+Software Update contacts `api.github.com` to read the latest release of this
+repository (with automatic checks, about once a day; you can turn them off) and
+`github.com` (with its download host) only when you tap **Download and Install**.
+The requests carry no token and nothing about your device or you: only a
+`User-Agent` of `ZFL-Launcher/<version>` and, to keep repeat checks small, the
+`ETag` of the previous answer.
 
 Choose **Settings → Glass and blur → Glass background** or pick a source during setup.
 

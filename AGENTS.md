@@ -15,7 +15,7 @@ These instructions apply to the entire repository. Nested AGENTS.md files refine
 ## Project principles (non-negotiable)
 
 - **No ads, trackers, analytics, crash reporters, Firebase, or Google Play Services.** Do not add SDKs that phone home, even "optional" or "disabled by default" ones.
-- Everything that can be done locally is done locally. The `INTERNET` permission is not declared; it may only arrive together with the weather widget (Open-Meteo, no API keys) and must not be used for anything else.
+- Everything that can be done locally is done locally. The `INTERNET` permission is used only by the weather widget (Open-Meteo, no API keys) and by Software Update (this repository's GitHub Releases, no token, no device or user identifiers); it must not be used for anything else.
 - Every permission must be justified by a real feature and commented in `AndroidManifest.xml`. `MANAGE_EXTERNAL_STORAGE` is used only to read the wallpaper bitmap; never read, scan, or write the user's files with it.
 - Dependencies: AndroidX, Kotlin, and Compose from `google()`/`mavenCentral()` only, with exact versions. Prefer the platform and existing code over a new library; justify every new dependency in the final report.
 - The project is open source (GPL-3.0-or-later): code, comments, KDoc, identifiers, and commit messages are in English. Explicit types on public API.
