@@ -1,20 +1,18 @@
 # ZFL Launcher on a real phone
 
-Captured on a POCO X5 running Android 14, at 1080×2400 with density 375,
-on October 15, 2026. The system language was English (United States), and
-the weather city was Warsaw. Installed apps were temporarily arranged for
-the showcase; screenshots contain no Russian apps.
-
-The PNGs are direct, full-resolution device captures. The wallpaper, icons,
-glass surfaces, widgets, menus, and animations were rendered by the installed app.
-The original launcher layout, preferences, weather city, system language,
-app availability, and display settings were restored after capture.
+These screenshots were captured on December 20, 2026 with the release build
+on a POCO X5 running Android 14. Each PNG is a 1080×2400 capture at 375 dpi.
+The demo profile uses the same home layout and wallpaper as the primary profile.
+Liquid Glass runs on High with 100% refraction and 40 dp of background blur.
+The weather widget previews show Warsaw.
 
 ## Page transitions
 
-Each recording shows the same four 350 ms swipes between the same two home
-pages. The selected transition was changed through the launcher's settings
-before each recording. No motion interpolation was used.
+The recordings below each show the same four 350 ms swipes between the same two home
+pages, captured from the release build on a POCO X5 with Liquid Glass at High
+quality, full refraction, and a 40 dp background blur. The selected transition
+was changed through the launcher's settings before each recording. No motion
+interpolation was used.
 
 | Effect | GIF preview | 60 fps video |
 |---|---|---|
@@ -24,30 +22,34 @@ before each recording. No motion interpolation was used.
 | Zoom In | [GIF](transitions/zoom-in.gif) | [MP4](transitions/zoom-in.mp4) |
 | Alpha | [GIF](transitions/alpha.gif) | [MP4](transitions/alpha.mp4) |
 
-Every export contains 360 frames over six seconds. MP4 files are 720×1600
-at a constant 60 fps. GIFs are 360×800 and use alternating 10/20 ms frame
+Every export contains 360 frames over six seconds. MP4 files are 648×1440
+at a constant 60 fps. GIFs are 324×720 and use alternating 10/20 ms frame
 delays to average 60 fps; GIF timing has 10 ms precision, and some viewers
 slow down short frame delays. Use the MP4 versions for consistent playback.
 
-Android's original recordings have variable frame intervals, including longer
-holds when the screen is still. The median interval among source frames less
-than 25 ms apart was 16.57–16.71 ms across the five recordings. Constant-rate
-exports repeat held frames where needed. These captures show the effects;
-they are not a performance benchmark.
+Android's original recordings come from a 120 Hz display and have variable
+frame intervals, including longer holds when the screen is still. The median
+interval among source frames less than 25 ms apart was 8.33–8.38 ms across the
+five recordings. Constant-rate exports drop or repeat frames where needed.
+These captures show the effects; they are not a performance benchmark.
 
 ## Home, folders, and apps
 
-| Home screen | Weather page | Today widgets |
+| Home screen | Hourly outlook | Today widgets |
 |---|---|---|
-| ![Home screen](01-home-screen.png) | ![Warsaw weather](04-weather-page.png) | ![Today widgets](05-today-widgets.png) |
+| ![Home screen](01-home-screen.png) | ![Hourly forecast for Warsaw](04-weather-page.png) | ![Today widgets](05-today-widgets.png) |
 
 | Folder | App menu | App Library |
 |---|---|---|
-| ![Tools folder](02-folder.png) | ![App menu](03-app-menu.png) | ![App Library](06-app-library.png) |
+| ![Productivity folder](02-folder.png) | ![App menu](03-app-menu.png) | ![App Library](06-app-library.png) |
 
 | Library category | Library search | Home search |
 |---|---|---|
 | ![Productivity category](07-library-category.png) | ![Library search](08-library-search.png) | ![Home search](09-home-search.png) |
+
+Search also finds launcher settings. Type “glass” to open Glass & Blur directly.
+
+<img src="39-search-settings.png" alt="Glass and Blur in home search results" width="240">
 
 ## Editing and widgets
 
@@ -61,9 +63,9 @@ they are not a performance benchmark.
 
 ## Settings
 
-| Settings | More settings | General |
+| Settings | More settings | Gestures and navigation |
 |---|---|---|
-| ![Settings](15-settings.png) | ![More settings](27-settings-more.png) | ![General](16-general-settings.png) |
+| ![Settings](15-settings.png) | ![More settings](27-settings-more.png) | ![Gestures and navigation](16-general-settings.png) |
 
 | Screen grid | Weather | Import layout |
 |---|---|---|
@@ -81,6 +83,14 @@ they are not a performance benchmark.
 |---|---|---|
 | ![App animations](26-animation-settings.png) | ![Hidden apps](28-hidden-apps.png) | ![Custom icons](29-custom-icons.png) |
 
-| App names | License |
-|---|---|
-| ![App names](30-app-names.png) | ![License](31-license.png) |
+| App names | Language | License |
+|---|---|---|
+| ![App names](30-app-names.png) | ![Language selection](37-language.png) | ![License](31-license.png) |
+
+| Animation tuning | Blur strength | Island |
+|---|---|---|
+| ![App card timing and easing](32-animation-tuning.png) | ![Liquid Glass and background blur](38-glass-blur.png) | ![Island settings](36-island.png) |
+
+| Folders | App Library | Backup and restore |
+|---|---|---|
+| ![Folder appearance](34-folder-settings.png) | ![App Library organization](35-library-settings.png) | ![Backup and restore](33-backup-restore.png) |

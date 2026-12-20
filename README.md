@@ -44,18 +44,23 @@ is a goal we keep working toward.
 
 ## On a real phone
 
-Captured on a POCO X5
+Captured on a POCO X5 running the release build with Liquid Glass on High.
 
 <table>
   <tr>
-    <td align="center"><img src="etc/01-home-screen.png" alt="Home screen with clock and calendar widgets" width="240"><br>Home screen</td>
-    <td align="center"><img src="etc/05-today-widgets.png" alt="Today page with Warsaw weather and widgets" width="240"><br>Today widgets</td>
+    <td align="center"><img src="etc/01-home-screen.png" alt="Home screen with two folders, app suggestions and a five-icon dock" width="240"><br>Home screen</td>
+    <td align="center"><img src="etc/05-today-widgets.png" alt="Today page with app suggestions, calendar, clock and battery widgets" width="240"><br>Today widgets</td>
     <td align="center"><img src="etc/06-app-library.png" alt="App Library with categorized apps" width="240"><br>App Library</td>
   </tr>
   <tr>
-    <td align="center"><img src="etc/02-folder.png" alt="Open Tools folder" width="240"><br>Folders</td>
+    <td align="center"><img src="etc/02-folder.png" alt="Open Productivity folder" width="240"><br>Folders</td>
     <td align="center"><img src="etc/12-widget-gallery.png" alt="Gallery of available widgets" width="240"><br>Widget gallery</td>
     <td align="center"><img src="etc/20-glass-settings.png" alt="Glass and blur customization controls" width="240"><br>Make it yours</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="etc/39-search-settings.png" alt="Home search finding Glass and Blur" width="240"><br>Search settings</td>
+    <td align="center"><img src="etc/32-animation-tuning.png" alt="Timing and easing controls for opening apps" width="240"><br>Animation tuning</td>
+    <td align="center"><img src="etc/33-backup-restore.png" alt="Backup summary and export to a file" width="240"><br>Backup and restore</td>
   </tr>
 </table>
 
@@ -64,7 +69,8 @@ widget sizes, and settings.
 
 ### Page transitions
 
-Five ways to move between your home screen pages, recorded on the same phone.
+Five ways to move between your home screen pages, recorded on the same phone
+with the release build, Liquid Glass at High quality, and a custom wallpaper.
 
 <table>
   <tr>
