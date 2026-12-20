@@ -25,6 +25,7 @@ class SettingsJsonTest {
             layoutLocked = true,
             pageTransition = PageTransition.Flip,
             openCloseAnimation = false,
+            launchTuning = LaunchTuning(iconTime = 1.5f, dockDelayMs = 321f, splashIconFit = true),
             resumeAnimation = false,
             glassTint = 0.25f,
             glassEdge = false,

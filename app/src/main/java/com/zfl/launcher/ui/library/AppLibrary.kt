@@ -182,6 +182,11 @@ internal class WindowBounds {
     /** Put on the element whose bounds [current] reports. */
     val modifier: Modifier = Modifier.onPlaced { coordinates = it }
 
+    fun unscaledBounds(bounds: Rect): Rect {
+        val size = coordinates?.takeIf { it.isAttached }?.size ?: return bounds
+        return Rect(bounds.left, bounds.top, bounds.left + size.width, bounds.top + size.height)
+    }
+
     fun current(): Rect = coordinates?.takeIf { it.isAttached }?.boundsInWindow() ?: Rect.Zero
 
     fun position(): Offset = coordinates?.takeIf { it.isAttached }?.positionInWindow() ?: Offset.Zero

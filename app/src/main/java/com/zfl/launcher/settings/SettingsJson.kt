@@ -71,6 +71,7 @@ fun SettingsState.toJson(): String {
         .put("customIcons", JSONObject(s.customIcons as Map<*, *>))
         .put("dynamicColor", s.dynamicColor)
         .put("island", s.island.toJsonObject())
+        .put("launchTuning", JSONObject(s.launchTuning.storedValues()))
         .put("onboardingDone", s.onboardingDone)
         .toString()
 }
@@ -138,6 +139,12 @@ fun settingsFromJson(json: String?): SettingsState? {
         customIcons = root.optJSONObject("customIcons").longMap(),
         dynamicColor = root.boolOr("dynamicColor", d.dynamicColor),
         island = islandPrefsFromJson(root.optJSONObject("island")),
+        launchTuning = root.optJSONObject("launchTuning")?.let { obj ->
+            LaunchTuning.fromStored(LaunchTuning().storedValues().mapValues { (key, _) ->
+                val value = obj.opt(key)
+                if (value is Number) value.toFloat() else value
+            })
+        } ?: LaunchTuning(),
         onboardingDone = root.boolOr("onboardingDone", d.onboardingDone),
     ).sanitized()
 }

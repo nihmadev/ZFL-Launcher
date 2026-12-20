@@ -2,6 +2,8 @@ package com.zfl.launcher
 
 import android.Manifest
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.content.ContentUris
 import android.provider.AlarmClock
 import android.provider.CalendarContract
@@ -17,6 +19,7 @@ import android.app.SearchManager
 import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.util.Log
 import android.os.Build
@@ -66,6 +69,9 @@ import com.zfl.launcher.ui.glass.resolveGlassMode
 import com.zfl.launcher.ui.glass.LocalGlassStyle
 import com.zfl.launcher.ui.glass.RenderTierController
 import com.zfl.launcher.ui.home.HomeScreen
+import com.zfl.launcher.ui.home.AppLaunchTransitions
+import com.zfl.launcher.ui.home.LaunchWindowBackground
+import com.zfl.launcher.ui.home.LocalAppLaunchTransitions
 import com.zfl.launcher.ui.home.LauncherActions
 import com.zfl.launcher.ui.icon.BadgeSource
 import com.zfl.launcher.ui.icon.IconLoader
@@ -86,6 +92,14 @@ class MainActivity : ComponentActivity(), LauncherActions {
 
     private val vm: LauncherViewModel by viewModels()
     private val launcherApps: LauncherApps by lazy { getSystemService(LauncherApps::class.java) }
+    private val appTransitions = AppLaunchTransitions()
+    private val overviewReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_CLOSE_SYSTEM_DIALOGS && intent.getStringExtra("reason") == "recentapps") {
+                appTransitions.enterOverview()
+            }
+        }
+    }
 
     /** Photo widget waiting for the picker result; kept across process death. */
     private var pendingPhotoWidget: String? = null
@@ -128,6 +142,10 @@ class MainActivity : ComponentActivity(), LauncherActions {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        androidx.core.content.ContextCompat.registerReceiver(
+            this, overviewReceiver, IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         pendingPhotoWidget = savedInstanceState?.getString(KEY_PENDING_PHOTO)
         pendingWidget = savedInstanceState?.let(PendingAppWidget::restore)
 
@@ -135,6 +153,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
         val iconLoader = IconLoader(this, iconSizePx, vm.settings)
 
         setContent {
+            LaunchWindowBackground(window, appTransitions)
             val glass by vm.glass.collectAsStateWithLifecycle()
             val settings by vm.settings.state.collectAsStateWithLifecycle()
             val editMode by vm.editMode.collectAsStateWithLifecycle()
@@ -160,6 +179,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassStyle provides settings.glassStyle(tier = tier),
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
+                LocalAppLaunchTransitions provides appTransitions,
             ) {
                 HomeScreen(vm, actions = this)
             }
@@ -204,10 +224,12 @@ class MainActivity : ComponentActivity(), LauncherActions {
         // Cheap when nothing changed; also picks up a freshly granted file access permission.
         vm.refreshWallpaper()
         vm.refreshWidgets()
+        // Publish Returning before the legacy zoom collector can observe the resume event.
+        val fromOverview = appTransitions.resume()
         if (homeIntents.resume()) vm.returnToHome.tryEmit(Unit)
         if (leftHome) {
             leftHome = false
-            vm.returnedHome.tryEmit(Unit)
+            if (!fromOverview) vm.returnedHome.tryEmit(Unit)
         }
     }
 
@@ -219,6 +241,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onStop() {
+        appTransitions.pause()
         super.onStop()
         vm.appWidgets.stopListening()
         renderTier.stop()
@@ -261,8 +284,31 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(overviewReceiver)
+        appTransitions.dispose()
         WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperListener)
         super.onDestroy()
+    }
+
+    /** Purpose: revoke pending taps on actual departure/configuration change.
+     * Invocation: Activity callbacks. Contract: issued launches can return; unissued work cannot
+     * run after interruption. Verification: host state tests; device lifecycle acceptance pending.
+     * Visual: no stale card survives a rotation or a canceled opening.
+     */
+    override fun onPause() {
+        appTransitions.pause()
+        super.onPause()
+    }
+
+    /** The app card's return waits until Home has focus again (the closing app has gone). */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        appTransitions.focused = hasFocus
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        appTransitions.reset()
+        super.onConfigurationChanged(newConfig)
     }
 
     // region LauncherActions
@@ -279,9 +325,33 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun launch(app: AppInfo, bounds: Rect) {
+        appTransitions.reset()
+        launchApp(app, bounds, fromOverlay = false)
+    }
+
+    override fun launchFromIcon(app: AppInfo, bounds: Rect) {
+        // Animations off in system settings: the card would jump straight to full; launch plainly.
+        val animatorScale = android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        if (vm.settings.state.value.openCloseAnimation && animatorScale > 0f && app.packageName != packageName &&
+            appTransitions.start(app, bounds) { launchApp(app, bounds, fromOverlay = true) }) return
+        launch(app, bounds)
+    }
+
+    /** Purpose: retain the sole profile-aware dispatch route after the optional Compose card.
+     * Invocation: launch directly or generation-checked overlay completion. Contract: validate
+     * the activity again at dispatch; return success to the transition owner and record once.
+     * Verification: source inspection; Android launch acceptance pending. Visual: overlay handoff
+     * suppresses a duplicate system zoom; other launch sources retain their original options.
+     */
+    private fun launchApp(app: AppInfo, bounds: Rect, fromOverlay: Boolean): Boolean {
         vm.launchStats.recordLaunch(app.key)
         val source = bounds.toAndroidRect()
-        val options = if (vm.settings.state.value.openCloseAnimation) {
+        val options = if (fromOverlay) {
+            // Compose already covers the window. A second platform reveal can expose wallpaper.
+            ActivityOptions.makeCustomAnimation(this, 0, 0).apply {
+                if (Build.VERSION.SDK_INT >= 33) setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_ICON)
+            }.toBundle()
+        } else if (vm.settings.state.value.openCloseAnimation) {
             // The app grows out of its icon.
             ActivityOptions.makeScaleUpAnimation(
                 window.decorView, source.left, source.top, source.width(), source.height(),
@@ -289,12 +359,13 @@ class MainActivity : ComponentActivity(), LauncherActions {
         } else {
             ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
         }
-        runCatching {
+        return runCatching {
             if (launcherApps.isActivityEnabled(app.component, app.user)) {
                 launcherApps.startMainActivity(app.component, app.user, source, options)
                 if (app.packageName != packageName) homeIntents.appLaunched()
-            }
-        }
+                true
+            } else false
+        }.getOrDefault(false)
     }
 
     override fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect) {

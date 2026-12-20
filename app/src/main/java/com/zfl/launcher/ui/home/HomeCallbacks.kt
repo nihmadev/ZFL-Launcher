@@ -28,7 +28,10 @@ import com.zfl.launcher.ui.search.SearchCallbacks
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** Connects icon gestures to the view model and the drag controller for one [source]. */
+/** Connects icon gestures to the view model and the drag controller for one [source].
+ * App taps use LauncherActions.launchFromIcon so only workspace/dock/folder icons opt into
+ * the card; search, library and widget dispatch keep launch. Android acceptance is pending.
+ */
 internal fun iconCallbacks(
     vm: LauncherViewModel,
     actions: LauncherActions,
@@ -39,7 +42,7 @@ internal fun iconCallbacks(
         when (entry) {
             is AppEntry -> if (!vm.editMode.value) {
                 if (source == DragSource.Folder) vm.closeFolder()
-                actions.launch(entry.app, iconBounds)
+                actions.launchFromIcon(entry.app, iconBounds)
             }
             is FolderEntry -> vm.openFolder(entry.id, iconBounds)
             // Like Launcher3: the store that installs it shows the download.

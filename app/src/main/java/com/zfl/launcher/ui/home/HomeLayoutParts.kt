@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -99,6 +100,7 @@ fun IconGrid(
     onGeometry: ((() -> GridGeometry) -> Unit)? = null,
     dropOrigin: (String) -> Offset? = { null },
     cells: Map<String, Int> = emptyMap(),
+    launchMotion: Boolean = false,
     item: @Composable (HomeEntry, IconSlot) -> Unit,
 ) {
     val density = LocalDensity.current
@@ -119,6 +121,15 @@ fun IconGrid(
             val iconPx = with(density) { frame.iconSize.toPx() }
             val widthPx = cellWidthPx * grid.columns
             val gridBounds = remember { WindowBounds() }
+            // Home pages only: icons fly out/in around the app card (see LaunchGridCell).
+            val launchHost = if (launchMotion) LocalAppLaunchTransitions.current else null
+            val launchScene = launchHost?.let { remember(it, gridBounds) { LaunchGridScene(gridBounds) } }
+            if (launchHost != null && launchScene != null) {
+                DisposableEffect(launchHost, launchScene) {
+                    launchHost.scenes.add(launchScene)
+                    onDispose { launchHost.scenes.remove(launchScene) }
+                }
+            }
             val geometryProvider = remember(gridBounds, cellWidthPx, cellHeightPx, grid, iconPx, rtl) {
                 { GridGeometry(gridBounds.position(), cellWidthPx, cellHeightPx, grid, iconPx, rtl) }
             }
@@ -146,6 +157,11 @@ fun IconGrid(
                 val placed = remember(spans, grid, entries, cells) {
                     packCells(spans, grid, entries.map { cells[it.id] })
                 }
+                fun ringOf(cell: Int) = LaunchMotion.ring(grid.columnOf(cell), grid.rowOf(cell), grid.columns, grid.rows)
+                if (launchScene != null) SideEffect {
+                    launchScene.maxRing = placed.indices.filter { spans[it] == Span.One }
+                        .mapNotNull { placed[it] }.maxOfOrNull(::ringOf) ?: 0
+                }
                 entries.forEachIndexed { index, entry ->
                     val cell = placed[index] ?: return@forEachIndexed
                     val span = spans[index]
@@ -162,7 +178,20 @@ fun IconGrid(
                             modifier = Modifier.size(frame.cellWidth * span.columns, frame.cellHeight * span.rows),
                             // An icon shrinks back around its own center; a widget around its card.
                             pivot = if (span == Span.One) TransformOrigin(0.5f, iconPx / 2 / cellHeightPx) else TransformOrigin.Center,
-                        ) { item(entry, slot) }
+                        ) {
+                            if (launchHost != null && launchScene != null && span == Span.One) {
+                                // Anchor = grid center column, reference center row, in cell fractions.
+                                val left = if (rtl) widthPx - (grid.columnOf(cell) + 1) * cellWidthPx else grid.columnOf(cell) * cellWidthPx
+                                val anchorY = cellHeightPx * (LaunchMotion.centerRow(grid.columns, grid.rows) + 0.5f)
+                                val pivot = TransformOrigin(
+                                    (widthPx / 2f - left) / cellWidthPx,
+                                    (anchorY - grid.rowOf(cell) * cellHeightPx) / cellHeightPx,
+                                )
+                                LaunchGridCell(launchHost, launchScene, ringOf(cell), pivot) { item(entry, slot) }
+                            } else {
+                                item(entry, slot)
+                            }
+                        }
                     }
                 }
             }
