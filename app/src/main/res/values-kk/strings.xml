@@ -102,6 +102,10 @@
     <string name="glass_style">Әйнек стилі</string>
     <string name="glass_style_frosted">Күңгірт</string>
     <string name="glass_style_liquid">Сұйық</string>
+    <string name="graphics_quality">Графика сапасы</string>
+    <string name="graphics_quality_auto">Авто</string>
+    <string name="graphics_quality_high">Жоғары</string>
+    <string name="graphics_quality_efficient">Үнемді</string>
     <string name="glass_refraction">Жарықтың сынуы</string>
     <string name="glass_tilt_light">Жарқыл еңкеюге сай өзгереді</string>
     <string name="glass_section_background">Фон</string>

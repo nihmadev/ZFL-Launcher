@@ -30,10 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import com.zfl.launcher.ui.theme.Tokens
+import com.zfl.launcher.ui.glass.GlassAnchor
+import com.zfl.launcher.ui.glass.glassAnchor
+import com.zfl.launcher.ui.glass.glassAnchorRest
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -241,12 +245,14 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
         Motion.fade(),
         label = "blur",
     )
+    val homeBlur = remember(blur) { HomeBlur(blur) }
     val homeLayer = rememberGraphicsLayer()
     // Edit mode hides the status bar and shows the Edit/Done bar: the grid moves down a bit.
     val editInsetSpring by animateDpAsState(if (editMode) 44.dp else 0.dp, Motion.settle(), label = "editInset")
     // The spring undershoots below zero on the way back, and padding must be non-negative.
     val editInset = editInsetSpring.coerceAtLeast(0.dp)
     val liftedId = menu?.entry?.id
+    val dockAnchor = remember { GlassAnchor() }
 
     CompositionLocalProvider(LocalWidgetEnvironment provides widgetEnvironment) {
     Box(
@@ -273,7 +279,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .recordHomeContent(homeLayer, blur, hasWallpaper = homeWallpaper != null),
+                    .recordHomeContent(homeLayer, homeBlur, hasWallpaper = homeWallpaper != null),
             ) {
                 HorizontalPager(
                     state = pager,
@@ -283,6 +289,8 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                     key = { if (it < pageMap.count) pageMap.key(it) else "retired_$it" },
                 ) { page ->
                     if (page !in 0 until pageMap.count) return@HorizontalPager
+                    // A page rests where the window starts; its glass may reuse its lens while swiped.
+                    val anchor = remember { GlassAnchor() }
                     if (pageMap.page(page) == HomePage.Today) {
                         TodayPage(
                             widgets = state.today,
@@ -293,6 +301,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             onExitEdit = vm::exitEditMode,
                             modifier = Modifier
                                 .pageTransition(settings.pageTransition) { (page - pager.currentPage) - pager.currentPageOffsetFraction }
+                                .glassAnchor(anchor)
                                 .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                                 .padding(top = editInset)
                                 .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility),
@@ -307,7 +316,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             onViewChange = vm.library::setView,
                             callbacks = libraryCallbacks,
                             drag = drag,
-                            modifier = Modifier.padding(top = editInset),
+                            modifier = Modifier.glassAnchor(anchor).padding(top = editInset),
                         )
                         return@HorizontalPager
                     }
@@ -338,6 +347,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             .pageTransition(settings.pageTransition) {
                                 (page - pager.currentPage) - pager.currentPageOffsetFraction
                             }
+                            .glassAnchor(anchor)
                             .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
                             .padding(top = editInset, bottom = settings.bottomBarHeight(dockMetrics.labelBlock))
                             .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility),
@@ -349,6 +359,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                     Modifier
                         .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
+                        .glassAnchorRest(dockAnchor)
                         .graphicsLayer {
                             val position = pager.currentPage + pager.currentPageOffsetFraction
                             val today = if (pageMap.today) (pageMap.firstHome - position).coerceIn(0f, 1f) else 0f
@@ -356,7 +367,10 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                             val away = maxOf(today, library)
                             alpha = 1f - away
                             translationY = away * size.height
-                        },
+                            // No offscreen buffer for the fade, like the page effects.
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
+                        }
+                        .glassAnchor(dockAnchor),
                 ) {
                     if (settings.showPagePill) {
                         PagePill(
@@ -394,7 +408,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                     }
                 }
             }
-            BlurredHomeCopy(homeLayer, homeWallpaper, blur, settings.homeBlurRadius.dp, Modifier.matchParentSize())
+            BlurredHomeCopy(homeLayer, homeWallpaper, homeBlur, settings.homeBlurRadius.dp, Modifier.matchParentSize())
         }
 
         HomeOverlays(

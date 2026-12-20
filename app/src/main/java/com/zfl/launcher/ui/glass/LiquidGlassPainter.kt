@@ -72,6 +72,8 @@ internal class LiquidGlassFrame {
     var touchX: Float = 0f
     var touchY: Float = 0f
     var touchAmount: Float = 0f
+    /** Chromatic aberration on the rim: only on [RenderTier.High]. */
+    var aberration: Boolean = true
 }
 
 /** Draws one Liquid Glass element with the shared [LiquidGlassShader]. */
@@ -86,7 +88,7 @@ internal class LiquidGlassPainter {
         val body = source.body ?: return false
         val shader = LiquidGlassShader.get() ?: return false
         LiquidGlassShader.bind(shader, sharp, body, 1f / source.sharpDownscale)
-        LiquidGlassShader.setConstants(shader, this)
+        LiquidGlassShader.setConstants(shader, this, frame.aberration)
 
         val tone = frame.tone
         shader.setFloatUniform("size", outline.width, outline.height)

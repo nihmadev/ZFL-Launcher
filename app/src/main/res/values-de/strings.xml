@@ -101,6 +101,10 @@
     <string name="glass_style">Glasstil</string>
     <string name="glass_style_frosted">Milchglas</string>
     <string name="glass_style_liquid">Flüssigglas</string>
+    <string name="graphics_quality">Grafikqualität</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">Hoch</string>
+    <string name="graphics_quality_efficient">Sparsam</string>
     <string name="glass_refraction">Lichtbrechung</string>
     <string name="glass_tilt_light">Licht folgt der Neigung</string>
     <string name="glass_section_background">Hintergrund</string>

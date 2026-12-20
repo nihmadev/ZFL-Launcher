@@ -104,6 +104,10 @@
     <string name="glass_style">Styl szkła</string>
     <string name="glass_style_frosted">Matowe</string>
     <string name="glass_style_liquid">Płynne</string>
+    <string name="graphics_quality">Jakość grafiki</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">Wysoka</string>
+    <string name="graphics_quality_efficient">Oszczędna</string>
     <string name="glass_refraction">Załamanie światła</string>
     <string name="glass_tilt_light">Podświetlenie podąża za pochyleniem</string>
     <string name="glass_section_background">Tło</string>

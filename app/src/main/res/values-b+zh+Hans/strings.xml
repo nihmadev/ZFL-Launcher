@@ -100,6 +100,10 @@
     <string name="glass_style">玻璃样式</string>
     <string name="glass_style_frosted">磨砂玻璃</string>
     <string name="glass_style_liquid">液态玻璃</string>
+    <string name="graphics_quality">图形质量</string>
+    <string name="graphics_quality_auto">自动</string>
+    <string name="graphics_quality_high">高</string>
+    <string name="graphics_quality_efficient">节能</string>
     <string name="glass_refraction">折射</string>
     <string name="glass_tilt_light">高光随倾斜变化</string>
     <string name="glass_section_background">背景</string>

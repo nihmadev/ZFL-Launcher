@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.dp
 import com.zfl.launcher.data.libraryConfigFromJson
 import com.zfl.launcher.data.toJson
 import com.zfl.launcher.ui.glass.GlassMode
+import com.zfl.launcher.ui.glass.GraphicsQuality
 import com.zfl.launcher.ui.icon.IconAppearance
 import org.json.JSONArray
 import org.json.JSONObject
@@ -39,6 +40,7 @@ fun SettingsState.toJson(): String {
         .put("glassMode", s.glassMode.name)
         .put("glassRefraction", s.glassRefraction.toDouble())
         .put("glassTiltLight", s.glassTiltLight)
+        .put("graphicsQuality", s.graphicsQuality.name)
         .put("homeBlur", s.homeBlur)
         .put("homeBlurRadius", s.homeBlurRadius.toDouble())
         .put("menuDim", s.menuDim.toDouble())
@@ -104,6 +106,7 @@ fun settingsFromJson(json: String?): SettingsState? {
         glassMode = GlassMode.fromStored(root.optString("glassMode", ""), d.glassMode),
         glassRefraction = root.floatOr("glassRefraction", d.glassRefraction),
         glassTiltLight = root.boolOr("glassTiltLight", d.glassTiltLight),
+        graphicsQuality = GraphicsQuality.fromStored(root.optString("graphicsQuality", ""), d.graphicsQuality),
         homeBlur = root.boolOr("homeBlur", d.homeBlur),
         homeBlurRadius = root.floatOr("homeBlurRadius", d.homeBlurRadius),
         menuDim = root.floatOr("menuDim", d.menuDim),

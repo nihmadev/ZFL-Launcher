@@ -1,6 +1,7 @@
 package com.zfl.launcher.ui.home
 
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import com.zfl.launcher.settings.PageTransition
@@ -12,9 +13,16 @@ import kotlin.math.abs
  * [offset] is the page position relative to the settled page, in pages:
  * `0` = fully on screen, `1` = one page to the right, `-1` = one page to the left.
  * It is a lambda so it's read in the draw phase and scrolling doesn't recompose.
+ *
+ * A faded page fades each of its draw calls (ModulateAlpha) instead of being drawn into an
+ * offscreen buffer of its full size first: two such buffers per frame while swiping cost
+ * about 3 ms of GPU and 3 ms of RenderThread time per frame on a mid-range phone. Content
+ * that overlaps on a page (an icon on a glass tile) shows through itself a little while the
+ * page is partly faded, which is not visible at the speed of a swipe.
  */
 fun Modifier.pageTransition(effect: PageTransition, offset: () -> Float): Modifier =
     if (effect == PageTransition.Default) this else graphicsLayer {
+        compositingStrategy = CompositingStrategy.ModulateAlpha
         val o = offset()
         val distance = abs(o).coerceAtMost(1f)
         when (effect) {

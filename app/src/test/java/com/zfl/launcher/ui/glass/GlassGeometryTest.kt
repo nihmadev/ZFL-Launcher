@@ -127,4 +127,39 @@ class GlassGeometryTest {
         assertEquals(30f, effectiveRim(30f, 1000f, 250f), 1e-6f)
         assertEquals(0f, effectiveRim(30f, 0f, 0f), 1e-6f)
     }
+
+    @Test
+    fun analyticShadowStaysWithinAPixelOfTheShiftedContour() {
+        // Shadow ring of a folder tile, the dock and a capsule pill on the test device:
+        // radius 10 dp (~23 px), offset 2 dp (~4.7 px) at density 2.34.
+        val ring = 23.4f
+        val offset = 4.7f
+        val outlines = listOf(
+            GlassOutline.continuous(170f, 170f, 38f),
+            GlassOutline.continuous(1016f, 250f, 75f),
+            GlassOutline.rounded(300f, 84f, 42f, 42f, 42f, 42f),
+        )
+        for (o in outlines) {
+            var worst = 0f
+            var y = -ring - offset
+            while (y <= o.height + ring + offset) {
+                var x = -ring
+                while (x <= o.width + ring) {
+                    val d = o.signedDistance(x, y)
+                    if (d > 0.5f && d < ring) {
+                        // Outward normal from the gradient, as the shader gets it from sdf().
+                        val h = 0.01f
+                        val gx = o.signedDistance(x + h, y) - o.signedDistance(x - h, y)
+                        val gy = o.signedDistance(x, y + h) - o.signedDistance(x, y - h)
+                        val ny = gy / hypot(gx, gy)
+                        val exact = o.signedDistance(x, y - offset)
+                        worst = maxOf(worst, abs(shadowDistance(d, ny, offset) - exact))
+                    }
+                    x += 1.7f
+                }
+                y += 1.7f
+            }
+            assertTrue("${o.width}x${o.height}: off by $worst px", worst <= 1f)
+        }
+    }
 }

@@ -120,6 +120,10 @@
     <string name="glass_style">Glass style</string>
     <string name="glass_style_frosted">Frosted</string>
     <string name="glass_style_liquid">Liquid</string>
+    <string name="graphics_quality">Graphics quality</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">High</string>
+    <string name="graphics_quality_efficient">Efficient</string>
     <string name="glass_refraction">Refraction</string>
     <string name="glass_tilt_light">Highlight follows tilt</string>
     <string name="glass_section_background">Background</string>

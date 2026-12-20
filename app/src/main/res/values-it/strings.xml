@@ -103,6 +103,10 @@
     <string name="glass_style">Stile del vetro</string>
     <string name="glass_style_frosted">Satinato</string>
     <string name="glass_style_liquid">Liquido</string>
+    <string name="graphics_quality">Qualità grafica</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">Alta</string>
+    <string name="graphics_quality_efficient">Efficiente</string>
     <string name="glass_refraction">Rifrazione</string>
     <string name="glass_tilt_light">Riflesso secondo l’inclinazione</string>
     <string name="glass_section_background">Sfondo</string>

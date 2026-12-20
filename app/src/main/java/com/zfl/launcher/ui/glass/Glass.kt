@@ -37,13 +37,23 @@ data class GlassStyle(
     val refraction: Float = SettingsState.DEFAULT_GLASS_REFRACTION,
     /** Explicit readable body when there is no sampled backdrop (e.g. a window over other apps). */
     val fallback: Color = Tokens.GlassFallback,
+    /** How much GPU work glass and the effects around it may take, see [RenderTierController]. */
+    val tier: RenderTier = RenderTier.High,
 )
 
 val LocalGlassStyle = compositionLocalOf { GlassStyle() }
 
-/** The glass look chosen in these settings; [tintAlpha] overrides the brightness while a slider is dragged. */
-fun SettingsState.glassStyle(tintAlpha: Float = glassTint, refraction: Float = glassRefraction): GlassStyle =
-    GlassStyle(tintAlpha, glassEdge, glassMode, refraction)
+/**
+ * The glass look chosen in these settings; [tintAlpha] overrides the brightness while a slider
+ * is dragged. The [RenderTier.Low] tier draws Liquid glass as Frosted glass of the same tint,
+ * edge and shape.
+ */
+fun SettingsState.glassStyle(
+    tintAlpha: Float = glassTint,
+    refraction: Float = glassRefraction,
+    tier: RenderTier = RenderTier.High,
+): GlassStyle = GlassStyle(tintAlpha, glassEdge, if (tier == RenderTier.Low) GlassMode.Frosted else glassMode, refraction, tier = tier)
+
 
 /** Direction of the light on Liquid glass; the default one never moves (light from the top). */
 val LocalGlassLight = staticCompositionLocalOf { GlassLight() }

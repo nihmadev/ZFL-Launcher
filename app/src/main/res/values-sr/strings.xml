@@ -103,6 +103,10 @@
     <string name="glass_style">Стил стакла</string>
     <string name="glass_style_frosted">Матирано</string>
     <string name="glass_style_liquid">Течно</string>
+    <string name="graphics_quality">Квалитет графике</string>
+    <string name="graphics_quality_auto">Аутоматски</string>
+    <string name="graphics_quality_high">Висок</string>
+    <string name="graphics_quality_efficient">Штедљив</string>
     <string name="glass_refraction">Преламање светлости</string>
     <string name="glass_tilt_light">Одсјај прати нагиб</string>
     <string name="glass_section_background">Позадина</string>

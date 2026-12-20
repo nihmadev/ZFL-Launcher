@@ -59,7 +59,10 @@ import com.zfl.launcher.OpenFolder
 import com.zfl.launcher.data.FolderEntry
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.glass.FolderGlass
+import com.zfl.launcher.ui.glass.GlassAnchor
 import com.zfl.launcher.ui.glass.glass
+import com.zfl.launcher.ui.glass.glassAnchor
+import com.zfl.launcher.ui.glass.glassAnchorRest
 import com.zfl.launcher.ui.shape.ContinuousRoundedShape
 import com.zfl.launcher.ui.theme.LocalAccent
 import com.zfl.launcher.ui.theme.Motion
@@ -110,6 +113,8 @@ fun FolderOverlay(
 
     key(entry.id) {
         var name by remember(entry.name) { mutableStateOf(entry.name) }
+        // The panel rests where it was measured; below High its glass doesn't follow the growth.
+        val panelAnchor = remember { GlassAnchor() }
         val focusManager = LocalFocusManager.current
         val commitName = {
             if (name.trim().isNotEmpty() && name.trim() != entry.name) onRename(entry.id, name)
@@ -176,6 +181,7 @@ fun FolderOverlay(
                             Box(
                                 Modifier
                                     .matchParentSize()
+                                    .glassAnchorRest(panelAnchor)
                                     .graphicsLayer {
                                         val p = progress.value.coerceIn(0f, 1f)
                                         val icon = shown.iconBounds
@@ -187,6 +193,7 @@ fun FolderOverlay(
                                         shape = panelShape
                                         clip = true
                                     }
+                                    .glassAnchor(panelAnchor)
                                     .glass(panelShape)
                                     .semantics { paneTitle = entry.name }
                                     .pointerInput(Unit) { detectTapGestures { } },

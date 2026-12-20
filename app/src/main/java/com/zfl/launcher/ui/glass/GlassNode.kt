@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.layer.CompositingStrategy as LayerCompositingStrategy
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -26,6 +27,7 @@ import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.node.requireGraphicsContext
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.ceil
@@ -52,6 +54,10 @@ internal class GlassNode(
     override val shouldAutoInvalidate: Boolean get() = false
 
     private var windowPos = Offset.Zero
+    // Where the element is at rest inside a [GlassAnchor], Unspecified outside one.
+    private var restPos = Offset.Unspecified
+    // The window position the wallpaper is sampled at in this frame: live or at rest.
+    private var samplePos = Offset.Zero
 
     // Outline, rebuilt only when the size, direction or shape change.
     private var outlineSize = Size.Unspecified
@@ -80,6 +86,7 @@ internal class GlassNode(
     private var cachedProfile: GlassProfile? = null
     private var cachedDirection = LayoutDirection.Ltr
     private var cachedLightAngle = 0f
+    private var layerDensity: Density? = null
 
     // Background brightness under the element, recomputed when it moves or the wallpaper changes.
     private var toneValid = false
@@ -128,10 +135,15 @@ internal class GlassNode(
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
         val pos = coordinates.positionInWindow()
-        if (pos != windowPos) {
-            windowPos = pos
-            invalidateDraw()
-        }
+        val rest = nearestAnchor()?.restPositionOf(coordinates) ?: Offset.Unspecified
+        val liveChanged = pos != windowPos
+        val restChanged = rest != restPos
+        windowPos = pos
+        restPos = rest
+        // Anchored glass below High only redraws when its rest position changes: while the
+        // anchored content moves, the platform moves the recorded drawing along with it.
+        val anchored = rest.isSpecified && currentValueOf(LocalGlassStyle).tier != RenderTier.High
+        if (if (anchored) restChanged else liveChanged) invalidateDraw()
     }
 
     override fun ContentDrawScope.draw() {
@@ -148,6 +160,7 @@ internal class GlassNode(
         // Read in the draw phase, so a new wallpaper, style or light redraws this node.
         val source = currentValueOf(LocalGlassSource)
         val style = currentValueOf(LocalGlassStyle)
+        samplePos = if (restPos.isSpecified && style.tier != RenderTier.High) restPos else windowPos
 
         liquidDrawn = false
         if (style.mode == GlassMode.Liquid && source?.sharp != null && Build.VERSION.SDK_INT >= LIQUID_GLASS_MIN_SDK) {
@@ -173,7 +186,7 @@ internal class GlassNode(
         // Frosted, or the flat tint without a wallpaper.
         val color = if (tint.isSpecified) tint else Color.White.copy(alpha = style.tintAlpha)
         with(frosted) {
-            drawBody(path, source, color, windowPos, style.fallback)
+            drawBody(path, source, color, samplePos, style.fallback)
             if (style.edge) drawEdge(path, stroke)
         }
         drawContent()
@@ -183,8 +196,8 @@ internal class GlassNode(
     private fun ContentDrawScope.drawLiquidCachedOrDirect(source: GlassSource, style: GlassStyle): Boolean {
         if (frame.outline == null || source.body == null) return false
         val lightAngle = currentValueOf(LocalGlassLight).angle
-        val moving = prevDrawPos != windowPos
-        prevDrawPos = windowPos
+        val moving = prevDrawPos != samplePos
+        prevDrawPos = samplePos
         if (moving) {
             liquidCacheValid = false
             return drawLiquidDirect(source, style, lightAngle)
@@ -201,7 +214,7 @@ internal class GlassNode(
             source === cachedSource &&
             style == cachedStyle &&
             size == cachedSize &&
-            windowPos == cachedPos &&
+            samplePos == cachedPos &&
             shape == cachedShape &&
             tint == cachedTint &&
             stroke == cachedStroke &&
@@ -212,7 +225,10 @@ internal class GlassNode(
             prepareFrame(source, style, lightAngle)
             val painter = liquid ?: LiquidGlassPainter().also { liquid = it }
             var ok = false
-            layer.record(size = IntSize(w, h)) {
+            // The layer's own overload with a plain Density: recording through the node's draw
+            // scope (`ContentDrawScope.record`) makes the shared scope's density point at itself
+            // and the first density read inside overflows the stack.
+            layer.record(recordDensity(), layoutDirection, IntSize(w, h)) {
                 translate(margin, margin) {
                     ok = with(painter) { draw(frame, source) }
                 }
@@ -225,7 +241,7 @@ internal class GlassNode(
             cachedSource = source
             cachedStyle = style
             cachedSize = size
-            cachedPos = windowPos
+            cachedPos = samplePos
             cachedShape = shape
             cachedTint = tint
             cachedStroke = stroke
@@ -259,7 +275,7 @@ internal class GlassNode(
             GlassProfile.Tile -> LiquidGlassTokens.TileRim
         }
         val rim = effectiveRim(rimToken.toPx(), size.width, size.height)
-        frame.windowPos = windowPos
+        frame.windowPos = samplePos
         frame.rim = rim
         // Never further than the middle: the sample would come out on the other side.
         frame.refraction = min(
@@ -268,6 +284,7 @@ internal class GlassNode(
         )
         frame.highlight = stroke
         frame.edge = style.edge
+        frame.aberration = style.tier == RenderTier.High
         frame.lightAngle = lightAngle
         val touch = press.touch
         frame.touchX = touch.x
@@ -277,16 +294,16 @@ internal class GlassNode(
 
     /** Recomputes the tint for the background brightness only when something it depends on changed. */
     private fun updateTone(source: GlassSource, style: GlassStyle) {
-        if (toneValid && source === toneSource && windowPos == tonePos && outlineSize == toneSize && style.tintAlpha == toneAlpha) return
+        if (toneValid && source === toneSource && samplePos == tonePos && outlineSize == toneSize && style.tintAlpha == toneAlpha) return
         toneValid = true
         toneSource = source
-        tonePos = windowPos
+        tonePos = samplePos
         toneSize = outlineSize
         toneAlpha = style.tintAlpha
         val k = source.downscale.toFloat()
         luminance = source.luminance?.mean(
-            windowPos.x / k, windowPos.y / k,
-            (windowPos.x + outlineSize.width) / k, (windowPos.y + outlineSize.height) / k,
+            samplePos.x / k, samplePos.y / k,
+            (samplePos.x + outlineSize.width) / k, (samplePos.y + outlineSize.height) / k,
         ) ?: luminance
         if (tint.isSpecified) {
             fixedTone(tint.red, tint.green, tint.blue, tint.alpha, luminance, frame.tone)
@@ -304,6 +321,11 @@ internal class GlassNode(
             touchNode = null
         }
     }
+
+    /** A standalone copy of the draw scope's density, reused while the density stays the same. */
+    private fun DrawScope.recordDensity(): Density =
+        layerDensity?.takeIf { it.density == density && it.fontScale == fontScale }
+            ?: Density(density, fontScale).also { layerDensity = it }
 
     private fun releaseLiquidLayer() {
         liquidLayer?.let { requireGraphicsContext().releaseGraphicsLayer(it) }

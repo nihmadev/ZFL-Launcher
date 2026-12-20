@@ -102,6 +102,10 @@
     <string name="glass_style">Cam stili</string>
     <string name="glass_style_frosted">Buzlu</string>
     <string name="glass_style_liquid">Sıvı</string>
+    <string name="graphics_quality">Grafik kalitesi</string>
+    <string name="graphics_quality_auto">Otomatik</string>
+    <string name="graphics_quality_high">Yüksek</string>
+    <string name="graphics_quality_efficient">Verimli</string>
     <string name="glass_refraction">Işık kırılması</string>
     <string name="glass_tilt_light">Vurgu eğimi izlesin</string>
     <string name="glass_section_background">Arka plan</string>

@@ -33,6 +33,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Rect
@@ -62,6 +63,7 @@ import com.zfl.launcher.ui.glass.glassStyle
 import com.zfl.launcher.ui.glass.isLiquidGlassReady
 import com.zfl.launcher.ui.glass.resolveGlassMode
 import com.zfl.launcher.ui.glass.LocalGlassStyle
+import com.zfl.launcher.ui.glass.RenderTierController
 import com.zfl.launcher.ui.home.HomeScreen
 import com.zfl.launcher.ui.home.LauncherActions
 import com.zfl.launcher.ui.icon.BadgeSource
@@ -106,6 +108,8 @@ class MainActivity : ComponentActivity(), LauncherActions {
     /** Light on Liquid glass, moved by [tiltSensor] while the home screen is started. */
     private val glassLight = GlassLight()
     private val tiltSensor by lazy { GlassTiltSensor(this, glassLight) }
+    /** GPU budget of glass, blur and page effects on this device; carried by the glass style. */
+    private val renderTier by lazy { RenderTierController(this) }
 
     private val wallpaperListener = WallpaperManager.OnColorsChangedListener { _: WallpaperColors?, _: Int ->
         vm.refreshWallpaper(force = true)
@@ -131,6 +135,8 @@ class MainActivity : ComponentActivity(), LauncherActions {
             val glass by vm.glass.collectAsStateWithLifecycle()
             val settings by vm.settings.state.collectAsStateWithLifecycle()
             val editMode by vm.editMode.collectAsStateWithLifecycle()
+            val tier = renderTier.tier
+            LaunchedEffect(settings.graphicsQuality) { renderTier.setQuality(settings.graphicsQuality) }
             // Not read here: each icon reads its own count from it (see BadgeSource).
             val badgeCounts = NotificationBadgeFeed.counts.collectAsStateWithLifecycle()
             val badges = remember(badgeCounts, settings.badges) {
@@ -144,7 +150,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassSource provides glass.takeIf { settings.blurEffect },
                 LocalIconLoader provides iconLoader,
                 LocalBadges provides badges,
-                LocalGlassStyle provides settings.glassStyle(),
+                LocalGlassStyle provides settings.glassStyle(tier = tier),
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
             ) {
@@ -164,8 +170,8 @@ class MainActivity : ComponentActivity(), LauncherActions {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
-                    combine(vm.settings.state, vm.glass) { settings, source ->
-                        val mode = resolveGlassMode(settings.glassMode, Build.VERSION.SDK_INT, isLiquidGlassReady())
+                    combine(vm.settings.state, vm.glass, snapshotFlow { renderTier.tier }) { settings, source, tier ->
+                        val mode = resolveGlassMode(settings.glassStyle(tier = tier).mode, Build.VERSION.SDK_INT, isLiquidGlassReady())
                         Triple(mode, settings.glassTiltLight, settings.blurEffect && source != null)
                     }.distinctUntilChanged().collect { (mode, tilt, hasGlass) ->
                         tiltSensor.update(mode, tilt, visible = hasGlass)
@@ -202,11 +208,13 @@ class MainActivity : ComponentActivity(), LauncherActions {
         super.onStart()
         // Widgets of other apps only update while their host listens.
         vm.appWidgets.startListening()
+        renderTier.start(window)
     }
 
     override fun onStop() {
         super.onStop()
         vm.appWidgets.stopListening()
+        renderTier.stop()
         leftHome = true
         homeIntents.stop()
     }

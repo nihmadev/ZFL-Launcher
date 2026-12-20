@@ -103,6 +103,10 @@
     <string name="glass_style">Style de verre</string>
     <string name="glass_style_frosted">Dépoli</string>
     <string name="glass_style_liquid">Liquide</string>
+    <string name="graphics_quality">Qualité graphique</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">Élevée</string>
+    <string name="graphics_quality_efficient">Économe</string>
     <string name="glass_refraction">Réfraction</string>
     <string name="glass_tilt_light">Reflet selon l’inclinaison</string>
     <string name="glass_section_background">Arrière-plan</string>

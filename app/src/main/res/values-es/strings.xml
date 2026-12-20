@@ -103,6 +103,10 @@
     <string name="glass_style">Estilo de cristal</string>
     <string name="glass_style_frosted">Esmerilado</string>
     <string name="glass_style_liquid">Líquido</string>
+    <string name="graphics_quality">Calidad gráfica</string>
+    <string name="graphics_quality_auto">Auto</string>
+    <string name="graphics_quality_high">Alta</string>
+    <string name="graphics_quality_efficient">Eficiente</string>
     <string name="glass_refraction">Refracción</string>
     <string name="glass_tilt_light">Reflejo según la inclinación</string>
     <string name="glass_section_background">Fondo</string>

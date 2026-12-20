@@ -112,6 +112,10 @@
     <string name="glass_style">Стиль стекла</string>
     <string name="glass_style_frosted">Матовое</string>
     <string name="glass_style_liquid">Жидкое</string>
+    <string name="graphics_quality">Качество графики</string>
+    <string name="graphics_quality_auto">Авто</string>
+    <string name="graphics_quality_high">Высокое</string>
+    <string name="graphics_quality_efficient">Экономное</string>
     <string name="glass_refraction">Сила преломления</string>
     <string name="glass_tilt_light">Блик следует за наклоном</string>
     <string name="glass_section_background">Фон</string>

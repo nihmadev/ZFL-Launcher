@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.runtime.mutableStateOf
 import com.zfl.launcher.ui.glass.GlassMode
+import com.zfl.launcher.ui.glass.GraphicsQuality
 import com.zfl.launcher.ui.glass.GlassProfile
 import com.zfl.launcher.ui.glass.WallpaperBlur
 import com.zfl.launcher.ui.glass.glassStyle
@@ -107,6 +108,7 @@ fun GlassSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack:
                         glassMode = Defaults.glassMode,
                         glassRefraction = Defaults.glassRefraction,
                         glassTiltLight = Defaults.glassTiltLight,
+                        graphicsQuality = Defaults.graphicsQuality,
                         homeBlur = Defaults.homeBlur,
                         homeBlurRadius = Defaults.homeBlurRadius,
                     )
@@ -130,6 +132,15 @@ fun GlassSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onBack:
                             onSelect = { index -> vm.settings.update { it.copy(glassMode = GlassMode.entries[index]) } },
                         )
                     }
+                }
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    RowTitle(stringResource(R.string.graphics_quality))
+                    Spacer(Modifier.height(10.dp))
+                    SegmentedControl(
+                        options = GraphicsQuality.entries.map { stringResource(it.labelRes) },
+                        selectedIndex = GraphicsQuality.entries.indexOf(settings.graphicsQuality),
+                        onSelect = { index -> vm.settings.update { it.copy(graphicsQuality = GraphicsQuality.entries[index]) } },
+                    )
                 }
                 SwitchRow(stringResource(R.string.general_blur), settings.blurEffect, vm.settings::setBlurEffect)
                 SliderRow(
@@ -192,6 +203,13 @@ private val GlassMode.labelRes: Int
     get() = when (this) {
         GlassMode.Frosted -> R.string.glass_style_frosted
         GlassMode.Liquid -> R.string.glass_style_liquid
+    }
+
+private val GraphicsQuality.labelRes: Int
+    get() = when (this) {
+        GraphicsQuality.Auto -> R.string.graphics_quality_auto
+        GraphicsQuality.High -> R.string.graphics_quality_high
+        GraphicsQuality.Efficient -> R.string.graphics_quality_efficient
     }
 
 /**

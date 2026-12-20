@@ -6,6 +6,7 @@ import com.zfl.launcher.data.DEFAULT_DOCK_CAPACITY
 import com.zfl.launcher.data.DOCK_CAPACITY_OPTIONS
 import com.zfl.launcher.data.LibraryConfig
 import com.zfl.launcher.ui.glass.GlassMode
+import com.zfl.launcher.ui.glass.GraphicsQuality
 import com.zfl.launcher.ui.icon.DEFAULT_ICON_TINT
 import com.zfl.launcher.ui.icon.IconAppearance
 import com.zfl.launcher.ui.theme.Tokens
@@ -63,6 +64,8 @@ data class SettingsState(
     val glassRefraction: Float = DEFAULT_GLASS_REFRACTION,
     /** The highlight of Liquid glass follows the tilt of the phone. */
     val glassTiltLight: Boolean = true,
+    /** How much GPU work glass and blur may take; Auto picks a tier for this device. */
+    val graphicsQuality: GraphicsQuality = GraphicsQuality.Auto,
     /** Blur the home screen behind folders, menus and search. */
     val homeBlur: Boolean = true,
     /** Radius of [homeBlur] in dp, see [MIN_HOME_BLUR]..[MAX_HOME_BLUR]. */

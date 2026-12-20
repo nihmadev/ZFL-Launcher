@@ -104,6 +104,10 @@
     <string name="glass_style">Стиль скла</string>
     <string name="glass_style_frosted">Матове</string>
     <string name="glass_style_liquid">Рідке</string>
+    <string name="graphics_quality">Якість графіки</string>
+    <string name="graphics_quality_auto">Авто</string>
+    <string name="graphics_quality_high">Висока</string>
+    <string name="graphics_quality_efficient">Економна</string>
     <string name="glass_refraction">Заломлення світла</string>
     <string name="glass_tilt_light">Відблиск реагує на нахил</string>
     <string name="glass_section_background">Тло</string>

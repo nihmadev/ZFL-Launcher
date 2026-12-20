@@ -198,6 +198,31 @@ window lifecycle, player interoperability, touch behavior, morph appearance and
 idle/frame performance still require validation on a connected device. It does
 not integrate calls, messages, navigation, third-party timers or other notifications.
 
+## Graphics quality
+
+Glass, the blur behind folders and menus, and page effects are the heaviest things a
+launcher draws. **Settings → Glass and blur → Graphics quality** picks how much of the
+GPU they may use:
+
+| Choice | What you get |
+| --- | --- |
+| **Auto** (default) | The launcher starts from what the phone reports and watches the GPU time of the frames it actually draws. When animations keep missing the display's frame budget, it steps down one tier, once the screen is idle (never in the middle of an animation). It never steps back up on its own: a cheaper tier is always faster, so its frames can't show that a richer one would fit. The learned tier is kept for this phone, its system build and the app version; nothing else is recorded and nothing leaves the phone. |
+| **High** | Always the full look. |
+| **Efficient** | Always the cheapest tier, easiest on the battery. |
+
+The tiers keep the same shapes, tint, edge highlight and light:
+
+| Tier | Liquid glass | Glass on moving content (a swiped page, the dock sliding away, a folder opening) |
+| --- | --- | --- |
+| High | The full lens, with chromatic aberration on the rim | Samples the wallpaper where it is in every frame |
+| Medium | The lens without chromatic aberration | Reuses the lens rendered at its resting place while it moves |
+| Low | Drawn as Frosted glass | Reuses its resting place too |
+
+Auto starts at Low on Android Go and phones with less than 3 GB of RAM, at Medium with
+about 4 GB, and at High otherwise (and always when the phone declares the Android 13
+media performance class or newer). While the phone reports severe thermal throttling,
+Auto draws one tier lower and returns when it cools down.
+
 ## Backup & Restore
 
 Open **Settings → Backup & Restore** to export your entire setup into a single

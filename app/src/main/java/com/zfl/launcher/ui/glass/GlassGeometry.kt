@@ -119,6 +119,15 @@ fun lensBend(depth: Float, rim: Float): Float {
     return 1f - sqrt(max(1f - inv * inv, 0f))
 }
 
+/**
+ * Distance (px) from a point to the contour shifted down by [offsetY], from its distance [d]
+ * to the contour itself and the outward unit normal's y component [normalY] there: the first
+ * order expansion sdf(p - o) ≈ sdf(p) - n·o. The shader shades the shadow ring with it
+ * instead of evaluating the contour a second time per pixel; the error grows with the
+ * curvature times offsetY², far below a pixel for the shadow's 2 dp offset.
+ */
+fun shadowDistance(d: Float, normalY: Float, offsetY: Float): Float = d - normalY * offsetY
+
 /** The rim can't be wider than half the shorter side: a thin capsule is all lens. */
 fun effectiveRim(profileRim: Float, width: Float, height: Float): Float =
     max(min(profileRim, min(width, height) / 2f), 0f)

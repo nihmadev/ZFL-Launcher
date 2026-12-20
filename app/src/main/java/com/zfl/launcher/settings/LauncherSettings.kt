@@ -10,6 +10,7 @@ import com.zfl.launcher.data.libraryConfigFromJson
 import com.zfl.launcher.data.toJson
 import com.zfl.launcher.data.withOrphansCapped
 import com.zfl.launcher.ui.glass.GlassMode
+import com.zfl.launcher.ui.glass.GraphicsQuality
 import com.zfl.launcher.ui.icon.IconAppearance
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -84,6 +85,7 @@ class LauncherSettings private constructor(context: Context) {
         putString(KEY_GLASS_MODE, next.glassMode.name)
         putFloat(KEY_GLASS_REFRACTION, next.glassRefraction)
         putBoolean(KEY_GLASS_TILT, next.glassTiltLight)
+        putString(KEY_GRAPHICS_QUALITY, next.graphicsQuality.name)
         putBoolean(KEY_HOME_BLUR, next.homeBlur)
         putFloat(KEY_HOME_BLUR_RADIUS, next.homeBlurRadius)
         putFloat(KEY_MENU_DIM, next.menuDim)
@@ -211,6 +213,7 @@ class LauncherSettings private constructor(context: Context) {
         glassMode = GlassMode.fromStored(prefs.getString(KEY_GLASS_MODE, null), Defaults.glassMode),
         glassRefraction = prefs.getFloat(KEY_GLASS_REFRACTION, Defaults.glassRefraction),
         glassTiltLight = prefs.getBoolean(KEY_GLASS_TILT, Defaults.glassTiltLight),
+        graphicsQuality = GraphicsQuality.fromStored(prefs.getString(KEY_GRAPHICS_QUALITY, null), Defaults.graphicsQuality),
         homeBlur = prefs.getBoolean(KEY_HOME_BLUR, Defaults.homeBlur),
         homeBlurRadius = prefs.getFloat(KEY_HOME_BLUR_RADIUS, Defaults.homeBlurRadius),
         menuDim = prefs.getFloat(KEY_MENU_DIM, Defaults.menuDim),
@@ -295,6 +298,7 @@ class LauncherSettings private constructor(context: Context) {
         private const val KEY_GLASS_MODE = "glass_mode"
         private const val KEY_GLASS_REFRACTION = "glass_refraction"
         private const val KEY_GLASS_TILT = "glass_tilt_light"
+        private const val KEY_GRAPHICS_QUALITY = "graphics_quality"
         private const val KEY_HOME_BLUR = "home_blur"
         private const val KEY_HOME_BLUR_RADIUS = "home_blur_radius"
         private const val KEY_MENU_DIM = "menu_dim"

@@ -104,13 +104,14 @@ half4 main(float2 fragCoord) {
         return half4(half3(clamp(middle, 0.0, 1.0)), 1.0);
     }
 
-    // Soft shadow around the glass, a little lower, so it floats above the wallpaper.
+    // Soft shadow around the glass, a little lower, so it floats above the wallpaper. The
+    // distance to the shifted contour is taken from this one (first order, see shadowDistance
+    // in GlassGeometry.kt) instead of a second evaluation of the contour.
     float coverage = clamp(0.5 - d, 0.0, 1.0);
     float shadowAlpha = 0.0;
     if (coverage < 1.0) {
-        if (d < shadowShape.x + abs(shadowShape.y)) {
-            float2 shadowNormal;
-            float ds = sdf(fragCoord - float2(0.0, shadowShape.y) - size * 0.5, shadowNormal);
+        float ds = d - n.y * shadowShape.y;
+        if (ds < shadowShape.x) {
             float fade = 1.0 - clamp(ds / shadowShape.x, 0.0, 1.0);
             shadowAlpha = shadowOpacity * fade * fade * (1.0 - coverage);
         }
@@ -128,8 +129,14 @@ half4 main(float2 fragCoord) {
     float2 c = w * imageScale;
     float3 col = bodyImage.eval(c).rgb;
     if (bend > 0.0) {
-        float2 spread = n * (bend * lens.y * optics.x * imageScale);
-        float3 sharp = float3(sharpImage.eval(c - spread).r, sharpImage.eval(c).g, sharpImage.eval(c + spread).b);
+        // Chromatic aberration splits the sharp lookup per channel; without it one is enough.
+        float3 sharp;
+        if (optics.x > 0.0) {
+            float2 spread = n * (bend * lens.y * optics.x * imageScale);
+            sharp = float3(sharpImage.eval(c - spread).r, sharpImage.eval(c).g, sharpImage.eval(c + spread).b);
+        } else {
+            sharp = sharpImage.eval(c).rgb;
+        }
         float l = dot(sharp, float3(0.2126, 0.7152, 0.0722));
         sharp = clamp(mix(float3(l), sharp, optics.z), 0.0, 1.0);
         col = mix(col, sharp, optics.y * smoothstep(0.0, 1.0, inv));
@@ -174,6 +181,7 @@ internal object LiquidGlassShader {
     private var boundSharp: ImageBitmap? = null
     private var boundBody: ImageBitmap? = null
     private var constantsDensity = 0f
+    private var constantsAberration = true
 
     /** The compiled shader, or null when compilation failed. Main thread only. */
     fun get(): RuntimeShader? {
@@ -200,16 +208,19 @@ internal object LiquidGlassShader {
     }
 
     /**
-     * Uniforms that only depend on the tokens and the screen density. They stay in the shared
-     * shader between draws, so they are set once instead of for every element on every frame.
+     * Uniforms that only depend on the tokens, the screen density and the tier ([aberration] is
+     * off below [RenderTier.High]). They stay in the shared shader between draws, so they are
+     * set when one of those changes instead of for every element on every frame.
      */
-    fun setConstants(shader: RuntimeShader, density: Density) {
-        if (density.density == constantsDensity) return
+    fun setConstants(shader: RuntimeShader, density: Density, aberration: Boolean) {
+        if (density.density == constantsDensity && aberration == constantsAberration) return
         constantsDensity = density.density
+        constantsAberration = aberration
         with(density) {
             shader.setFloatUniform(
                 "optics",
-                LiquidGlassTokens.Aberration,
+                // Zero turns the per-channel lookups of the rim into one (see the shader).
+                if (aberration) LiquidGlassTokens.Aberration else 0f,
                 LiquidGlassTokens.EdgeClarity,
                 WallpaperBlur.SATURATION,
                 LiquidGlassTokens.RimGlow / LiquidGlassTokens.HighlightStrength,
